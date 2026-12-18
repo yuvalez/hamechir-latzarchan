@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { BONUS, ITEMS, MAX, MIN, parsePrice, perfect, points, SECONDS, snap, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
+import { BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, snap, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
 import { secondsLeft, type Play } from './store'
 
 export const shekels = (n: number) => n.toFixed(2)
@@ -86,10 +86,7 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
   }, [shownAt, onShow])
 
   const set = (p: number) => setText(shekels(snap(p)))
-  const step = (dir: 1 | -1) => {
-    const p = price ?? 10
-    set(p + dir * (p < 20 ? 0.1 : p < 50 ? 0.5 : 1))
-  }
+  const step = (dir: 1 | -1) => setText(shekels(nudge(price ?? 10, dir)))
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (price !== null) onLock(price)

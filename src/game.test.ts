@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { crowdText, newGameId } from './crowd'
 import { clock, israelDay, nextMidnight, previousDay } from './day'
-import { guessedHigh, isPuzzle, parsePrice, points, shareText, shopper, snap, toPos, toPrice, total, type Guess, type Puzzle } from './game'
+import { guessedHigh, isPuzzle, nudge, parsePrice, points, shareText, shopper, snap, toPos, toPrice, total, type Guess, type Puzzle } from './game'
 import { SHOPPERS } from './shoppers'
 import { load, secondsLeft, streak, type Plays } from './store'
 
@@ -65,6 +65,13 @@ describe('price input', () => {
     for (const p of [1, 3.9, 12.9, 24.5, 60, 200]) expect(Math.abs(toPrice(toPos(p)) / p - 1)).toBeLessThan(0.02)
     expect([toPrice(0), toPrice(1000)]).toEqual([1, 200])
     expect(snap(12.94)).toBe(12.9)
+  })
+  it('moves by exactly 10 agorot at any price', () => {
+    for (const p of [1, 12.94, 19.9, 20, 49.9, 63, 199.9, 250]) {
+      expect(nudge(p, 1)).toBeCloseTo(p + 0.1, 10)
+      expect(nudge(p, -1)).toBeCloseTo(p - 0.1, 10)
+    }
+    expect(nudge(0.1, -1)).toBe(0.1)
   })
   it('reads typed prices', () => {
     expect([parsePrice('12.90'), parsePrice('12,9'), parsePrice('5.')]).toEqual([12.9, 12.9, 5])

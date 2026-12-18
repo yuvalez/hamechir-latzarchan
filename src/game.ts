@@ -64,6 +64,8 @@ export function snap(price: number): number {
   const step = price < 20 ? 0.1 : price < 50 ? 0.5 : 1
   return Math.min(MAX, Math.max(MIN, Math.round(Math.round(price / step) * step * 100) / 100))
 }
+/** One press of + or −: always 10 agorot, whatever the price. */
+export const nudge = (price: number, dir: 1 | -1) => Math.max(0.1, Math.round((price + dir * 0.1) * 100) / 100)
 export const toPrice = (pos: number) => snap(MIN * (MAX / MIN) ** (pos / STEPS))
 export const toPos = (price: number) =>
   Math.round((STEPS * Math.log(Math.min(MAX, Math.max(MIN, price)) / MIN)) / Math.log(MAX / MIN))
