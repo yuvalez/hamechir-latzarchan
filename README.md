@@ -1,0 +1,36 @@
+# המחיר לצרחן
+
+**Play: https://yuvalez.github.io/hamechir-latzarchan/**
+
+A daily Hebrew game: guess the shelf price of 7 supermarket products, 30 seconds each, and find out which kind of shopper you are.
+
+## Run it
+
+```
+pnpm install
+pnpm dev          # add ?date=YYYY-MM-DD to play another published day (development only)
+pnpm test         # game logic
+python3 -m unittest discover -s pipeline -p 'test_*.py'
+pnpm build        # static site in dist/, works from any folder on any host
+```
+
+## Keep it supplied
+
+GitHub Actions (`.github/workflows/site.yml`) does this every night: downloads the prices, publishes the next 14 days, commits them and deploys to GitHub Pages. The run fails, and GitHub emails the owner, if the refresh fails or any of the next 7 days has no puzzle.
+
+By hand: `pnpm prices`, then commit and push. Without a refresh for two weeks the game runs out of puzzles and shows "closed".
+The current day's puzzle is never changed once it has been written.
+
+## Where things are
+
+- `pipeline/chains.json`: the chains and branches, one per day in rotation
+- `pipeline/fetch.py`: downloads each branch's full price file to `data/raw/` (not committed)
+- `pipeline/names.py`: cleans label names, reads sizes, assigns categories
+- `pipeline/catalog.py`: picks usable products, `data/catalog.json`
+- `pipeline/images.py`: finds photos on Open Food Facts, `data/images.json`
+- `pipeline/schedule.py`: plans the year, `data/schedule.json`; `python3 pipeline/schedule.py 730` adds a second year without touching planned days
+- `pipeline/build.py`: fills in current prices and swaps unavailable products for spares
+- `data/overrides.json` (optional): `{"<barcode>": {"name": "…", "size": "…", "cat": "…", "drop": true}}` corrects or removes a product
+- `sprites/`: draws all pixel art; `python3 sprites/draw.py` and `python3 sprites/scenery.py`
+
+Prices come from the files chains must publish under Israel's food law. Product photos: Open Food Facts, CC BY-SA.

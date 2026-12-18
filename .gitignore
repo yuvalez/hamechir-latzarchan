@@ -1,0 +1,8 @@
+node_modules
+dist
+data/raw
+__pycache__
+*.tsbuildinfo
+.DS_Store
+.claude
+.impeccable

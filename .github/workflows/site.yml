@@ -1,0 +1,90 @@
+name: Site
+
+# Every night: fresh prices for the next 14 days, then publish. Every push: publish as is.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * *' # after midnight in Israel, so the day being played is already frozen
+  workflow_dispatch:
+
+concurrency:
+  group: site
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      prices: ${{ steps.prices.outcome }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - name: Refresh prices
+        id: prices
+        if: github.event_name != 'push'
+        continue-on-error: true # the puzzles already published still work
+        run: pnpm prices
+      - run: python3 -m unittest discover -s pipeline -p 'test_*.py'
+      - run: pnpm test
+      - run: pnpm build
+      - name: Save refreshed prices
+        if: steps.prices.outcome == 'success'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data public/puzzles public/products
+          git diff --cached --quiet || { git commit -m 'Refresh prices' && git push origin HEAD:main; }
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  # Fails the run, so GitHub emails the owner, while there is still a week of puzzles left to fix it.
+  supply:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - env:
+          PRICES: ${{ needs.build.outputs.prices }}
+        run: |
+          bad=0
+          if [ "$PRICES" = failure ]; then echo '::error::The price refresh failed'; bad=1; fi
+          for i in 0 1 2 3 4 5 6; do
+            day=$(TZ=Asia/Jerusalem date -d "+$i day" +%F)
+            [ -f "public/puzzles/$day.json" ] || { echo "::error::No puzzle for $day"; bad=1; }
+          done
+          exit $bad

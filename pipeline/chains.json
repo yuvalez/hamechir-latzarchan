@@ -1,0 +1,7 @@
+[
+  {"id": "shufersal", "name": "שופרסל דיל", "branch": "פתח תקווה, יכין סנטר", "kind": "shufersal", "store": "290"},
+  {"id": "ramilevi", "name": "רמי לוי", "branch": "רעננה", "kind": "portal", "user": "RamiLevi", "store": "046"},
+  {"id": "yohananof", "name": "יוחננוף", "branch": "אור יהודה", "kind": "portal", "user": "yohananof", "store": "019"},
+  {"id": "osherad", "name": "אושר עד", "branch": "ירושלים, גבעת שאול", "kind": "portal", "user": "osherad", "store": "003"},
+  {"id": "tivtaam", "name": "טיב טעם", "branch": "נתניה", "kind": "portal", "user": "TivTaam", "store": "002"}
+]

@@ -1,0 +1,57 @@
+import type { Puzzle } from './game'
+import { streak, type Plays } from './store'
+
+const longDate = (day: string) =>
+  new Intl.DateTimeFormat('he-IL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${day}T12:00:00Z`))
+
+interface Props {
+  loaded: 'loading' | 'missing' | 'offline' | 'ready'
+  puzzle: Puzzle | null
+  plays: Plays
+  day: string
+  started: boolean
+  onPlay: () => void
+  onRetry: () => void
+}
+
+export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: Props) {
+  const days = streak(plays, day)
+  return (
+    <main className="home">
+      <div className="store">
+        <img className="px" src="./store.png" alt="" width={180} height={150} />
+        <h1>המחיר לצרחן</h1>
+        <picture>
+          <source srcSet="./shoppers/screamer.png" media="(prefers-reduced-motion: reduce)" />
+          <img className="px mascot" src="./shoppers/screamer.gif" alt="" width={64} height={64} />
+        </picture>
+      </div>
+      <section className="sheet">
+        <p className="lead">שבעה מוצרים, שבעה ניחושים. בסוף מגלים איזה קונה יצא לך היום.</p>
+        {puzzle && (
+          <p className="today">
+            <b>{longDate(day)} · #{puzzle.number}</b>
+            <span>היום קונים ב{puzzle.chain}, סניף {puzzle.branch}</span>
+          </p>
+        )}
+        {loaded === 'loading' && <p className="today" role="status">פותחים את הסניף…</p>}
+        {loaded === 'missing' && <p className="today" role="status">הסניף סגור היום: אין חידה לתאריך הזה. אפשר לנסות שוב מחר.</p>}
+        {loaded === 'offline' && <p className="today" role="alert">לא הצלחנו לטעון את החידה. כדאי לבדוק את החיבור ולנסות שוב.</p>}
+        {loaded === 'offline'
+          ? <button className="go" onClick={onRetry}>לנסות שוב</button>
+          : <button className="go" onClick={onPlay} disabled={!puzzle}>{started ? 'להמשיך במשחק' : 'נכנסים לסופר'}</button>}
+        {days > 0 && <p className="streak">{days === 1 ? 'יום אחד ברצף' : `${days} ימים ברצף`}. משחקים היום כדי לא לשבור אותו.</p>}
+        <details>
+          <summary>איך משחקים</summary>
+          <ul>
+            <li>לכל מוצר יש 30 שניות וניחוש אחד. נגמר הזמן? אפס נקודות.</li>
+            <li>עד 2% מהמחיר מקבלים 100 נקודות. ככל שמתרחקים יש פחות, ובכפול או בחצי כבר אין כלום.</li>
+            <li>המחירים הם מחירי מדף רגילים, בלי מבצעים, מקובצי המחירים שהרשתות מחויבות לפרסם.</li>
+            <li>הניקוד, והאם ניחשת גבוה או נמוך, קובעים איזה משמונת הקונים יצא לך.</li>
+          </ul>
+        </details>
+        <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>. המשחק אינו קשור לרשתות השיווק.</p>
+      </section>
+    </main>
+  )
+}
