@@ -1,25 +1,33 @@
 import type { ShopperId } from './game'
 
-export interface Shopper { id: ShopperId; name: string; roast: string; alt: string; emoji: string; ready: boolean }
+export interface Shopper { id: ShopperId; name: string; roast: string; about: string; how: string; alt: string; emoji: string }
 
-/** `ready` marks shoppers whose pixel art exists in public/shoppers. */
+/** `about` explains the character, `how` the rule in game.ts that leads to it. Pixel art is in public/shoppers. */
 export const SHOPPERS: Shopper[] = [
-  { id: 'cashier', name: 'הקופאית המיתולוגית', emoji: '👑', ready: true,
-    roast: 'את הברקוד של הקוטג׳ שרת לילדים כשיר ערש.', alt: 'קופאית מעבירה מוצרים בקופה בלי להסתכל' },
-  { id: 'coupons', name: 'צייד המבצעים', emoji: '✂️', ready: true,
-    roast: 'חסכת 4 שקלים. זה לקח לך רק שלוש שעות.', alt: 'איש עם כובע צהוב ומספריים, קבור בערימת קופונים' },
-  { id: 'hungry', name: 'באתי רעב', emoji: '🛒', ready: true,
-    roast: 'הכול נראה לך יקר, ובכל זאת הכול בעגלה.', alt: 'קונה רעב דוחף עגלה עמוסה מדי' },
-  { id: 'milk', name: 'רק באתי לקנות חלב', emoji: '🥛', ready: true,
-    roast: 'היה נדמה לך שייצא זול. הקופה חשבה אחרת.', alt: 'קונה עמוס במוצרים, ובידו קרטון חלב אחד' },
-  { id: 'tourist', name: 'התייר', emoji: '📸', ready: true,
-    roast: 'שילמת כפול, אבל לפחות יש לך תמונה עם החומוס.', alt: 'תייר מצלם קופסת חומוס' },
-  { id: 'nostalgic', name: 'בזמני זה עלה שקל', emoji: '📻', ready: true,
-    roast: '1985 התקשרה. היא רוצה את המחירים שלה בחזרה.', alt: 'קונה עם ארנק ישן בוהה בתג מחיר' },
-  { id: 'screamer', name: 'הצרחן', emoji: '😱', ready: true,
-    roast: 'כמה?! כל הסניף שמע אותך, כולל המחסן.', alt: 'איש אדום מכעס צורח ליד הקופה על קבלה ארוכה' },
-  { id: 'phone', name: 'רק שנייה, אני בטלפון', emoji: '📱', ready: true,
-    roast: 'המעבר חסום, התור מאחוריך, והמחיר ברח.', alt: 'קונה מדבר בטלפון וחוסם את המעבר' },
+  { id: 'cashier', name: 'הקופאית המיתולוגית', emoji: '👑',
+    roast: 'את הברקוד של הקוטג׳ שרת לילדים כשיר ערש.', alt: 'קופאית מעבירה מוצרים בקופה בלי להסתכל',
+    about: 'יודעת כל מחיר בעל פה, ולא צריכה להסתכל על המסך.', how: '630 נקודות ומעלה.' },
+  { id: 'coupons', name: 'צייד המבצעים', emoji: '✂️',
+    roast: 'חסכת 4 שקלים. זה לקח לך רק שלוש שעות.', alt: 'איש עם כובע צהוב ומספריים, קבור בערימת קופונים',
+    about: 'מכיר את המחירים היטב, ותמיד יש לו קופון ליתר ביטחון.', how: '500 עד 629 נקודות.' },
+  { id: 'hungry', name: 'באתי רעב', emoji: '🛒',
+    roast: 'הכול נראה לך יקר, ובכל זאת הכול בעגלה.', alt: 'קונה רעב דוחף עגלה עמוסה מדי',
+    about: 'על בטן ריקה כל מחיר נראה גבוה יותר, וכל מוצר הכרחי.', how: '350 עד 499 נקודות, ורוב הטעויות כלפי מעלה.' },
+  { id: 'milk', name: 'רק באתי לקנות חלב', emoji: '🥛',
+    roast: 'היה נדמה לך שייצא זול. הקופה חשבה אחרת.', alt: 'קונה עמוס במוצרים, ובידו קרטון חלב אחד',
+    about: 'בטוח שהכול עולה פחות, ולכן יוצא עם הרבה יותר מחלב.', how: '350 עד 499 נקודות, ורוב הטעויות כלפי מטה.' },
+  { id: 'tourist', name: 'התייר', emoji: '📸',
+    roast: 'שילמת כפול, אבל לפחות יש לך תמונה עם החומוס.', alt: 'תייר מצלם קופסת חומוס',
+    about: 'לא מכיר את המחירים כאן, ומוכן לשלם כמעט כל סכום.', how: '200 עד 349 נקודות, ורוב הטעויות כלפי מעלה.' },
+  { id: 'nostalgic', name: 'בזמני זה עלה שקל', emoji: '📻',
+    roast: '1985 התקשרה. היא רוצה את המחירים שלה בחזרה.', alt: 'קונה עם ארנק ישן בוהה בתג מחיר',
+    about: 'זוכר מחירים מלפני ארבעים שנה, ומסרב לעדכן אותם.', how: '200 עד 349 נקודות, ורוב הטעויות כלפי מטה.' },
+  { id: 'screamer', name: 'הצרחן', emoji: '😱',
+    roast: 'כמה?! כל הסניף שמע אותך, כולל המחסן.', alt: 'איש אדום מכעס צורח ליד הקופה על קבלה ארוכה',
+    about: 'כל מחיר הוא הפתעה, וכל הפתעה היא צעקה.', how: 'פחות מ־200 נקודות.' },
+  { id: 'phone', name: 'רק שנייה, אני בטלפון', emoji: '📱',
+    roast: 'המעבר חסום, התור מאחוריך, והמחיר ברח.', alt: 'קונה מדבר בטלפון וחוסם את המעבר',
+    about: 'עסוק בשיחה חשובה, ובינתיים הזמן נגמר.', how: 'נגמר הזמן בשלושה מוצרים או יותר.' },
 ]
 
 export const byId = Object.fromEntries(SHOPPERS.map(s => [s.id, s])) as Record<ShopperId, Shopper>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ITEMS, MAX, MIN, parsePrice, points, SECONDS, snap, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
+import { BONUS, ITEMS, MAX, MIN, parsePrice, perfect, points, SECONDS, snap, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
 import { secondsLeft, type Play } from './store'
 
 export const shekels = (n: number) => n.toFixed(2)
@@ -132,7 +132,8 @@ function Reveal({ item, guess, last, onNext }: { item: Item; guess: Guess; last:
   const p = points(guess, item.price)
   const pct = guess === null ? 0 : Math.round(Math.abs(guess / item.price - 1) * 100)
   const gap = guess === null ? 'נגמר הזמן, אין נקודות'
-    : pct === 0 ? 'בול!'
+    : perfect(guess, item.price) ? `בול! בונוס ${BONUS} נקודות`
+    : pct === 0 ? 'כמעט בול'
     : pct > 300 ? 'ניחשת הרבה מעל המחיר'
     : `ניחשת ${pct}% ${guess > item.price ? 'יותר מדי' : 'פחות מדי'}`
   return (
@@ -145,7 +146,7 @@ function Reveal({ item, guess, last, onNext }: { item: Item; guess: Guess; last:
       <div className="verdict" role="status">
         <p className="sr">המחיר במדף {shekels(item.price)} שקלים.</p>
         <p><b>{gap}</b>{guess !== null && <span>הניחוש שלך: {shekels(guess)} ₪</span>}</p>
-        <p className="pts"><b>{p}</b> נק׳</p>
+        <p className={perfect(guess, item.price) ? 'pts perfect' : 'pts'}><b>{p}</b> נק׳</p>
       </div>
       <button ref={next} className="go" onClick={onNext}>{last ? 'איזה קונה יצא לי?' : 'למוצר הבא'}</button>
     </div>

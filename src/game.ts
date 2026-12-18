@@ -6,14 +6,20 @@ export type Guess = number | null
 
 export const ITEMS = 7
 export const SECONDS = 30
-export const MAX_TOTAL = ITEMS * 100
-const FREE = Math.log(1.02) // within 2% counts as exact
+/** Extra points for a perfect match. */
+export const BONUS = 50
+export const MAX_TOTAL = ITEMS * (100 + BONUS)
+const FREE = Math.log(1.02) // within 2% gets full marks
 const ZERO = Math.log(2) // double or half the price scores nothing
 
 const off = (guess: number, price: number) => Math.abs(Math.log(guess / price))
 
+/** Within 10 agorot: the slider moves in half and whole shekels, so it can reach 30 but not 29.90. */
+export const perfect = (guess: Guess, price: number) => guess !== null && Math.abs(guess - price) <= 0.1 + 1e-9
+
 export function points(guess: Guess, price: number): number {
   if (guess === null || !(guess > 0)) return 0
+  if (perfect(guess, price)) return 100 + BONUS
   const e = off(guess, price)
   // The epsilon keeps guesses sitting exactly on the 2% edge at full marks.
   if (e <= FREE + 1e-9) return 100
@@ -70,12 +76,12 @@ export function parsePrice(text: string): number | null {
   return n > 0 ? n : null
 }
 
-const square = (p: number) => (p >= 90 ? '🟩' : p >= 60 ? '🟨' : p >= 30 ? '🟧' : '🟥')
+const square = (p: number) => (p > 100 ? '🎯' : p >= 90 ? '🟩' : p >= 60 ? '🟨' : p >= 30 ? '🟧' : '🟥')
 
 export function shareText(p: Puzzle, guesses: Guess[], title: string, emoji: string, url: string): string {
   const prices = p.items.map(i => i.price)
   const row = prices.map((x, i) => ((guesses[i] ?? null) === null ? '⬛' : square(points(guesses[i], x)))).join('')
-  return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)}/${MAX_TOTAL}`, row, url].filter(Boolean).join('\n')
+  return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)} נק׳`, row, url].filter(Boolean).join('\n')
 }
 
 export function isPuzzle(x: unknown): x is Puzzle {

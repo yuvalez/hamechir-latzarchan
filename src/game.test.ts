@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { crowdText, newGameId } from './crowd'
 import { clock, israelDay, nextMidnight, previousDay } from './day'
 import { guessedHigh, isPuzzle, parsePrice, points, shareText, shopper, snap, toPos, toPrice, total, type Guess, type Puzzle } from './game'
 import { SHOPPERS } from './shoppers'
@@ -8,12 +9,16 @@ const TEN = Array<number>(7).fill(10)
 
 describe('points', () => {
   it('gives 100 within 2% either way', () => {
-    for (const g of [10, 10.2, 10 / 1.02]) expect(points(g, 10)).toBe(100)
+    for (const g of [10.2, 10.15, 10 / 1.02]) expect(points(g, 10)).toBe(100)
   })
   it('reaches 0 at double and half, and treats both sides alike', () => {
     for (const g of [20, 5, 50, 1]) expect(points(g, 10)).toBe(0)
     expect(points(15, 10)).toBe(points(10 / 1.5, 10))
     expect(points(12, 10)).toBeGreaterThan(points(13, 10))
+  })
+  it('adds a bonus within 10 agorot, and no further', () => {
+    for (const [g, p] of [[10, 10], [30, 29.9], [4.1, 4.2], [4.3, 4.2], [70, 69.9]]) expect(points(g, p)).toBe(150)
+    for (const [g, p] of [[10.11, 10], [30, 29.8], [29.5, 29.9]]) expect(points(g, p)).toBe(100)
   })
   it('gives nothing for a timeout', () => expect(points(null, 10)).toBe(0))
 })
@@ -31,7 +36,7 @@ describe('shopper', () => {
   })
   it('puts three timeouts first, but not two', () => {
     expect(shopper([null, null, null, 10, 10, 10, 10], TEN)).toBe('phone')
-    expect(shopper([null, null, 10, 10, 10, 10, 10], TEN)).toBe('coupons')
+    expect(shopper([null, null, 10.2, 10.2, 10.2, 10.2, 10.2], TEN)).toBe('coupons')
   })
   it('breaks ties by the larger error', () => {
     const prices = [10, 10]
@@ -106,5 +111,22 @@ it('shares without giving prices away', () => {
   expect(isPuzzle(p)).toBe(true)
   expect(isPuzzle({ ...p, items: items.slice(1) })).toBe(false)
   const g: Guess[] = [10, 12, 15, 30, null, 10, 10]
-  expect(shareText(p, g, 'צייד', '✂️', '')).toBe(`המחיר לצרחן #3\n✂️ צייד · ${total(g, TEN)}/700\n🟩🟨🟧🟥⬛🟩🟩`)
+  expect(shareText(p, g, 'צייד', '✂️', '')).toBe(`המחיר לצרחן #3\n✂️ צייד · ${total(g, TEN)} נק׳\n🎯🟨🟧🟥⬛🎯🎯`)
+})
+
+describe('comparison with other players', () => {
+  const text = (others: number, below: number, above: number) => crowdText({ others, below, above, average: 400 }).join(' ')
+  it('gives the place, counting ties as equal', () => {
+    expect(text(0, 0, 0)).toContain('עוד אין עם מי להשוות')
+    expect(text(4, 2, 1)).toContain('מקום 2 מתוך 5')
+    expect(text(4, 2, 1)).toContain('2 מתוך 4')
+  })
+  it('uses percentages from ten other players, never rounding up to 100', () => {
+    expect(text(9, 8, 1)).not.toContain('%')
+    expect(text(200, 199, 1)).toContain('99%')
+  })
+  it('makes a new id for every game', () => {
+    expect(newGameId()).toMatch(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/)
+    expect(newGameId()).not.toBe(newGameId())
+  })
 })

@@ -21,6 +21,17 @@ GitHub Actions (`.github/workflows/site.yml`) does this every night: downloads t
 By hand: `pnpm prices`, then commit and push. Without a refresh for two weeks the game runs out of puzzles and shows "closed".
 The current day's puzzle is never changed once it has been written.
 
+## Comparing scores
+
+`server/` is a small Cloudflare Worker with a D1 database. The game sends the day, the score and a random id made for that one game; no names, and addresses are not stored. `VITE_SCORES_URL` in `.env` is its address; when empty, the comparison is not shown.
+
+```
+cd server
+npx wrangler d1 migrations apply latzarchan-scores --local && npx wrangler dev    # local
+npx wrangler deploy                                                               # live
+cd address && npx wrangler pages deploy --branch main                             # its public address, rarely changes
+```
+
 ## Where things are
 
 - `pipeline/chains.json`: the chains and branches, one per day in rotation

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { newGameId } from './crowd'
 import { israelDay, nextMidnight } from './day'
 import { Home } from './Home'
 import { isPuzzle, ITEMS, shopper, total, type Guess, type Puzzle } from './game'
@@ -67,8 +68,12 @@ export function App() {
   const finish = useCallback(() => {
     if (!puzzle) return
     const prices = puzzle.items.map(i => i.price)
-    update(p => ({ ...p, result: { score: total(p.guesses, prices), shopper: shopper(p.guesses, prices) } }))
+    update(p => ({ ...p, game: p.game ?? newGameId(), result: { score: total(p.guesses, prices), shopper: shopper(p.guesses, prices) } }))
   }, [puzzle, update])
+
+  useEffect(() => {
+    if (play.result && !play.game) finish() // finished before scores were compared and perfect matches earned a bonus
+  }, [play, finish])
 
   if (puzzle && play.result && play.guesses.length === ITEMS) return <Result puzzle={puzzle} play={play} plays={plays}
     isToday={() => currentDay() === day} onNewDay={() => { setPlaying(false); setDay(currentDay()) }} />

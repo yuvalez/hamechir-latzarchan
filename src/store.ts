@@ -6,6 +6,8 @@ export interface Play {
   /** When the current product was first shown, so a refresh does not restart its clock. Null between products. */
   shownAt: number | null
   result?: { score: number; shopper: ShopperId }
+  /** Random, new for every game: lets the scores service count this game once without knowing who played. */
+  game?: string
 }
 export type Plays = Record<string, Play>
 

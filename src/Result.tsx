@@ -1,18 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 import { clock, nextMidnight } from './day'
-import { MAX_TOTAL, points, shareText, type Puzzle } from './game'
+import { compare, crowdText, SCORES_URL, type Crowd } from './crowd'
+import { BONUS, perfect, points, shareText, type Puzzle } from './game'
 import { shekels } from './Round'
 import { byId, SHOPPERS, type Shopper } from './shoppers'
 import { collected, streak, type Play, type Plays } from './store'
 
 function Portrait({ who, alt }: { who: Shopper; alt: string }) {
-  if (!who.ready) return <img className="px" src="./shoppers/mystery.png" alt={alt} width={64} height={64} />
   return (
     <picture>
       <source srcSet={`./shoppers/${who.id}.png`} media="(prefers-reduced-motion: reduce)" />
       <img className="px" src={`./shoppers/${who.id}.gif`} alt={alt} width={64} height={64} />
     </picture>
   )
+}
+
+function Comparison({ day, game, score }: { day: string; game: string; score: number }) {
+  const [crowd, setCrowd] = useState<Crowd | 'failed' | null>(null)
+  useEffect(() => {
+    let live = true
+    compare(day, game, score).then(c => live && setCrowd(c), () => live && setCrowd('failed'))
+    return () => { live = false }
+  }, [day, game, score])
+  const [title, detail] = crowd === null ? ['משווים מול שאר הקונים…', ''] : crowd === 'failed'
+    ? ['אין השוואה כרגע', 'לא הצלחנו להשוות לשחקנים אחרים. הניקוד שלך שמור.'] : crowdText(crowd)
+  return <section className="crowd" role="status"><b>{title}</b><p>{detail}</p></section>
 }
 
 interface Props { puzzle: Puzzle; play: Play; plays: Plays; isToday: () => boolean; onNewDay: () => void }
@@ -27,6 +39,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
   const { score, shopper } = play.result!
   const who = byId[shopper]
   const have = collected(plays)
+  const hits = puzzle.items.filter((it, i) => perfect(play.guesses[i], it.price)).length
   const days = streak(plays, puzzle.date)
   const heading = useRef<HTMLHeadingElement>(null)
   const [note, setNote] = useState('')
@@ -51,11 +64,14 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
       </section>
       <section className="sheet">
         <p className="roast">{who.roast}</p>
+        <p>{who.about} <b>איך מקבלים: </b>{who.how}</p>
         <dl>
-          <div><dt>ניקוד</dt><dd>{score}<small> מתוך {MAX_TOTAL}</small></dd></div>
+          <div><dt>ניקוד</dt><dd>{score}<small> נקודות</small></dd></div>
           <div><dt>רצף</dt><dd>{days}<small> {days === 1 ? 'יום' : 'ימים'}</small></dd></div>
           <div><dt>החידה הבאה</dt><dd>{open ? 'פתוחה' : <b dir="ltr">{clock(nextMidnight(now) - now)}</b>}</dd></div>
         </dl>
+        {hits > 0 && <p className="bonus">🎯 {hits === 1 ? 'פגיעת בול אחת' : `${hits} פגיעות בול`}: {hits * BONUS} נקודות בונוס</p>}
+        {SCORES_URL && play.game && <Comparison day={puzzle.date} game={play.game} score={score} />}
         {open && <button className="go" onClick={onNewDay}>לחידה של היום</button>}
         <button className="go" onClick={share}>לשתף את התוצאה</button>
         <p className="note" role="status">{note}</p>
@@ -67,7 +83,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
               <span>{it.name} <small>{it.size}</small></span>
               <b>{shekels(it.price)} ₪</b>
               <small>{play.guesses[i] === null ? 'נגמר הזמן' : `ניחשת ${shekels(play.guesses[i]!)} ₪`}</small>
-              <small>{points(play.guesses[i], it.price)} נק׳</small>
+              <small>{perfect(play.guesses[i], it.price) && '🎯 '}{points(play.guesses[i], it.price)} נק׳</small>
             </li>
           ))}
           <li className="from">{puzzle.chain}, {puzzle.branch}. מחירי מדף מ־{puzzle.pricesFrom.split('-').reverse().join('.')}</li>
@@ -75,9 +91,19 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
 
         <h2>אספת {have.size} מתוך {SHOPPERS.length} קונים</h2>
         <ul className="album">
-          {SHOPPERS.map(s => have.has(s.id)
-            ? <li key={s.id}><Portrait who={s} alt="" /><span>{s.name}</span></li>
-            : <li key={s.id} className="locked"><img className="px" src="./shoppers/mystery.png" alt="" width={64} height={64} /><span>עוד לא פגשת</span></li>)}
+          {SHOPPERS.map(s => {
+            const met = have.has(s.id)
+            return (
+              <li key={s.id} className={met ? '' : 'locked'}>
+                {met ? <Portrait who={s} alt="" /> : <img className="px" src="./shoppers/mystery.png" alt="" width={64} height={64} />}
+                <div>
+                  <h3>{met ? s.name : 'עוד לא פגשת'}</h3>
+                  {met && <p>{s.about}</p>}
+                  <p><b>איך מקבלים: </b>{s.how}</p>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       </section>
     </main>

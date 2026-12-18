@@ -1,0 +1,11 @@
+{
+  "name": "latzarchan-scores",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Reached only through address/, whose pages.dev name does not show the account name.
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "latzarchan-scores", "database_id": "5201658e-c85d-4b04-9a05-17e1f2ec0540", "migrations_dir": "migrations" }],
+  // Counted in memory by address for one minute; addresses are never stored.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4401", "simple": { "limit": 60, "period": 60 } }]
+}

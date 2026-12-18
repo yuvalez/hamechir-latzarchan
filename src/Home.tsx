@@ -1,4 +1,5 @@
-import type { Puzzle } from './game'
+import { SCORES_URL } from './crowd'
+import { BONUS, type Puzzle } from './game'
 import { streak, type Plays } from './store'
 
 const longDate = (day: string) =>
@@ -46,8 +47,10 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
           <ul>
             <li>לכל מוצר יש 30 שניות וניחוש אחד. נגמר הזמן? אפס נקודות.</li>
             <li>עד 2% מהמחיר מקבלים 100 נקודות. ככל שמתרחקים יש פחות, ובכפול או בחצי כבר אין כלום.</li>
+            <li>בול! מי שמגיע עד 10 אגורות מהמחיר מקבל בונוס של {BONUS} נקודות.</li>
             <li>המחירים הם מחירי מדף רגילים, בלי מבצעים, מקובצי המחירים שהרשתות מחויבות לפרסם.</li>
             <li>הניקוד, והאם ניחשת גבוה או נמוך, קובעים איזה משמונת הקונים יצא לך.</li>
+            {SCORES_URL && <li>בסיום הניקוד נשלח בלי שם ובלי פרטים מזהים, כדי להשוות אותו לשאר השחקנים.</li>}
           </ul>
         </details>
         <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>. המשחק אינו קשור לרשתות השיווק.</p>
