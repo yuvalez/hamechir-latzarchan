@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, snap, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
+import { BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, shopper, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
+import { track, type Method } from './metrics'
 import { secondsLeft, type Play } from './store'
 
 export const shekels = (n: number) => n.toFixed(2)
@@ -18,7 +19,13 @@ export function Round({ puzzle, play, onShow, onLock, onFinish }: Props) {
   const locked = play.guesses.length > index
   const item = puzzle.items[index]
 
-  useEffect(() => { if (index >= ITEMS) onFinish() }, [index, onFinish])
+  const counted = useRef(false)
+  useEffect(() => {
+    if (index < ITEMS) return
+    if (!counted.current) track(`result_${shopper(play.guesses, puzzle.items.map(i => i.price))}`)
+    counted.current = true
+    onFinish()
+  }, [index, onFinish, play.guesses, puzzle])
   useEffect(() => { // fetch the next photo early, so a slow connection does not eat into its 30 seconds
     const next = puzzle.items[index + 1]
     if (next?.img) new Image().src = `./${next.img}`
@@ -74,22 +81,27 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
 
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0) }, [])
   useEffect(() => {
-    if (shownAt === null) { onShow(); return }
+    if (shownAt === null) { track(`item${number}`); onShow(); return }
     const tick = () => {
       const s = secondsLeft(shownAt, Date.now())
       setLeft(Math.max(0, s))
-      if (s <= 0) { clearInterval(timer); timeout.current(null) }
+      if (s <= 0) { clearInterval(timer); track('timeout'); timeout.current(null) }
     }
     const timer = setInterval(tick, 200)
     tick()
     return () => clearInterval(timer)
-  }, [shownAt, onShow])
+  }, [shownAt, onShow, number])
 
-  const set = (p: number) => setText(shekels(snap(p)))
-  const step = (dir: 1 | -1) => setText(shekels(nudge(price ?? 10, dir)))
+  const method = useRef<Method>('typed')
+  const change = (to: string, by: Method) => { method.current = by; setText(to) }
+  const step = (dir: 1 | -1) => change(shekels(nudge(price ?? 10, dir)), 'buttons')
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    if (price !== null) onLock(price)
+    if (price === null) return
+    track(`lock_${method.current}`)
+    if (shownAt !== null) track('seconds', Math.round(SECONDS - secondsLeft(shownAt, Date.now())))
+    if (perfect(price, item.price)) track('perfect')
+    onLock(price)
   }
   const secs = Math.ceil(left)
 
@@ -107,14 +119,14 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
         <div className="amount">
           <span aria-hidden="true">₪</span>
           <input id="price" inputMode="decimal" autoComplete="off" placeholder="?" maxLength={7} value={text} dir="ltr" style={{ width: `${text.length * 0.45 + 0.2}em` }}
-            aria-invalid={text !== '' && price === null} onChange={e => setText(e.target.value)} />
+            aria-invalid={text !== '' && price === null} onChange={e => change(e.target.value, 'typed')} />
         </div>
       </div>
       <div className="dial">
         <button type="button" onClick={() => step(-1)} aria-label="פחות">−</button>
         <input type="range" id="slider" min={0} max={STEPS} step={5} value={price === null ? toPos(14) : toPos(price)} aria-label="מחיר בשקלים"
           aria-valuetext={price === null ? 'עוד לא נבחר מחיר' : `${shekels(price)} שקלים`} className={price === null ? 'unset' : ''}
-          onChange={e => set(toPrice(Number(e.target.value)))} />
+          onChange={e => change(shekels(toPrice(Number(e.target.value))), 'slider')} />
         <button type="button" onClick={() => step(1)} aria-label="יותר">+</button>
         <span className="ends" aria-hidden="true"><i>{MIN} ₪</i><i>{MAX} ₪</i></span>
       </div>

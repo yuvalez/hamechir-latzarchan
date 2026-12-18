@@ -7,7 +7,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "prices": "python3 pipeline/fetch.py && python3 pipeline/build.py"
+    "prices": "python3 pipeline/fetch.py && python3 pipeline/build.py",
+    "stats": "python3 server/stats.py"
   },
   "dependencies": {
     "@fontsource-variable/rubik": "^5.3.1",

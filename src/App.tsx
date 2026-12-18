@@ -3,6 +3,7 @@ import { newGameId } from './crowd'
 import { israelDay, nextMidnight } from './day'
 import { Home } from './Home'
 import { isPuzzle, ITEMS, shopper, total, type Guess, type Puzzle } from './game'
+import { trackVisit } from './metrics'
 import { Result } from './Result'
 import { Round } from './Round'
 import { load, save, type Play, type Plays } from './store'
@@ -23,6 +24,8 @@ export function App() {
   const [plays, setPlays] = useState<Plays>(load)
   const [playing, setPlaying] = useState(false)
   const play = plays[day] ?? NEW
+
+  useEffect(() => trackVisit(day, Object.keys(load()).some(d => d < day)), [day])
 
   useEffect(() => {
     let live = true

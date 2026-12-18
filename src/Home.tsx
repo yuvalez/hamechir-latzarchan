@@ -1,4 +1,5 @@
 import { SCORES_URL } from './crowd'
+import { track } from './metrics'
 import { BONUS, type Puzzle } from './game'
 import { streak, type Plays } from './store'
 
@@ -42,7 +43,7 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
           ? <button className="go" onClick={onRetry}>לנסות שוב</button>
           : <button className="go" onClick={onPlay} disabled={!puzzle}>{started ? 'להמשיך במשחק' : 'נכנסים לסופר'}</button>}
         {days > 0 && <p className="streak">{days === 1 ? 'יום אחד ברצף' : `${days} ימים ברצף`}. משחקים היום כדי לא לשבור אותו.</p>}
-        <details>
+        <details onToggle={e => e.currentTarget.open && track('help')}>
           <summary>איך משחקים</summary>
           <ul>
             <li>לכל מוצר יש 30 שניות וניחוש אחד. נגמר הזמן? אפס נקודות.</li>
@@ -50,7 +51,7 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
             <li>בול! מי שמגיע עד 10 אגורות מהמחיר מקבל בונוס של {BONUS} נקודות.</li>
             <li>המחירים הם מחירי מדף רגילים, בלי מבצעים, מקובצי המחירים שהרשתות מחויבות לפרסם.</li>
             <li>הניקוד, והאם ניחשת גבוה או נמוך, קובעים איזה משמונת הקונים יצא לך.</li>
-            {SCORES_URL && <li>בסיום הניקוד נשלח בלי שם ובלי פרטים מזהים, כדי להשוות אותו לשאר השחקנים.</li>}
+            {SCORES_URL && <li>בסיום הניקוד נשלח בלי שם ובלי פרטים מזהים, כדי להשוות אותו לשאר השחקנים. אנחנו גם סופרים פעולות במשחק, רק כסיכום יומי של כולם יחד.</li>}
           </ul>
         </details>
         <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>. המשחק אינו קשור לרשתות השיווק.</p>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { clock, nextMidnight } from './day'
 import { compare, crowdText, SCORES_URL, type Crowd } from './crowd'
 import { BONUS, perfect, points, shareText, type Puzzle } from './game'
+import { track } from './metrics'
 import { shekels } from './Round'
 import { byId, SHOPPERS, type Shopper } from './shoppers'
 import { collected, streak, type Play, type Plays } from './store'
@@ -46,12 +47,13 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0) }, [])
 
   const share = async () => {
+    track('share_tap')
     const local = ['localhost', '127.0.0.1'].includes(location.hostname)
     const text = shareText(puzzle, play.guesses, who.name, who.emoji, local ? '' : location.origin + location.pathname)
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try { await navigator.share({ text }); return } catch (e) { if ((e as Error).name === 'AbortError') return }
+      try { await navigator.share({ text }); track('share_done'); return } catch (e) { if ((e as Error).name === 'AbortError') return }
     }
-    try { await navigator.clipboard.writeText(text); setNote('הועתק. אפשר להדביק בקבוצה.') }
+    try { await navigator.clipboard.writeText(text); track('share_done'); setNote('הועתק. אפשר להדביק בקבוצה.') }
     catch { setNote('ההעתקה נחסמה בדפדפן.') }
   }
 
