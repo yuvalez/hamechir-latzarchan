@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>המחיר לצרחן</title>
     <!-- Published at the old address, yuvalez.github.io/hamechir-latzarchan. Sends players on; links already shared keep their preview. -->
-    <script>location.replace('https://hamechir.pages.dev/' + location.search + location.hash)</script>
+    <script>
+      // Takes the player's saved games along; src/handover.ts reads them. After a # they are not sent to any server.
+      var saved = null
+      try { saved = localStorage.getItem('latzarchan:v1') } catch (e) {}
+      location.replace('https://hamechir.pages.dev/' + location.search + (saved ? '#history=' + encodeURIComponent(saved) : ''))
+    </script>
     <meta http-equiv="refresh" content="0; url=https://hamechir.pages.dev/" />
     <link rel="canonical" href="https://hamechir.pages.dev/" />
     <meta property="og:type" content="website" />
