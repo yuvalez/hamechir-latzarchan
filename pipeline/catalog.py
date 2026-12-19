@@ -13,21 +13,54 @@ import names
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MIN_CHAINS, MAX_SPREAD, PRICE_RANGE = 3, 1.8, (2.0, 180.0)
+MAX_PRICE = 200.0  # the end of the slider in the game
+
+
+def load_fresh() -> list[dict]:
+    """Hand-picked produce, fish, butchery and electricals. Each chain has its own code for goods sold by weight."""
+    return json.loads((ROOT / "pipeline" / "fresh.json").read_text(encoding="utf-8"))
 
 
 def load_chains() -> dict[str, dict]:
-    """chain id -> {date, items: {barcode: item}}, packaged products sold in the last month only."""
-    out = {}
+    """chain id -> {date, items: {barcode or fresh id: item}}, products sold in the last month only."""
+    out, fresh = {}, [f for f in load_fresh() if "codes" in f]
     for c in json.loads((ROOT / "pipeline" / "chains.json").read_text(encoding="utf-8")):
         path = DATA / "raw" / f"{c['id']}.json"
         if not path.exists():
             continue
         raw = json.loads(path.read_text(encoding="utf-8"))
         since = str(dt.date.fromisoformat(raw["date"]) - dt.timedelta(days=30))
-        items = {i["code"]: i for i in raw["items"]
-                 if len(i["code"]) in (12, 13) and not i["weighted"] and i["price"] > 0
-                 and (not i["sold"] or i["sold"] >= since)}
+        sold = {i["code"]: i for i in raw["items"] if i["price"] > 0 and (not i["sold"] or i["sold"] >= since)}
+        items = {k: i for k, i in sold.items() if len(k) in (12, 13) and not i["weighted"]}
+        for f in fresh:
+            i = sold.get(f["codes"].get(c["id"]))
+            if i and i["weighted"]:  # the price of one kilo
+                items[f["id"]] = i
         out[c["id"]] = {"date": raw["date"], "items": items}
+    return out
+
+
+def sane(code: str, chain: str, chains: dict) -> bool:
+    """Stocked by the chain, at a price in line with the other chains."""
+    if code not in chains[chain]["items"]:
+        return False
+    prices = [x["items"][code]["price"] for x in chains.values() if code in x["items"]]
+    mid, here = statistics.median(prices), chains[chain]["items"][code]["price"]
+    return here <= MAX_PRICE and max(here / mid, mid / here) <= MAX_SPREAD
+
+
+def fresh_products(chains: dict[str, dict], images: dict[str, str]) -> list[dict]:
+    """The hand-picked goods as catalog entries; `kind` sets them apart from packaged groceries.
+
+    A photo of the very product is used when there is one, else our general photo.
+    """
+    out = []
+    for f in load_fresh():
+        at = [c for c in sorted(chains) if sane(f["id"], c, chains)]
+        if at:
+            mid = statistics.median(chains[c]["items"][f["id"]]["price"] for c in at)
+            out.append({"code": f["id"], "name": f["name"], "size": f["size"], "cat": f["cat"], "kind": f["kind"],
+                        "chains": at, "mid": round(mid, 2), "img": images.get(f["id"]) or f"products/fresh/{f['photo']}.jpg", "family": f["id"]})
     return out
 
 
@@ -115,7 +148,9 @@ def read(name: str, default):
 
 def main() -> None:
     chains = load_chains()
-    products = build(chains, read("images.json", {}), read("overrides.json", {}))
+    fresh = fresh_products(chains, read("images.json", {}))
+    ids = {p["code"] for p in fresh}
+    products = [p for p in build(chains, read("images.json", {}), read("overrides.json", {})) if p["code"] not in ids] + fresh
     (DATA / "catalog.json").write_text(
         "[\n" + ",\n".join(json.dumps(p, ensure_ascii=False) for p in products) + "\n]\n", encoding="utf-8")
     print(len(products), "products,", len({p["family"] for p in products}), "families,",

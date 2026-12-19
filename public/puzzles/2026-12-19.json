@@ -26,7 +26,7 @@
    "name": "תחבושת קוטקס נורמל",
    "size": "26 יחידות",
    "cat": "care",
-   "img": null,
+   "img": "products/fresh/x-pads.jpg",
    "price": 17.9
   },
   {
@@ -58,7 +58,7 @@
    "name": "טבליות למדיח פיניש קוואנטום לימון",
    "size": "60 יחידות",
    "cat": "clean",
-   "img": null,
+   "img": "products/fresh/x-tablets.jpg",
    "price": 63.9
   }
  ]

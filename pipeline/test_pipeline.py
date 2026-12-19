@@ -16,7 +16,7 @@ def item(name="במבה 80 גרם", price=4.0, qty="80.00", unit="גרם"):
 
 def product(n, family=None, chains=("a", "b"), mid=10.0, cat=None):
     return {"code": str(n), "name": f"מוצר {n}", "size": "1 ליטר", "cat": cat or f"c{n % 9}", "chains": list(chains),
-            "mid": mid, "img": None, "family": n if family is None else family}
+            "mid": mid, "img": "x.jpg", "family": n if family is None else family}
 
 
 class Parsing(unittest.TestCase):
@@ -83,6 +83,37 @@ class Year(unittest.TestCase):
         self.assertTrue(all(b - a >= schedule.FAMILY_GAP for v in seen.values() for a, b in zip(v, v[1:])))
 
 
+class Fresh(unittest.TestCase):
+    def setUp(self):
+        shelf = lambda kind, n: [{**product(f"{kind}{i}", cat=kind), "kind": kind, "family": f"{kind}{i}"} for i in range(n)]
+        self.products = [product(n, mid=2 + n % 50) for n in range(2000)]
+        self.fresh = shelf("produce", 40) + shelf("fish", 15) + shelf("butcher", 15) + shelf("electric", 40)
+
+    def test_one_produce_a_day_and_changing_extras(self):
+        days, spares = schedule.extend([], self.products + self.fresh, ["a", "b"], 150)
+        kind = {p["code"]: p["kind"] for p in self.fresh}
+        kinds = [[kind[c] for c in d["codes"] if c in kind] for d in days]
+        self.assertTrue(all(k.count("produce") == 1 and len(k) <= 2 and len(d["codes"]) == 7 for k, d in zip(kinds, days)))
+        extras = [next((k for k in day if k != "produce"), None) for day in kinds]
+        self.assertEqual(set(extras), {"fish", "butcher", "electric", None})
+        self.assertFalse(any(a and a == b for a, b in zip(extras, extras[1:])))
+        self.assertFalse(set(spares) & set(kind))
+        cat = {p["code"]: p["cat"] for p in self.products + self.fresh}
+        self.assertTrue(all(len({cat[c] for c in d["codes"]}) == 7 for d in days))
+        seen = collections.defaultdict(list)
+        for i, d in enumerate(days):
+            for c in d["codes"]:
+                seen[c].append(i)
+        self.assertTrue(all(b - a >= schedule.GAPS[kind[c]] for c, v in seen.items() for a, b in zip(v, v[1:])))
+
+    def test_out_of_season_is_replaced_by_its_own_kind(self):
+        products = {p["code"]: p for p in self.products[:3] + self.fresh[:3]}
+        chains = {"a": {"items": {c: {"price": 10} for c in ("0", "1", "2", "produce1", "produce2")}}}
+        days = [{"date": "2027-01-01", "chain": "a", "codes": ["produce1"]},
+                {"date": "2027-01-02", "chain": "a", "codes": ["0", "produce0"]}]
+        self.assertEqual(build.fill(days[1], chains, products, ["1"], days), ["0", "produce2"])
+
+
 class Publishing(unittest.TestCase):
     def test_missing_or_odd_price_uses_a_spare(self):
         products = {str(n): product(n) for n in range(4)}
@@ -92,17 +123,43 @@ class Publishing(unittest.TestCase):
         self.assertEqual(build.fill({"date": "d", "chain": "a", "codes": ["0", "1"]}, chains, products, spares), ["0", "3"])
         self.assertEqual(spares, ["2"])
 
+    def test_product_without_a_photo_is_replaced(self):
+        products = {str(n): product(n) for n in range(4)}
+        products["0"]["img"] = products["1"]["img"] = None
+        chains = {"a": {"items": {str(n): {"price": 10} for n in range(4)}}}
+        self.assertEqual(build.fill({"date": "d", "chain": "a", "codes": ["0", "2"]}, chains, products, ["1", "3"]), ["3", "2"])
+
+    def test_single_pixel_and_cut_off_photos_are_refused(self):
+        def jpeg(h, w):
+            return b"\xff\xd8\xff\xc0\x00\x0b\x08" + h.to_bytes(2, "big") + w.to_bytes(2, "big") + b"\x01\x01\x11\x00\xff\xd9"
+        self.assertTrue(build.picture(jpeg(400, 300)))
+        self.assertFalse(build.picture(jpeg(1, 1)))
+        self.assertFalse(build.picture(jpeg(400, 300)[:-2]))
+        self.assertFalse(build.picture(b"<html>"))
+
 
 class Committed(unittest.TestCase):
     """The real schedule, as checked in."""
 
-    def test_a_full_year_without_repeats(self):
+    def test_a_full_year_with_rested_products_and_photos(self):
         plan = catalog.read("schedule.json", None)
         if plan is None:
             self.skipTest("no schedule yet")
         codes = [c for d in plan["days"] for c in d["codes"]]
         self.assertGreaterEqual(len(plan["days"]), 365)
-        self.assertEqual(len(codes), len(set(codes)))
+        fresh = {f["id"]: f["kind"] for f in catalog.load_fresh()}
+        seen = collections.defaultdict(list)
+        for i, d in enumerate(plan["days"]):
+            for c in d["codes"]:
+                seen[c].append(i)
+        self.assertTrue(all(b - a >= schedule.PACKAGED_GAP for c, v in seen.items() if c not in fresh for a, b in zip(v, v[1:])))
+        public = catalog.ROOT / "public"
+        for path in sorted((public / "puzzles").glob("*.json")):
+            if path.stem >= "2026-12-19":
+                for item in catalog.json.loads(path.read_text(encoding="utf-8"))["items"]:
+                    self.assertTrue(item["img"] and build.picture((public / item["img"]).read_bytes()), (path.stem, item["name"]))
+        mixed = [d for d in plan["days"] if d["date"] >= "2026-12-20"]
+        self.assertTrue(all(sum(fresh.get(c) == "produce" for c in d["codes"]) == 1 for d in mixed))
         self.assertTrue(all(len(d["codes"]) == 7 for d in plan["days"]))
         dates = [dt.date.fromisoformat(d["date"]) for d in plan["days"]]
         self.assertTrue(all((b - a).days == 1 for a, b in zip(dates, dates[1:])))

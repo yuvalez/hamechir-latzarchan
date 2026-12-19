@@ -6,60 +6,60 @@
  "pricesFrom": "2026-12-18",
  "items": [
   {
-   "id": "7290000136158",
-   "name": "פפסי זירו",
-   "size": "1.5 ליטר",
-   "cat": "drinks",
-   "img": "products/7290000136158.jpg",
-   "price": 6.6
+   "id": "7613036314114",
+   "name": "נס קפה גולד",
+   "size": "200 גרם",
+   "cat": "hot",
+   "img": "products/7613036314114.jpg",
+   "price": 48.9
   },
   {
-   "id": "8934878081811",
-   "name": "דפי אורז 22 ס\"מ",
-   "size": "400 גרם",
-   "cat": "pantry",
-   "img": "products/8934878081811.jpg",
-   "price": 11.9
+   "id": "shoulder-roast",
+   "name": "צלי כתף בקר טרי",
+   "size": "מחיר לק\"ג",
+   "cat": "meat",
+   "img": "products/fresh/shoulder-roast.jpg",
+   "price": 114.9
   },
   {
-   "id": "7622202268298",
-   "name": "שוקולד חלב מילקה",
-   "size": "90 גרם",
-   "cat": "sweets",
-   "img": "products/7622202268298.jpg",
-   "price": 8.9
+   "id": "apple-hermon",
+   "name": "תפוח עץ חרמון",
+   "size": "מחיר לק\"ג",
+   "cat": "produce",
+   "img": "products/fresh/apple-hermon.jpg",
+   "price": 10.9
   },
   {
-   "id": "7290116536255",
-   "name": "עוגי דגני בוקר",
-   "size": "500 גרם",
-   "cat": "cereal",
-   "img": null,
-   "price": 21.9
+   "id": "7290116538174",
+   "name": "בדין אקסטרה ספא הרמוני",
+   "size": "960 מ\"ל",
+   "cat": "clean",
+   "img": "products/7290116538174.jpg",
+   "price": 16.9
   },
   {
-   "id": "5740900403253",
-   "name": "ממרח לורפק עם מלח",
-   "size": "500 גרם",
-   "cat": "cans",
-   "img": "products/5740900403253.jpg",
-   "price": 29.9
-  },
-  {
-   "id": "4810168064211",
-   "name": "סלט איקרה עם פורל וסלמון מעושנים",
-   "size": "180 גרם",
-   "cat": "cans",
-   "img": "products/4810168064211.jpg",
-   "price": 17.9
-  },
-  {
-   "id": "7290001258774",
-   "name": "גבינת מוצרלה בייבי",
-   "size": "150 גרם",
+   "id": "7290107932080",
+   "name": "חלב מועשר יוטבתה בבקבוק 3%",
+   "size": "1 ליטר",
    "cat": "dairy",
-   "img": null,
-   "price": 14.9
+   "img": "products/7290107932080.jpg",
+   "price": 8.6
+  },
+  {
+   "id": "7290000066318",
+   "name": "במבה",
+   "size": "80 גרם",
+   "cat": "snacks",
+   "img": "products/7290000066318.jpg",
+   "price": 3.9
+  },
+  {
+   "id": "7290003643387",
+   "name": "סוכר לבן בצנצנת",
+   "size": "1 ק\"ג",
+   "cat": "pantry",
+   "img": "products/7290003643387.jpg",
+   "price": 11.9
   }
  ]
 }

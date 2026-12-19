@@ -42,10 +42,11 @@ cd address && npx wrangler pages deploy --branch main                           
 - `pipeline/fetch.py`: downloads each branch's full price file to `data/raw/` (not committed)
 - `pipeline/names.py`: cleans label names, reads sizes, assigns categories
 - `pipeline/catalog.py`: picks usable products, `data/catalog.json`
-- `pipeline/images.py`: finds photos on Open Food Facts, `data/images.json`
-- `pipeline/schedule.py`: plans the year, `data/schedule.json`; `python3 pipeline/schedule.py 730` adds a second year without touching planned days
+- `pipeline/images.py`: finds photos on Open Food Facts and its sister sites, `data/images.json`; products without a photo are never used
+- `pipeline/schedule.py`: plans the year, `data/schedule.json`; `python3 pipeline/schedule.py 730` adds a second year without touching planned days, `--from 2027-01-05` plans that day and later ones again (then run `pipeline/build.py`)
+- `pipeline/fresh.json`: hand-picked produce, fish, butchery (price per kilo, each chain's own code) and electricals; their photos are in `public/products/fresh`, credited in `data/credits.json` and `public/credits.html`
 - `pipeline/build.py`: fills in current prices and swaps unavailable products for spares
 - `data/overrides.json` (optional): `{"<barcode>": {"name": "…", "size": "…", "cat": "…", "drop": true}}` corrects or removes a product
 - `sprites/`: draws all pixel art; `python3 sprites/draw.py` and `python3 sprites/scenery.py`
 
-Prices come from the files chains must publish under Israel's food law. Product photos: Open Food Facts, CC BY-SA.
+Prices come from the files chains must publish under Israel's food law. Product photos: Open Food Facts, CC BY-SA, and Wikimedia Commons (see `public/credits.html`).

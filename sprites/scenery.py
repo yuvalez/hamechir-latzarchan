@@ -49,7 +49,16 @@ def bread(f):
 def frozen(f):
     f.r(14, 22, 4, 8, "skin"); f.o(8, 2, 16, 14, "pink"); f.r(8, 9, 16, 14, "pink"); f.r(8, 9, 3, 14, "red"); f.p([(8, 9), (24, 9), (24, 13), (19, 16), (14, 12), (8, 15)], "brown"); f.o(10, 4, 12, 8, "brown")
 def meat(f):
-    f.o(3, 8, 20, 16, "pink"); f.o(6, 11, 13, 10, "red"); f.p([(20, 15), (29, 8), (29, 24)], "pink"); f.r(7, 13, 2, 2, "ink"); f.line([(12, 12), (13, 16), (12, 19)], "pink")
+    f.o(4, 6, 24, 20, "paper"); f.o(6, 8, 20, 16, "red"); f.o(17, 10, 7, 7, "paper"); f.o(19, 12, 3, 3, "silver")
+    f.line([(9, 14), (13, 12)], "pink"); f.line([(10, 19), (16, 20)], "pink"); f.line([(13, 16), (15, 15)], "pink")
+def veg(f):
+    f.line([(17, 10), (13, 3)], "green", 2); f.line([(18, 10), (20, 2)], "green", 2); f.line([(19, 11), (26, 5)], "darkgreen", 2)
+    f.p([(12, 10), (21, 11), (22, 16), (9, 29), (7, 28)], "orange"); f.line([(13, 15), (16, 16)], "red"); f.line([(12, 20), (14, 21)], "red")
+def electric(f):
+    f.r(10, 3, 3, 8, "silver"); f.r(19, 3, 3, 8, "silver"); f.r(7, 10, 18, 5, "steel"); f.p([(8, 15), (23, 15), (20, 23), (11, 23)], "grey")
+    f.r(14, 23, 4, 7, "ink"); f.p([(17, 11), (12, 18), (15, 18), (14, 22), (19, 16), (16, 16)], "yellow")
+def fish(f):
+    f.o(3, 8, 20, 16, "blue"); f.o(5, 14, 16, 9, "silver"); f.p([(20, 15), (29, 8), (29, 24)], "blue"); f.r(7, 13, 2, 2, "ink"); f.line([(12, 11), (13, 15), (12, 20)], "navy")
 def baby(f):
     f.o(12, 1, 8, 8, "skin"); f.r(9, 8, 14, 4, "blue"); f.r(8, 12, 16, 17, "white"); f.r(8, 18, 16, 11, "paper")
     for y in (15, 19, 23): f.r(19, y, 4, 1, "blue")
@@ -120,7 +129,7 @@ def icon(paint) -> Image.Image:
 if __name__ == "__main__":
     ICONS.mkdir(parents=True, exist_ok=True)
     names = ["drinks", "alcohol", "dairy", "pantry", "cereal", "sweets", "snacks", "cans", "hot", "bread", "frozen", "meat",
-             "baby", "care", "clean", "paper", "produce", "pets"]
+             "baby", "care", "clean", "paper", "produce", "pets", "veg", "fish", "electric"]
     icons = {n: icon(globals()[n]) for n in names}
     for n, im in icons.items():
         im.save(ICONS / f"{n}.png", optimize=True)
@@ -134,6 +143,6 @@ if __name__ == "__main__":
         sheet = Image.new("RGB", (6 * 128 + 720, 600), "#ffffff")
         for i, im in enumerate(icons.values()):
             b = im.resize((128, 128), Image.NEAREST); sheet.paste(b, (i % 6 * 128, i // 6 * 128), b)
-        b = m.im.resize((192, 192), Image.NEAREST); sheet.paste(b, (0, 400), b)
+        b = m.im.resize((192, 192), Image.NEAREST); sheet.paste(b, (480, 400), b)
         sheet.paste(s.resize((720, 600), Image.NEAREST), (768, 0))
         sheet.save(sys.argv[1])

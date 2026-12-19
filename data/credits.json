@@ -1,0 +1,920 @@
+[
+{
+"photo": "tomato",
+"name": "עגבניות",
+"title": "Tomato je.jpg",
+"by": "Softeis",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+},
+{
+"photo": "cucumber",
+"name": "מלפפונים",
+"title": "0106 komkommer sealed.jpg",
+"by": "Frits weet het",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:0106_komkommer_sealed.jpg"
+},
+{
+"photo": "zucchini",
+"name": "קישואים",
+"title": "CSA-Striped-Zucchini.jpg",
+"by": "Evan-Amos",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:CSA-Striped-Zucchini.jpg"
+},
+{
+"photo": "pepper-red",
+"name": "פלפל אדום",
+"title": "RedBellPepper.jpg",
+"by": "Renee Comet (photographer)",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:RedBellPepper.jpg"
+},
+{
+"photo": "pepper-green",
+"name": "פלפל ירוק",
+"title": "1074783 Paprika.jpg",
+"by": "Uhw",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:1074783_Paprika.jpg"
+},
+{
+"photo": "eggplant",
+"name": "חצילים",
+"title": "Aubergine.jpg",
+"by": "Horst Frank",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Aubergine.jpg"
+},
+{
+"photo": "cabbage",
+"name": "כרוב לבן",
+"title": "Brassica oleracea2.jpg",
+"by": "לא ידוע",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea2.jpg"
+},
+{
+"photo": "cabbage-red",
+"name": "כרוב אדום",
+"title": "Redcabbage-planted.jpg",
+"by": "Stickpen",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Redcabbage-planted.jpg"
+},
+{
+"photo": "cauliflower",
+"name": "כרובית",
+"title": "Chou-fleur 02.jpg",
+"by": "Coyau",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Chou-fleur_02.jpg"
+},
+{
+"photo": "beet",
+"name": "סלק",
+"title": "Beets-Bundle.jpg",
+"by": "Evan-Amos",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"page": "https://commons.wikimedia.org/wiki/File:Beets-Bundle.jpg"
+},
+{
+"photo": "radish",
+"name": "צנון",
+"title": "085 Eski Juva Bozori, mercat de Chorsu (Taixkent), raves.jpg",
+"by": "Enric",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:085_Eski_Juva_Bozori,_mercat_de_Chorsu_(Taixkent),_raves.jpg"
+},
+{
+"photo": "kohlrabi",
+"name": "קולורבי",
+"title": "KohlrabiinMarket.jpg",
+"by": "Secretlondon",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:KohlrabiinMarket.jpg"
+},
+{
+"photo": "mushrooms",
+"name": "פטריות טריות בתפזורת",
+"title": "Champignons Agaricus.jpg",
+"by": "Darkone (talk · contribs)",
+"license": "CC BY-SA 2.5",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Champignons_Agaricus.jpg"
+},
+{
+"photo": "sweet-potato",
+"name": "בטטה",
+"title": "5aday sweet potato.jpg",
+"by": "לא ידוע",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:5aday_sweet_potato.jpg"
+},
+{
+"photo": "carrot",
+"name": "גזר",
+"title": "Carrots on Display.jpg",
+"by": "MarkBuckawicki",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"page": "https://commons.wikimedia.org/wiki/File:Carrots_on_Display.jpg"
+},
+{
+"photo": "onion-red",
+"name": "בצל אדום",
+"title": "Red Onion on White.JPG",
+"by": "Colin",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG"
+},
+{
+"photo": "garlic",
+"name": "שום",
+"title": "Garlic.jpg",
+"by": "Donovan Govan.",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Garlic.jpg"
+},
+{
+"photo": "butternut",
+"name": "דלעת ערמונים",
+"title": "Cucurbita moschata Butternut 2012 G2.jpg",
+"by": "George Chernilevsky",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Cucurbita_moschata_Butternut_2012_G2.jpg"
+},
+{
+"photo": "pumpkin",
+"name": "דלעת",
+"title": "Au marché - portions de potirons.JPG",
+"by": "Dinkum",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"page": "https://commons.wikimedia.org/wiki/File:Au_march%C3%A9_-_portions_de_potirons.JPG"
+},
+{
+"photo": "cherry-tomato",
+"name": "עגבניות שרי",
+"title": "Tomates cerises Luc Viatour.jpg",
+"by": "Luc Viatour",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Tomates_cerises_Luc_Viatour.jpg"
+},
+{
+"photo": "lemon",
+"name": "לימון",
+"title": "Lemon.jpg",
+"by": "André Karwath aka Aka",
+"license": "CC BY-SA 2.5",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Lemon.jpg"
+},
+{
+"photo": "avocado",
+"name": "אבוקדו",
+"title": "Owoce Awokado.jpg",
+"by": "Agnieszka Kwiecień (Nova)",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Owoce_Awokado.jpg"
+},
+{
+"photo": "banana",
+"name": "בננות",
+"title": "Bananas on black background 02.jpg",
+"by": "Krzysztof Golik",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Bananas_on_black_background_02.jpg"
+},
+{
+"photo": "orange",
+"name": "תפוזים",
+"title": "Oranges - whole-halved-segment.jpg",
+"by": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg"
+},
+{
+"photo": "clementine",
+"name": "קלמנטינות",
+"title": "Clementines (01014)s.jpg",
+"by": "Rhododendrites",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Clementines_(01014)s.jpg"
+},
+{
+"photo": "grapefruit-red",
+"name": "אשכולית אדומה",
+"title": "Citrus paradisi (Grapefruit, pink) white bg.jpg",
+"by": "Citrus_paradisi_(Grapefruit,_pink).jpg: א (Aleph) derivative work: — raeky",
+"license": "CC BY-SA 2.5",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Citrus_paradisi_(Grapefruit,_pink)_white_bg.jpg"
+},
+{
+"photo": "pomelo",
+"name": "פומלה",
+"title": "Pomelo fruit.jpg",
+"by": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pomelo_fruit.jpg"
+},
+{
+"photo": "pomelit",
+"name": "פומלית",
+"title": "Oroblanco (sweetie) fruits.jpg",
+"by": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Oroblanco_(sweetie)_fruits.jpg"
+},
+{
+"photo": "pear",
+"name": "אגסים",
+"title": "Pear DS.jpg",
+"by": "Augustus Binu : flickr",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pear_DS.jpg"
+},
+{
+"photo": "grapes-red",
+"name": "ענבים אדומים",
+"title": "(Red Grapes) A grape is a fruiting berry of the deciduous woody vines of the botanical genus Vitis.JPG",
+"by": "David Adam Kess",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:(Red_Grapes)_A_grape_is_a_fruiting_berry_of_the_deciduous_woody_vines_of_the_botanical_genus_Vitis.JPG"
+},
+{
+"photo": "grapes-green",
+"name": "ענבים ירוקים",
+"title": "Thompson seedless grapes.JPG",
+"by": "Glane23",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Thompson_seedless_grapes.JPG"
+},
+{
+"photo": "pomegranate",
+"name": "רימונים",
+"title": "Pomegranate Juice (2019).jpg",
+"by": "Augustus Binu : flickr",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
+},
+{
+"photo": "persimmon",
+"name": "אפרסמון",
+"title": "Fuyu Persimmon (Diospyros Kaki).jpg",
+"by": "Joe Ravi",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Fuyu_Persimmon_(Diospyros_Kaki).jpg"
+},
+{
+"photo": "mango",
+"name": "מנגו",
+"title": "Mangos - single and halved.jpg",
+"by": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+},
+{
+"photo": "melon",
+"name": "מלון",
+"title": "Lebensmittel-Galiamelone1-Asio.JPG",
+"by": "Asio otus",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Lebensmittel-Galiamelone1-Asio.JPG"
+},
+{
+"photo": "watermelon",
+"name": "אבטיח",
+"title": "Watermelons.jpg",
+"by": "Steve Evans",
+"license": "CC BY 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Watermelons.jpg"
+},
+{
+"photo": "apple-smith",
+"name": "תפוח עץ ירוק גרנד סמית",
+"title": "Granny Smith Apples.jpg",
+"by": "לא ידוע",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Granny_Smith_Apples.jpg"
+},
+{
+"photo": "apple-pink",
+"name": "תפוח עץ פינק ליידי",
+"title": "Pink Lady Apple (4107712628).jpg",
+"by": "Veganbaking.net from USA",
+"license": "CC BY-SA 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pink_Lady_Apple_(4107712628).jpg"
+},
+{
+"photo": "apple-gold",
+"name": "תפוח עץ מוזהב",
+"title": "Golden Delicious apples.jpg",
+"by": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Golden_Delicious_apples.jpg"
+},
+{
+"photo": "apple-gala",
+"name": "תפוח עץ גאלה",
+"title": "Gala apples on cloth.jpg",
+"by": "Nerd271",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Gala_apples_on_cloth.jpg"
+},
+{
+"photo": "apple-hermon",
+"name": "תפוח עץ חרמון",
+"title": "2020-03-14 23 55 38 A single Nature's Promise Organic Red Delicious Apple in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+"by": "Famartin",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2020-03-14_23_55_38_A_single_Nature%27s_Promise_Organic_Red_Delicious_Apple_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+},
+{
+"photo": "apple-jonathan",
+"name": "תפוח עץ יונתן",
+"title": "Apfel 083 Jonathan-Abkoemmling (fcm).jpg",
+"by": "Photograph: Frank C. Müller, Frankfurt am Main",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Apfel_083_Jonathan-Abkoemmling_(fcm).jpg"
+},
+{
+"photo": "dates",
+"name": "תמר מג'הול ענק",
+"title": "Świeży daktyl MEDJOOL.jpg",
+"by": "ORGANIChouse",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%C5%9Awie%C5%BCy_daktyl_MEDJOOL.jpg"
+},
+{
+"photo": "bream",
+"name": "דניס טרי נקי",
+"title": "Sparus aurata Sardinia 1.JPG",
+"by": "Roberto Pillon",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sparus_aurata_Sardinia_1.JPG"
+},
+{
+"photo": "bass",
+"name": "לברק טרי נקי",
+"title": "Dicentrarchus labrax (Belgium).jpg",
+"by": "Hans Hillewaert",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Dicentrarchus_labrax_(Belgium).jpg"
+},
+{
+"photo": "tilapia",
+"name": "אמנון (מושט) טרי נקי",
+"title": "Oreochromis-niloticus-Nairobi.JPG",
+"by": "Bjørn Christian Tørrissen",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Oreochromis-niloticus-Nairobi.JPG"
+},
+{
+"photo": "mullet",
+"name": "בורי טרי נקי",
+"title": "A preserved mullet.jpg",
+"by": "Gihan Jayaweera",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:A_preserved_mullet.jpg"
+},
+{
+"photo": "white-fillet",
+"name": "פילה דניס טרי",
+"title": "Pangasius meat.jpg",
+"by": "Brücke-Osteuropa",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"page": "https://commons.wikimedia.org/wiki/File:Pangasius_meat.jpg"
+},
+{
+"photo": "trout",
+"name": "פורל טרי",
+"title": "Trout.jpg",
+"by": "Jonathunder",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Trout.jpg"
+},
+{
+"photo": "carp",
+"name": "קרפיון טרי",
+"title": "Cyprinus carpio 2008 G1 (cropped).jpg",
+"by": "George Chernilevsky",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg"
+},
+{
+"photo": "meagre",
+"name": "מוסר ים טרי",
+"title": "Argyrosomus regius.501 - Aquarium Finisterrae.jpg",
+"by": "Fernando Losada Rodríguez",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Argyrosomus_regius.501_-_Aquarium_Finisterrae.jpg"
+},
+{
+"photo": "barramundi",
+"name": "דג ברמונדי טרי",
+"title": "Barramundi in the Sydney Fish Market.jpg",
+"by": "Oraola",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Barramundi_in_the_Sydney_Fish_Market.jpg"
+},
+{
+"photo": "chicken",
+"name": "עוף שלם טרי",
+"title": "Ayam kampung free range chicken meat Indonesia.JPG",
+"by": "Sakurai Midori",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Ayam_kampung_free_range_chicken_meat_Indonesia.JPG"
+},
+{
+"photo": "breast",
+"name": "חזה עוף טרי",
+"title": "Krůtí prsa.jpg",
+"by": "Dezidor",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Kr%C5%AFt%C3%AD_prsa.jpg"
+},
+{
+"photo": "liver",
+"name": "כבד עוף טרי",
+"title": "3058Cusine foods of Bulacan 01.jpg",
+"by": "Judgefloro",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"page": "https://commons.wikimedia.org/wiki/File:3058Cusine_foods_of_Bulacan_01.jpg"
+},
+{
+"photo": "chicken-ground",
+"name": "עוף טחון טרי",
+"title": "Cacatfood4 (5717210230).jpg",
+"by": "pathwithpaws from Seattle, USA",
+"license": "CC BY-SA 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Cacatfood4_(5717210230).jpg"
+},
+{
+"photo": "beef-ground",
+"name": "בשר בקר טחון טרי",
+"title": "Hakket-oksekoed.jpg",
+"by": "Gajda-13 at Danish Wikipedia",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Hakket-oksekoed.jpg"
+},
+{
+"photo": "entrecote",
+"name": "סטייק אנטריקוט בקר טרי",
+"title": "Grillfleisch Rindersteak Ribeye (26152657274).jpg",
+"by": "dronepicr",
+"license": "CC BY 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Grillfleisch_Rindersteak_Ribeye_(26152657274).jpg"
+},
+{
+"photo": "shoulder",
+"name": "כתף בקר טרי",
+"title": "Högrev, rå.jpg",
+"by": "Hangsna",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:H%C3%B6grev,_r%C3%A5.jpg"
+},
+{
+"photo": "shoulder-roast",
+"name": "צלי כתף בקר טרי",
+"title": "20241123 Rindsuppe 004 (54250401408).jpg",
+"by": "Tauralbus",
+"license": "CC BY 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:20241123_Rindsuppe_004_(54250401408).jpg"
+},
+{
+"photo": "shank",
+"name": "שריר בקר טרי",
+"title": "Beinscheibe.jpg",
+"by": "Benutzer:Rainer Zenz / Rainer Zenz at German Wikipedia",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Beinscheibe.jpg"
+},
+{
+"photo": "asado",
+"name": "אסאדו בקר עם עצם טרי",
+"title": "대통령상에 빛나는 행주한우.jpg",
+"by": "고양축산농협",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%ED%86%B5%EB%A0%B9%EC%83%81%EC%97%90_%EB%B9%9B%EB%82%98%EB%8A%94_%ED%96%89%EC%A3%BC%ED%95%9C%EC%9A%B0.jpg"
+},
+{
+"photo": "ribs",
+"name": "צלעות בקר טרי",
+"title": "-2021-10-31 Rib of Beef, Trimingham, Norfolk.JPG",
+"by": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:-2021-10-31_Rib_of_Beef,_Trimingham,_Norfolk.JPG"
+},
+{
+"photo": "lamb-ribs",
+"name": "צלעות כבש קפוא",
+"title": "Rack Carré d'agneau.JPG",
+"by": "User:Stephane8888 (Stephane8888 Wiktionnaire)",
+"license": "CC BY-SA 2.5",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+"page": "https://commons.wikimedia.org/wiki/File:Rack_Carr%C3%A9_d%27agneau.JPG"
+},
+{
+"photo": "e-battery",
+"name": "סוללות AA",
+"title": "Three batteries.JPG",
+"by": "Meganbeckett27",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Three_batteries.JPG"
+},
+{
+"photo": "e-battery-c",
+"name": "סוללות C אנרג'ייזר מקס",
+"title": "C matchstick-1.jpg",
+"by": "Lead holder",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:C_matchstick-1.jpg"
+},
+{
+"photo": "e-earphones",
+"name": "אוזניות חוטיות עם מיקרופון",
+"title": "Earphones BW 2011-12-10 15-49-08.JPG",
+"by": "Berthold Werner",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Earphones_BW_2011-12-10_15-49-08.JPG"
+},
+{
+"photo": "e-headset",
+"name": "אוזניות גיימינג עם מיקרופון",
+"title": "Plantronics headset.jpg",
+"by": "Petey21",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"page": "https://commons.wikimedia.org/wiki/File:Plantronics_headset.jpg"
+},
+{
+"photo": "e-blender",
+"name": "בלנדר שייקר",
+"title": "2023030201 KOENIC-Mixer Hochformat 2023.jpg",
+"by": "VSchagow",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2023030201_KOENIC-Mixer_Hochformat_2023.jpg"
+},
+{
+"photo": "e-handblender",
+"name": "בלנדר מוט בראון",
+"title": "Pürierstab-1.jpg",
+"by": "Rainer Z ...",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:P%C3%BCrierstab-1.jpg"
+},
+{
+"photo": "e-bulb",
+"name": "נורות לד 12W",
+"title": "Led-lampa.jpg",
+"by": "Zátonyi Sándor, (ifj.) Fizped",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Led-lampa.jpg"
+},
+{
+"photo": "e-oven",
+"name": "טוסטר אובן",
+"title": "Air fried potato slices in toaster oven.jpg",
+"by": "Infrogmation of New Orleans",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Air_fried_potato_slices_in_toaster_oven.jpg"
+},
+{
+"photo": "e-grill",
+"name": "טוסטר גריל נירוסטה",
+"title": "Sandwich toaster open.jpg",
+"by": "לא ידוע",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Sandwich_toaster_open.jpg"
+},
+{
+"photo": "e-toaster",
+"name": "טוסטר לחיצה",
+"title": "Toaster1.jpg",
+"by": "No machine-readable author provided. Peng assumed (based on copyright claims).",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Toaster1.jpg"
+},
+{
+"photo": "e-cord",
+"name": "כבל מאריך",
+"title": "Verlengsnoer op haspel (extension cord).jpg",
+"by": "Rasbak",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+"page": "https://commons.wikimedia.org/wiki/File:Verlengsnoer_op_haspel_(extension_cord).jpg"
+},
+{
+"photo": "e-iron",
+"name": "מגהץ אדים קרמי 2200W",
+"title": "Teal and white electric steam iron - side view.jpg",
+"by": "Sokolikmawwer0",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Teal_and_white_electric_steam_iron_-_side_view.jpg"
+},
+{
+"photo": "e-carcharger",
+"name": "מטען לרכב PD 20W",
+"title": "Car 12V DC plug.jpg",
+"by": "Turbotom1 at English Wikipedia)",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Car_12V_DC_plug.jpg"
+},
+{
+"photo": "e-charger",
+"name": "מטען קיר USB כפול",
+"title": "ADTEC-USBcharger-APD-V140AC2-BK 002.jpg",
+"by": "RuinDig/Yuki Uchida",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:ADTEC-USBcharger-APD-V140AC2-BK_002.jpg"
+},
+{
+"photo": "e-dryer",
+"name": "מייבש שיער מקצועי",
+"title": "Hairdryer 20101109.jpg",
+"by": "Batholith (talk)",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Hairdryer_20101109.jpg"
+},
+{
+"photo": "e-microwave",
+"name": "מיקרוגל",
+"title": "Micro linea.JPG",
+"by": "b:sv:Ekir (talk | contribs)",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Micro_linea.JPG"
+},
+{
+"photo": "e-clipper",
+"name": "מכונת תספורת וזקן",
+"title": "Hair Clipper - Wahl (51013604297).jpg",
+"by": "ajay_suresh",
+"license": "CC BY 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Hair_Clipper_-_Wahl_(51013604297).jpg"
+},
+{
+"photo": "e-heater",
+"name": "מפזר חום עומד",
+"title": "Stufa a resistenza.JPG",
+"by": "Scheggia.agm at Italian Wikipedia",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Stufa_a_resistenza.JPG"
+},
+{
+"photo": "e-splitter",
+"name": "מפצל חשמל 1 ל-3",
+"title": "Pikendusjuhe.jpg",
+"by": "Wikirobert007",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Pikendusjuhe.jpg"
+},
+{
+"photo": "e-kettle",
+"name": "קומקום חשמלי",
+"title": "Eletric kettle 02.jpg",
+"by": "Shams948",
+"license": "CC0",
+"licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"page": "https://commons.wikimedia.org/wiki/File:Eletric_kettle_02.jpg"
+},
+{
+"photo": "e-radiator",
+"name": "רדיאטור חשמלי",
+"title": "Oil heater2.jpg",
+"by": "Farin12",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Oil_heater2.jpg"
+},
+{
+"photo": "e-speaker",
+"name": "רמקול P32 PRO",
+"title": "JBL Flip 3 bluetooth speaker (DSCF2653).jpg",
+"by": "Trougnouf",
+"license": "CC BY 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:JBL_Flip_3_bluetooth_speaker_(DSCF2653).jpg"
+},
+{
+"photo": "e-cable",
+"name": "כבל טעינה USB-C",
+"title": "Raspberry Pi Wall Adapter Power Supply - 5.1VDC, 3.0A, 15.3W (USB-C) - 49316581933.jpg",
+"by": "SparkFun Electronics",
+"license": "CC BY 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Wall_Adapter_Power_Supply_-_5.1VDC,_3.0A,_15.3W_(USB-C)_-_49316581933.jpg"
+},
+{
+"photo": "e-cable-lightning",
+"name": "כבל USB לאייפון",
+"title": "Lightning Cable (51826100650).jpg",
+"by": "ajay_suresh",
+"license": "CC BY 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Lightning_Cable_(51826100650).jpg"
+},
+{
+"photo": "e-powerbank",
+"name": "סוללת גיבוי לטלפון",
+"title": "Portable power bank.jpg",
+"by": "Santeri Viinamäki",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Portable_power_bank.jpg"
+},
+{
+"photo": "e-mixer",
+"name": "מיקסר ידני רטרו",
+"title": "Viking 5-Speed Hand Mixer (4695735699).jpg",
+"by": "Veganbaking.net from USA",
+"license": "CC BY-SA 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Viking_5-Speed_Hand_Mixer_(4695735699).jpg"
+},
+{
+"photo": "x-pads",
+"name": "תחבושות היגייניות",
+"title": "Vlozka0711.JPG",
+"by": "Pastorius",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Vlozka0711.JPG"
+},
+{
+"photo": "x-tablets",
+"name": "טבליות למדיח",
+"title": "Spülmaschinentabs dishwasher detergent tablets 2434.jpg",
+"by": "Elke Wetzig",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Sp%C3%BClmaschinentabs_dishwasher_detergent_tablets_2434.jpg"
+},
+{
+"photo": "onion",
+"name": "בצל יבש",
+"title": "Allium cepa (2944502550).jpg",
+"by": "Alex Lomas",
+"license": "CC BY 2.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+"page": "https://commons.wikimedia.org/wiki/File:Allium_cepa_(2944502550).jpg"
+},
+{
+"photo": "potato",
+"name": "תפוחי אדמה לבנים",
+"title": "Potatoes 2.jpg",
+"by": "Tiia Monto",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Potatoes_2.jpg"
+},
+{
+"photo": "potato-red",
+"name": "תפוחי אדמה אדומים",
+"title": "Patates.jpg",
+"by": "Scott Bauer, USDA ARS",
+"license": "Public domain",
+"licenseUrl": "",
+"page": "https://commons.wikimedia.org/wiki/File:Patates.jpg"
+},
+{
+"photo": "salmon-fillet",
+"name": "פילה סלמון טרי",
+"title": "Salmon2.jpg",
+"by": "Tiia Monto",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Salmon2.jpg"
+},
+{
+"photo": "wings",
+"name": "כנפיים עוף טרי",
+"title": "Raw chicken wings.jpg",
+"by": "ProjectManhattan",
+"license": "CC BY-SA 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_wings.jpg"
+},
+{
+"photo": "thighs",
+"name": "כרעיים עוף טרי",
+"title": "Raw leg chicken quarters.jpg",
+"by": "Baoothersks",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Raw_leg_chicken_quarters.jpg"
+},
+{
+"photo": "pargiot",
+"name": "פרגיות עוף טרי",
+"title": "Raw chicken thighs.jpg",
+"by": "gran",
+"license": "CC BY 3.0",
+"licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+"page": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg"
+},
+{
+"photo": "e-scale",
+"name": "משקל מטבח נירוסטה",
+"title": "Digital kitchen scale KE 901-0329.jpg",
+"by": "Raimond Spekking",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Digital_kitchen_scale_KE_901-0329.jpg"
+},
+{
+"photo": "e-kettle-plastic",
+"name": "קומקום פלסטיק לבן דילאור",
+"title": "2023 Czajnik elektryczny N'OVEEN.jpg",
+"by": "Jacek Halicki",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_N%27OVEEN.jpg"
+},
+{
+"photo": "papaya",
+"name": "פפאיה",
+"title": "Papaya half.jpg",
+"by": "OKJaguar",
+"license": "CC BY-SA 4.0",
+"licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+"page": "https://commons.wikimedia.org/wiki/File:Papaya_half.jpg"
+}
+]

@@ -3,63 +3,63 @@
  "date": "2026-12-23",
  "chain": "שופרסל דיל",
  "branch": "פתח תקווה, יכין סנטר",
- "pricesFrom": "2026-12-18",
+ "pricesFrom": "2026-12-19",
  "items": [
   {
-   "id": "5900951321221",
-   "name": "שוקולד מיניס M&M",
-   "size": "135 גרם",
-   "cat": "dairy",
-   "img": "products/5900951321221.jpg",
-   "price": 16.9
+   "id": "4810168061487",
+   "name": "פילה הרינג בשמן",
+   "size": "400 גרם",
+   "cat": "fish",
+   "img": "products/4810168061487.jpg",
+   "price": 19.9
   },
   {
-   "id": "7290003009640",
-   "name": "סחוט טרי תפוז",
-   "size": "1 ליטר",
-   "cat": "drinks",
-   "img": "products/7290003009640.jpg",
-   "price": 17.9
+   "id": "7296073693109",
+   "name": "סוללות AA",
+   "size": "8 יחידות",
+   "cat": "electric",
+   "img": "products/fresh/e-battery.jpg",
+   "price": 14.9
   },
   {
-   "id": "7290019056478",
-   "name": "משקה ספרינג טי אפרסק",
-   "size": "1.5 ליטר",
-   "cat": "drinks",
-   "img": "products/7290019056478.jpg",
+   "id": "8002267002270",
+   "name": "פולרטי חטיף קרח בטעם פירות DOLFIN",
+   "size": "400 גרם",
+   "cat": "cans",
+   "img": "products/8002267002270.jpg",
+   "price": 11.0
+  },
+  {
+   "id": "7613036984430",
+   "name": "קפסולות סטארבקס ורונה",
+   "size": "55 גרם",
+   "cat": "hot",
+   "img": "products/7613036984430.jpg",
+   "price": 23.9
+  },
+  {
+   "id": "clementine",
+   "name": "קלמנטינות",
+   "size": "מחיר לק\"ג",
+   "cat": "produce",
+   "img": "products/fresh/clementine.jpg",
    "price": 7.9
   },
   {
-   "id": "8000500032237",
-   "name": "בונבוניירה פררו רושר",
-   "size": "375 גרם",
+   "id": "8000380007219",
+   "name": "וופל לואקר אגוז",
+   "size": "175 גרם",
    "cat": "sweets",
-   "img": "products/8000500032237.jpg",
-   "price": 54.9
+   "img": "products/8000380007219.jpg",
+   "price": 14.9
   },
   {
-   "id": "7290105439499",
-   "name": "מנה מאסטר שף מיונז",
-   "size": "481 גרם",
-   "cat": "pantry",
-   "img": "products/7290105439499.jpg",
-   "price": 12.9
-  },
-  {
-   "id": "8007178223547",
-   "name": "חומץ בלסמי מצומצם גקובזי",
-   "size": "250 מ\"ל",
-   "cat": "pantry",
-   "img": "products/8007178223547.jpg",
-   "price": 26.9
-  },
-  {
-   "id": "4823077626364",
-   "name": "שוקולד אורירי לבן רושן",
-   "size": "80 גרם",
-   "cat": "dairy",
-   "img": "products/4823077626364.jpg",
-   "price": 10.9
+   "id": "7290018471937",
+   "name": "שוופס מוגז פירות תות ליים",
+   "size": "1.5 ליטר",
+   "cat": "drinks",
+   "img": "products/7290018471937.jpg",
+   "price": 8.9
   }
  ]
 }

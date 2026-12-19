@@ -1,0 +1,65 @@
+{
+ "number": 15,
+ "date": "2027-01-01",
+ "chain": "טיב טעם",
+ "branch": "נתניה",
+ "pricesFrom": "2026-12-18",
+ "items": [
+  {
+   "id": "grapes-green",
+   "name": "ענבים ירוקים",
+   "size": "מחיר לק\"ג",
+   "cat": "produce",
+   "img": "products/fresh/grapes-green.jpg",
+   "price": 31.9
+  },
+  {
+   "id": "turkey-ground",
+   "name": "הודו טחון טרי",
+   "size": "מחיר לק\"ג",
+   "cat": "meat",
+   "img": "products/fresh/chicken-ground.jpg",
+   "price": 44.9
+  },
+  {
+   "id": "7290119385577",
+   "name": "אלפרו משקה סויה וניל בקירור",
+   "size": "1 ליטר",
+   "cat": "dairy",
+   "img": "products/7290119385577.jpg",
+   "price": 12.9
+  },
+  {
+   "id": "7290116537207",
+   "name": "בדין מרכך מרוכז אלגנס קייר",
+   "size": "960 מ\"ל",
+   "cat": "clean",
+   "img": "products/7290116537207.jpg",
+   "price": 16.9
+  },
+  {
+   "id": "7290106576537",
+   "name": "חומוס מסעדה צבר",
+   "size": "700 גרם",
+   "cat": "cans",
+   "img": "products/7290106576537.jpg",
+   "price": 11.9
+  },
+  {
+   "id": "7290015597210",
+   "name": "מאגדת קורנטו פרווה 6 יח טבעוני",
+   "size": "378 גרם",
+   "cat": "frozen",
+   "img": "products/7290015597210.jpg",
+   "price": 40.9
+  },
+  {
+   "id": "4823077614699",
+   "name": "ביסקוויט וניל רושן",
+   "size": "185 גרם",
+   "cat": "sweets",
+   "img": "products/4823077614699.jpg",
+   "price": 7.2
+  }
+ ]
+}

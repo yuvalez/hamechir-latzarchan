@@ -54,7 +54,7 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
             {SCORES_URL && <li>בסיום הניקוד נשלח בלי שם ובלי פרטים מזהים, כדי להשוות אותו לשאר השחקנים. אנחנו גם סופרים פעולות במשחק, רק כסיכום יומי של כולם יחד.</li>}
           </ul>
         </details>
-        <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>. המשחק אינו קשור לרשתות השיווק.</p>
+        <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>, ו־<a href="./credits.html">צלמים ב־Wikimedia Commons</a>. המשחק אינו קשור לרשתות השיווק.</p>
       </section>
     </main>
   )
