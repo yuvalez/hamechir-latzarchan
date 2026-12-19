@@ -1,7 +1,8 @@
 // Collects anonymous daily scores and says how one compares. POST / {day, game, score} -> {others, below, above, average}
+// Also counts how each product was guessed. POST /guess {day, item, kind} -> {low, high, hit}, this guess included
 // Also adds up what players do, as daily totals. POST /events {name: count}
 import { israelDay, previousDay } from '../src/day'
-import { MAX_TOTAL } from '../src/game'
+import { ITEMS, MAX_TOTAL } from '../src/game'
 
 const SITES = ['https://yuvalez.github.io']
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/
@@ -9,6 +10,12 @@ const GAME = /^[0-9a-f-]{36}$/
 
 const EVENT = /^(visit|returning|help|item[1-7]|lock_(slider|buttons|typed)|timeout|perfect|seconds|share_tap|share_done|result_(cashier|coupons|hungry|milk|tourist|nostalgic|screamer|phone))$/
 const MOST = { seconds: 210 } // 7 products, 30 seconds each
+
+/** Today, or yesterday for a game that ran past midnight. */
+function playable(day) {
+  const today = israelDay(Date.now())
+  return day === today || day === previousDay(today)
+}
 
 async function count(body, env) {
   const entries = Object.entries(body ?? {})
@@ -18,6 +25,18 @@ async function count(body, env) {
   const today = israelDay(Date.now())
   await env.DB.batch(entries.map(([name, n]) => add.bind(today, name, n)))
   return 204
+}
+
+// The seven products of a day, each with at most four counters. `none` is a timeout.
+async function guess(body, env) {
+  const { day, item, kind } = body ?? {}
+  if (!playable(day) || !Number.isInteger(item) || item < 0 || item >= ITEMS || !['low', 'high', 'hit', 'none'].includes(kind)) return null
+  const [, { results }] = await env.DB.batch([
+    env.DB.prepare('INSERT INTO guesses VALUES (?, ?, ?, 1) ON CONFLICT (day, item, kind) DO UPDATE SET n = n + 1').bind(day, item, kind),
+    env.DB.prepare('SELECT kind, n FROM guesses WHERE day = ? AND item = ?').bind(day, item),
+  ])
+  const n = Object.fromEntries(results.map(r => [r.kind, r.n]))
+  return { low: n.low ?? 0, high: n.high ?? 0, hit: n.hit ?? 0 }
 }
 
 export default {
@@ -33,16 +52,21 @@ export default {
     }
     if (request.method !== 'POST') return reply(405)
     if (!headers['Access-Control-Allow-Origin']) return reply(403)
-    const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? '' })
+    const { pathname } = new URL(request.url)
+    // Guesses have their own allowance, so they never use up the one for final scores.
+    const { success } = await (pathname === '/guess' ? env.GUESS_LIMIT : env.LIMIT).limit({ key: request.headers.get('CF-Connecting-IP') ?? '' })
     if (!success) return reply(429)
 
     const text = await request.text()
     let body
     try { body = text.length < 1000 ? JSON.parse(text) : null } catch { body = null }
-    if (new URL(request.url).pathname === '/events') return reply(await count(body, env))
+    if (pathname === '/events') return reply(await count(body, env))
+    if (pathname === '/guess') {
+      const tally = await guess(body, env)
+      return tally ? Response.json(tally, { headers }) : reply(400)
+    }
     const { day, game, score } = body ?? {}
-    const today = israelDay(Date.now())
-    const valid = (day === today || day === previousDay(today)) && typeof game === 'string' && GAME.test(game) &&
+    const valid = playable(day) && typeof game === 'string' && GAME.test(game) &&
       Number.isInteger(score) && score >= 0 && score <= MAX_TOTAL
     if (!valid) return reply(400)
 

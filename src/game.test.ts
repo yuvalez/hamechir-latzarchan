@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { crowdText, newGameId } from './crowd'
+import { crowdText, kind, newGameId, tallyText } from './crowd'
 import { clock, israelDay, nextMidnight, previousDay } from './day'
-import { guessedHigh, isPuzzle, nudge, parsePrice, points, shareText, shopper, snap, toPos, toPrice, total, type Guess, type Puzzle } from './game'
+import { arrow, basket, guessedHigh, isPuzzle, nudge, parsePrice, points, shareText, shopper, snap, toPos, toPrice, total, type Guess, type Puzzle } from './game'
 import { SHOPPERS } from './shoppers'
 import { load, secondsLeft, streak, type Plays } from './store'
 
@@ -16,9 +16,9 @@ describe('points', () => {
     expect(points(15, 10)).toBe(points(10 / 1.5, 10))
     expect(points(12, 10)).toBeGreaterThan(points(13, 10))
   })
-  it('adds a bonus within 10 agorot, and no further', () => {
-    for (const [g, p] of [[10, 10], [30, 29.9], [4.1, 4.2], [4.3, 4.2], [70, 69.9]]) expect(points(g, p)).toBe(150)
-    for (const [g, p] of [[10.11, 10], [30, 29.8], [29.5, 29.9]]) expect(points(g, p)).toBe(100)
+  it('adds a bonus within 10 agorot or 1%, whichever is larger, and no further', () => {
+    for (const [g, p] of [[10, 10], [30, 29.9], [4.1, 4.2], [4.3, 4.2], [70, 69.9], [64.5, 63.9], [30, 29.8]]) expect(points(g, p)).toBe(150)
+    for (const [g, p] of [[10.11, 10], [29.5, 29.9], [64.6, 63.9], [5.61, 5.5]]) expect(points(g, p)).toBe(100)
   })
   it('gives nothing for a timeout', () => expect(points(null, 10)).toBe(0))
 })
@@ -73,6 +73,18 @@ describe('price input', () => {
     }
     expect(nudge(0.1, -1)).toBe(0.1)
   })
+  it('can reach a perfect match with the slider alone, at any shelf price', () => {
+    const stops = Array.from({ length: 1001 }, (_, pos) => toPrice(pos))
+    for (let a = 10; a <= 1990; a++) expect(stops.some(s => points(s, a / 10) === 150), `${a / 10}`).toBe(true)
+  })
+  it('always moves with the arrow keys, inside the slider', () => {
+    for (let a = 10; a <= 2000; a++) {
+      const p = a / 10
+      if (p < 200) expect(arrow(p, 1)).toBeGreaterThan(p)
+      if (p > 1) expect(arrow(p, -1)).toBeLessThan(p)
+    }
+    expect([arrow(200, 1), arrow(1, -1)]).toEqual([200, 1])
+  })
   it('reads typed prices', () => {
     expect([parsePrice('12.90'), parsePrice('12,9'), parsePrice('5.')]).toEqual([12.9, 12.9, 5])
     for (const t of ['', '0', 'abc', '-4', '1.234', '1e3']) expect(parsePrice(t)).toBeNull()
@@ -118,7 +130,31 @@ it('shares without giving prices away', () => {
   expect(isPuzzle(p)).toBe(true)
   expect(isPuzzle({ ...p, items: items.slice(1) })).toBe(false)
   const g: Guess[] = [10, 12, 15, 30, null, 10, 10]
-  expect(shareText(p, g, 'צייד', '✂️', '')).toBe(`המחיר לצרחן #3\n✂️ צייד · ${total(g, TEN)} נק׳\n🎯🟨🟧🟥⬛🎯🎯`)
+  expect(shareText(p, g, 'צייד', '✂️', '')).toBe(`המחיר לצרחן #3\n✂️ צייד · ${total(g, TEN)} נק׳\n🎯🟨🟧🟥⬛🎯🎯\n🧾 פספסתי את מחיר הסל ב־45%`)
+  expect(shareText(p, TEN, 'צייד', '✂️', '')).toContain('כמעט בול')
+  expect(shareText(p, Array(7).fill(null), 'צייד', '✂️', '')).not.toContain('🧾')
+})
+
+it('adds up the basket without the products that timed out', () => {
+  expect(basket([8, null, 12], [10, 50, 20])).toEqual({ guessed: 20, real: 30, missed: 1, pct: 33 })
+  expect(basket([null], [10]).pct).toBeNull()
+})
+
+describe('how others guessed a product', () => {
+  it('sorts a guess', () => {
+    expect([kind(5, 10), kind(15, 10), kind(10.1, 10), kind(null, 10)]).toEqual(['low', 'high', 'hit', 'none'])
+  })
+  it('says nothing before three others, then counts, then percentages', () => {
+    expect(tallyText({ low: 1, high: 1, hit: 0 }, 'low')).toBe('')
+    expect(tallyText({ low: 3, high: 1, hit: 1 }, 'low')).toBe('שאר השחקנים: 3 מתוך 5 ניחשו נמוך מדי, אחד מתוך 5 פגע בול')
+    expect(tallyText({ low: 25, high: 71, hit: 4 }, 'low')).toBe('שאר השחקנים: 71% ניחשו גבוה מדי, 4% פגעו בול')
+    expect(tallyText({ low: 500, high: 1, hit: 1 }, 'low')).toContain('99% ניחשו נמוך מדי, פחות מ־1% פגעו בול')
+  })
+  it('handles nobody and everybody hitting', () => {
+    expect(tallyText({ low: 3, high: 0, hit: 0 }, 'hit')).toContain('רק לך יצא בול')
+    expect(tallyText({ low: 3, high: 0, hit: 0 }, 'none')).toContain('אף אחד לא פגע בול')
+    expect(tallyText({ low: 0, high: 0, hit: 3 }, 'low')).toBe('כל האחרים פגעו בול')
+  })
 })
 
 describe('comparison with other players', () => {

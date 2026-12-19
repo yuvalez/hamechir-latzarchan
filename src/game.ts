@@ -14,8 +14,8 @@ const ZERO = Math.log(2) // double or half the price scores nothing
 
 const off = (guess: number, price: number) => Math.abs(Math.log(guess / price))
 
-/** Within 10 agorot: the slider moves in half and whole shekels, so it can reach 30 but not 29.90. */
-export const perfect = (guess: Guess, price: number) => guess !== null && Math.abs(guess - price) <= 0.1 + 1e-9
+/** Within 10 agorot or 1% of the price, whichever is larger, so expensive products are not harder to hit. */
+export const perfect = (guess: Guess, price: number) => guess !== null && Math.abs(guess - price) <= Math.max(0.1, price * 0.01) + 1e-9
 
 export function points(guess: Guess, price: number): number {
   if (guess === null || !(guess > 0)) return 0
@@ -61,7 +61,7 @@ export const MAX = 200
 export const STEPS = 1000
 
 export function snap(price: number): number {
-  const step = price < 20 ? 0.1 : price < 50 ? 0.5 : 1
+  const step = price < 50 ? 0.1 : 0.5
   return Math.min(MAX, Math.max(MIN, Math.round(Math.round(price / step) * step * 100) / 100))
 }
 /** One press of + or −: always 10 agorot, whatever the price. */
@@ -69,6 +69,12 @@ export const nudge = (price: number, dir: 1 | -1) => Math.max(0.1, Math.round((p
 export const toPrice = (pos: number) => snap(MIN * (MAX / MIN) ** (pos / STEPS))
 export const toPos = (price: number) =>
   Math.round((STEPS * Math.log(Math.min(MAX, Math.max(MIN, price)) / MIN)) / Math.log(MAX / MIN))
+
+/** One arrow key on the slider: about 3%, and never less than 10 agorot, which is more than 3% of the cheapest prices. */
+export function arrow(price: number, dir: 1 | -1): number {
+  const to = toPrice(Math.min(STEPS, Math.max(0, toPos(price) + dir * 5)))
+  return Math.min(MAX, Math.max(MIN, (to - price) * dir >= 0.1 - 1e-9 ? to : nudge(price, dir)))
+}
 
 /** A typed price: accepts a comma as the decimal mark; null when it is not a usable price. */
 export function parsePrice(text: string): number | null {
@@ -78,12 +84,25 @@ export function parsePrice(text: string): number | null {
   return n > 0 ? n : null
 }
 
+/** What the player thought the basket costs against its real price, over the products they priced in time. */
+export function basket(guesses: Guess[], prices: number[]) {
+  let guessed = 0, real = 0, missed = 0
+  prices.forEach((p, i) => {
+    const g = guesses[i] ?? null
+    if (g === null) missed++
+    else { guessed += g; real += p }
+  })
+  return { guessed, real, missed, pct: real ? Math.round(Math.abs(guessed / real - 1) * 100) : null }
+}
+
 const square = (p: number) => (p > 100 ? '🎯' : p >= 90 ? '🟩' : p >= 60 ? '🟨' : p >= 30 ? '🟧' : '🟥')
 
 export function shareText(p: Puzzle, guesses: Guess[], title: string, emoji: string, url: string): string {
   const prices = p.items.map(i => i.price)
   const row = prices.map((x, i) => ((guesses[i] ?? null) === null ? '⬛' : square(points(guesses[i], x)))).join('')
-  return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)} נק׳`, row, url].filter(Boolean).join('\n')
+  const { pct } = basket(guesses, prices)
+  const missed = pct === null ? '' : pct === 0 ? '🧾 ניחשתי את מחיר הסל כמעט בול' : `🧾 פספסתי את מחיר הסל ב־${pct}%`
+  return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)} נק׳`, row, missed, url].filter(Boolean).join('\n')
 }
 
 export function isPuzzle(x: unknown): x is Puzzle {

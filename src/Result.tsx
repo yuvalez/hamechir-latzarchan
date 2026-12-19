@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { clock, nextMidnight } from './day'
 import { compare, crowdText, SCORES_URL, type Crowd } from './crowd'
-import { BONUS, perfect, points, shareText, type Puzzle } from './game'
+import { basket, BONUS, perfect, points, shareText, type Puzzle } from './game'
 import { track } from './metrics'
 import { shekels } from './Round'
 import { byId, SHOPPERS, type Shopper } from './shoppers'
@@ -26,6 +26,19 @@ function Comparison({ day, game, score }: { day: string; game: string; score: nu
   const [title, detail] = crowd === null ? ['משווים מול שאר הקונים…', ''] : crowd === 'failed'
     ? ['אין השוואה כרגע', 'לא הצלחנו להשוות לשחקנים אחרים. הניקוד שלך שמור.'] : crowdText(crowd)
   return <section className="crowd" role="status"><b>{title}</b><p>{detail}</p></section>
+}
+
+function Basket({ guesses, prices }: { guesses: Play['guesses']; prices: number[] }) {
+  const { guessed, real, missed, pct } = basket(guesses, prices)
+  if (pct === null) return null
+  return (
+    <section className="basket">
+      <p>חשבת שהסל עולה <b>{shekels(guessed)} ₪</b></p>
+      <p>הוא עולה <b>{shekels(real)} ₪</b></p>
+      <p>{pct === 0 ? 'כמעט בול!' : `ניחשת ${pct}% ${guessed > real ? 'יותר מדי' : 'פחות מדי'}.`}
+        {missed > 0 && (missed === 1 ? ' לא כולל מוצר אחד שנגמר בו הזמן.' : ` לא כולל ${missed} מוצרים שנגמר בהם הזמן.`)}</p>
+    </section>
+  )
 }
 
 interface Props { puzzle: Puzzle; play: Play; plays: Plays; isToday: () => boolean; onNewDay: () => void }
@@ -72,6 +85,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
           <div><dt>רצף</dt><dd>{days}<small> {days === 1 ? 'יום' : 'ימים'}</small></dd></div>
           <div><dt>החידה הבאה</dt><dd>{open ? 'פתוחה' : <b dir="ltr">{clock(nextMidnight(now) - now)}</b>}</dd></div>
         </dl>
+        <Basket guesses={play.guesses} prices={puzzle.items.map(i => i.price)} />
         {hits > 0 && <p className="bonus">🎯 {hits === 1 ? 'פגיעת בול אחת' : `${hits} פגיעות בול`}: {hits * BONUS} נקודות בונוס</p>}
         {SCORES_URL && play.game && <Comparison day={puzzle.date} game={play.game} score={score} />}
         {open && <button className="go" onClick={onNewDay}>לחידה של היום</button>}
@@ -88,6 +102,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
               <small>{perfect(play.guesses[i], it.price) && '🎯 '}{points(play.guesses[i], it.price)} נק׳</small>
             </li>
           ))}
+          <li className="sum"><span>סה״כ</span><b>{shekels(puzzle.items.reduce((sum, i) => sum + i.price, 0))} ₪</b></li>
           <li className="from">{puzzle.chain}, {puzzle.branch}. מחירי מדף מ־{puzzle.pricesFrom.split('-').reverse().join('.')}</li>
         </ul>
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, shopper, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
+import { kind, SCORES_URL, tallyText, tell } from './crowd'
+import { arrow, BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, shopper, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
 import { track, type Method } from './metrics'
 import { secondsLeft, type Play } from './store'
 
@@ -18,6 +19,12 @@ export function Round({ puzzle, play, onShow, onLock, onFinish }: Props) {
   const [index, setIndex] = useState(play.guesses.length)
   const locked = play.guesses.length > index
   const item = puzzle.items[index]
+  const [others, setOthers] = useState({ index: -1, text: '' })
+  const lock = (guess: Guess) => {
+    onLock(index, guess)
+    const mine = kind(guess, item.price)
+    void tell(puzzle.date, index, mine).then(t => t && setOthers({ index, text: tallyText(t, mine) }))
+  }
 
   const counted = useRef(false)
   useEffect(() => {
@@ -45,8 +52,9 @@ export function Round({ puzzle, play, onShow, onLock, onFinish }: Props) {
         </ol>
       </header>
       {locked
-        ? <Reveal key={`r${index}`} item={item} guess={play.guesses[index]} last={index === ITEMS - 1} onNext={() => setIndex(i => i + 1)} />
-        : <Ask key={`a${index}`} item={item} number={index + 1} shownAt={play.shownAt} onShow={onShow} onLock={g => onLock(index, g)} />}
+        ? <Reveal key={`r${index}`} item={item} guess={play.guesses[index]} last={index === ITEMS - 1}
+            others={others.index === index ? others.text : ''} onNext={() => setIndex(i => i + 1)} />
+        : <Ask key={`a${index}`} item={item} number={index + 1} shownAt={play.shownAt} onShow={onShow} onLock={lock} />}
     </main>
   )
 }
@@ -124,9 +132,15 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
       </div>
       <div className="dial">
         <button type="button" onClick={() => step(-1)} aria-label="פחות">−</button>
-        <input type="range" id="slider" min={0} max={STEPS} step={5} value={price === null ? toPos(14) : toPos(price)} aria-label="מחיר בשקלים"
+        <input type="range" id="slider" min={0} max={STEPS} value={price === null ? toPos(14) : toPos(price)} aria-label="מחיר בשקלים"
           aria-valuetext={price === null ? 'עוד לא נבחר מחיר' : `${shekels(price)} שקלים`} className={price === null ? 'unset' : ''}
-          onChange={e => change(shekels(toPrice(Number(e.target.value))), 'slider')} />
+          onChange={e => change(shekels(toPrice(Number(e.target.value))), 'slider')} onKeyDown={e => {
+            // The page runs right to left, so left is up. One slider step is too small to change a low price.
+            const dir = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? 1 : ['ArrowRight', 'ArrowDown'].includes(e.key) ? -1 : 0
+            if (dir === 0) return
+            e.preventDefault()
+            change(shekels(arrow(price ?? 14, dir)), 'slider')
+          }} />
         <button type="button" onClick={() => step(1)} aria-label="יותר">+</button>
         <span className="ends" aria-hidden="true"><i>{MIN} ₪</i><i>{MAX} ₪</i></span>
       </div>
@@ -135,7 +149,9 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
   )
 }
 
-function Reveal({ item, guess, last, onNext }: { item: Item; guess: Guess; last: boolean; onNext: () => void }) {
+interface RevealProps { item: Item; guess: Guess; last: boolean; others: string; onNext: () => void }
+
+function Reveal({ item, guess, last, others, onNext }: RevealProps) {
   const next = useRef<HTMLButtonElement>(null)
   useEffect(() => next.current?.focus({ preventScroll: true }), [])
   const p = points(guess, item.price)
@@ -157,6 +173,7 @@ function Reveal({ item, guess, last, onNext }: { item: Item; guess: Guess; last:
         <p><b>{gap}</b>{guess !== null && <span>הניחוש שלך: {shekels(guess)} ₪</span>}</p>
         <p className={perfect(guess, item.price) ? 'pts perfect' : 'pts'}><b>{p}</b> נק׳</p>
       </div>
+      {SCORES_URL && <p className="others" role="status">{others}</p>}
       <button ref={next} className="go" onClick={onNext}>{last ? 'איזה קונה יצא לי?' : 'למוצר הבא'}</button>
     </div>
   )

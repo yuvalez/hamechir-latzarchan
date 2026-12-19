@@ -23,7 +23,7 @@ The current day's puzzle is never changed once it has been written.
 
 ## Comparing scores
 
-`server/` is a small Cloudflare Worker with a D1 database. The game sends the day, the score and a random id made for that one game; no names, and addresses are not stored. `VITE_SCORES_URL` in `.env.production` is its address; when empty, the comparison is not shown.
+`server/` is a small Cloudflare Worker with a D1 database. The game sends the day, the score and a random id made for that one game; no names, and addresses are not stored. After each product it also sends whether the guess was too low, too high or a perfect match, kept only as daily totals; the others' guesses are shown once there are three. `VITE_SCORES_URL` in `.env.production` is its address; when empty, the comparison is not shown.
 
 ```
 cd server
@@ -47,6 +47,6 @@ cd address && npx wrangler pages deploy --branch main                           
 - `pipeline/fresh.json`: hand-picked produce, fish, butchery (price per kilo, each chain's own code) and electricals; their photos are in `public/products/fresh`, credited in `data/credits.json` and `public/credits.html`
 - `pipeline/build.py`: fills in current prices and swaps unavailable products for spares
 - `data/overrides.json` (optional): `{"<barcode>": {"name": "…", "size": "…", "cat": "…", "drop": true}}` corrects or removes a product
-- `sprites/`: draws all pixel art; `python3 sprites/draw.py` and `python3 sprites/scenery.py`
+- `sprites/`: draws all pixel art; `python3 sprites/draw.py`, `python3 sprites/scenery.py` and `python3 sprites/card.py` (the link preview picture; its address in `index.html` must be a full one)
 
 Prices come from the files chains must publish under Israel's food law. Product photos: Open Food Facts, CC BY-SA, and Wikimedia Commons (see `public/credits.html`).
