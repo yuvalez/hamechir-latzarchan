@@ -114,6 +114,84 @@ class Fresh(unittest.TestCase):
         self.assertEqual(build.fill(days[1], chains, products, ["1"], days), ["0", "produce2"])
 
 
+class Basket(unittest.TestCase):
+    """The extra products of the basket game."""
+
+    def setUp(self):
+        prices = [4.9, 7.9, 9.9, 12.9, 14.9, 19.9, 24.9]
+        self.products = {str(n): product(n, mid=prices[n % 7]) for n in range(60)}
+        self.chains = {"a": {"items": {c: {"price": p["mid"]} for c, p in self.products.items()}}}
+        self.days = [{"date": str(schedule.START + dt.timedelta(days=i)), "chain": "a", "codes": []} for i in range(200)]
+        self.days[0]["codes"] = [str(n) for n in range(7)]
+
+    def pick(self, day=0, spares=(), **kw):
+        return build.pick_extras(self.days[day], self.days, self.chains, self.products, list(spares), **kw)
+
+    def test_five_categories_enough_wins_and_repeatable(self):
+        got = self.pick()
+        self.assertEqual(len({self.products[c]["cat"] for c in got}), 5)
+        self.assertGreaterEqual(build.wins([self.products[c]["mid"] for c in self.days[0]["codes"] + got]), build.MIN_WINS)
+        self.assertEqual(got, self.pick())
+
+    def test_small_shelf_may_give_two_of_a_category(self):
+        for p in self.products.values():
+            p["cat"] = f"c{int(p['code']) % 3}"
+        per_cat = collections.Counter(self.products[c]["cat"] for c in self.pick())
+        self.assertEqual((sum(per_cat.values()), max(per_cat.values())), (5, 2))
+
+    def test_never_what_is_coming_up_nor_anything_like_it(self):
+        first = self.pick()
+        self.days[1]["codes"], self.days[120]["codes"], self.days[121]["codes"] = [first[0]], ["50"], ["51"]
+        self.products["50"]["family"] = self.products[first[1]]["family"]  # another flavour of it
+        self.days[0]["extras"] = first  # chosen on an earlier night, before the plan changed
+        got = self.pick()
+        self.assertEqual(len(got), 5)
+        self.assertFalse({first[0], first[1], "50"} & set(got))
+        for c in self.products:  # far enough away is fine
+            if c not in first[2:] + ["51"] and c not in self.days[0]["codes"]:
+                self.products[c]["img"] = None
+        self.products.update({str(n): product(n, mid=9.9, cat="z") for n in (90,)})
+        self.chains["a"]["items"]["90"] = {"price": 9.9}
+        self.assertIn("51", self.pick())
+
+    def test_spares_and_recent_extras_stay_out(self):
+        first = self.pick()
+        self.days[1]["codes"], self.days[1]["extras"] = [str(n) for n in range(7, 14)], []
+        self.assertFalse(set(first) & set(self.pick(spares=first)))
+        self.days[0]["extras"] = first
+        self.assertFalse(set(first) & set(self.pick(day=1)))
+
+    def test_keeps_a_choice_that_still_fits(self):
+        other = next(p for n in range(99) if (p := self.shuffled(n)) != self.pick())
+        self.days[0]["extras"] = other
+        self.assertEqual(self.pick(), other)
+
+    def shuffled(self, n):
+        day = {**self.days[0], "date": str(schedule.START - dt.timedelta(days=500 + n))}
+        return build.pick_extras(day, self.days[:1], self.chains, {c: p for c, p in self.products.items() if int(c) > 6 or c in day["codes"]}, list(day["codes"]))
+
+    def test_no_photo_or_no_solution_means_no_basket(self):
+        self.assertEqual(self.pick(photo=lambda p: None), [])
+        for i in self.chains["a"]["items"].values():
+            i["price"] = 1
+        for p in self.products.values():
+            p["mid"] = 1
+        self.assertEqual(self.pick(), [])
+
+    def test_replacements_do_not_repeat_what_the_basket_showed(self):
+        self.days[0]["extras"], self.days[5]["codes"] = ["20"], ["gone"]
+        self.assertEqual(build.fill(self.days[5], self.chains, self.products, ["20", "21"], self.days), ["21"])
+
+    def test_new_days_keep_away_from_shown_extras(self):
+        products = [product(n, mid=2 + n % 50) for n in range(2000)]
+        start, _ = schedule.extend([], products, ["a"], 3)
+        plain, _ = schedule.extend(start, products, ["a"], 130)
+        start[2] = {**start[2], "extras": plain[3]["codes"][:5]}
+        longer, _ = schedule.extend(start, products, ["a"], 130)
+        soon = {c for d in longer[3:2 + catalog.SPOILER_GAP + 1] for c in d["codes"]}
+        self.assertFalse(soon & set(start[2]["extras"]))
+
+
 class Publishing(unittest.TestCase):
     def test_missing_or_odd_price_uses_a_spare(self):
         products = {str(n): product(n) for n in range(4)}
@@ -158,6 +236,16 @@ class Committed(unittest.TestCase):
             if path.stem >= "2026-12-19":
                 for item in catalog.json.loads(path.read_text(encoding="utf-8"))["items"]:
                     self.assertTrue(item["img"] and build.picture((public / item["img"]).read_bytes()), (path.stem, item["name"]))
+        family = {p["code"]: p["family"] for p in catalog.read("catalog.json", [])}
+        kin = lambda codes: {c for c in codes} | {family[c] for c in codes if c in family}
+        for i, d in enumerate(plan["days"]):  # the basket game never gives away what the main game asks next
+            if d.get("extras"):
+                soon = {k for e in plan["days"][i:i + catalog.SPOILER_GAP + 1] for k in kin(e["codes"])}
+                self.assertFalse(kin(d["extras"]) & soon, d["date"])
+                puzzle = catalog.json.loads((public / "puzzles" / f"{d['date']}.json").read_text(encoding="utf-8"))
+                self.assertEqual([x["id"] for x in puzzle["extras"]], d["extras"])
+                self.assertTrue(all(x["img"] and build.picture((public / x["img"]).read_bytes()) for x in puzzle["extras"]), d["date"])
+                self.assertGreaterEqual(build.wins([x["price"] for x in puzzle["items"] + puzzle["extras"]]), build.MIN_WINS, d["date"])
         mixed = [d for d in plan["days"] if d["date"] >= "2026-12-20"]
         self.assertTrue(all(sum(fresh.get(c) == "produce" for c in d["codes"]) == 1 for d in mixed))
         self.assertTrue(all(len(d["codes"]) == 7 for d in plan["days"]))

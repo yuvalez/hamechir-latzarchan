@@ -4,6 +4,8 @@
 
 A daily Hebrew game: guess the shelf price of 7 supermarket products, 30 seconds each, and find out which kind of shopper you are.
 
+After the seven products comes a second daily game, סל ב־100: from those seven and five more, fill a basket worth as close to ₪100 as possible without going over.
+
 ## Run it
 
 ```
@@ -23,7 +25,7 @@ The current day's puzzle is never changed once it has been written.
 
 ## Comparing scores
 
-`server/` is a small Cloudflare Worker with a D1 database. The game sends the day, the score and a random id made for that one game; no names, and addresses are not stored. After each product it also sends whether the guess was too low, too high or a perfect match, kept only as daily totals; the others' guesses are shown once there are three. `VITE_SCORES_URL` in `.env.production` is its address; when empty, the comparison is not shown.
+`server/` is a small Cloudflare Worker with a D1 database. The game sends the day, the score and a random id made for that one game; no names, and addresses are not stored. After each product it also sends whether the guess was too low, too high or a perfect match, kept only as daily totals; the others' guesses are shown once there are three. A place among the day's players is shown from 20 finished games, and the number of games since launch from 100. All of these are real counts. `VITE_SCORES_URL` in `.env.production` is its address; when empty, the comparison is not shown.
 
 ```
 cd server
@@ -46,6 +48,7 @@ cd address && npx wrangler pages deploy --branch main                           
 - `pipeline/schedule.py`: plans the year, `data/schedule.json`; `python3 pipeline/schedule.py 730` adds a second year without touching planned days, `--from 2027-01-05` plans that day and later ones again (then run `pipeline/build.py`)
 - `pipeline/fresh.json`: hand-picked produce, fish, butchery (price per kilo, each chain's own code) and electricals; their photos are in `public/products/fresh`, credited in `data/credits.json` and `public/credits.html`
 - `pipeline/build.py`: fills in current prices and swaps unavailable products for spares
+  It also picks the five extra products of the basket game. Their prices are shown, so none of them, nor anything similar, is asked in the main game within 120 days (`SPOILER_GAP`); a day where no set works simply has no basket game
 - `data/overrides.json` (optional): `{"<barcode>": {"name": "…", "size": "…", "cat": "…", "drop": true}}` corrects or removes a product
 - `sprites/`: draws all pixel art; `python3 sprites/draw.py`, `python3 sprites/scenery.py` and `python3 sprites/card.py` (the link preview picture; its address in `index.html` must be a full one)
 

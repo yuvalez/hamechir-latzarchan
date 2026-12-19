@@ -1,6 +1,9 @@
 import { previousDay } from './day'
 import { ITEMS, SECONDS, type Guess, type ShopperId } from './game'
 
+/** The basket game: the chosen products by id, and whether they went through the till. */
+export interface Cart { picks: string[]; done: boolean }
+
 export interface Play {
   guesses: Guess[]
   /** When the current product was first shown, so a refresh does not restart its clock. Null between products. */
@@ -8,6 +11,7 @@ export interface Play {
   result?: { score: number; shopper: ShopperId }
   /** Random, new for every game: lets the scores service count this game once without knowing who played. */
   game?: string
+  cart?: Cart
 }
 export type Plays = Record<string, Play>
 
@@ -43,5 +47,12 @@ export function streak(plays: Plays, today: string): number {
   }
   return n
 }
+
+/**
+ * Puts a product in or takes it out; a basket that went through the till no longer changes.
+ * Says which of the two rather than flipping, because a saved change may be applied more than once.
+ */
+export const setPick = (cart: Cart, id: string, on: boolean): Cart =>
+  cart.done || cart.picks.includes(id) === on ? cart : { ...cart, picks: on ? [...cart.picks, id] : cart.picks.filter(p => p !== id) }
 
 export const collected = (plays: Plays) => new Set(Object.values(plays).flatMap(p => (p.result ? [p.result.shopper] : [])))

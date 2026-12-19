@@ -5,6 +5,7 @@ export type Method = 'slider' | 'buttons' | 'typed'
 export type Metric =
   | 'visit' | 'returning' | 'help' | `item${number}` | `lock_${Method}` | 'timeout' | 'perfect' | 'seconds'
   | `result_${ShopperId}` | 'share_tap' | 'share_done'
+  | 'cart_open' | 'cart_done' | 'cart_win' | 'cart_share'
 
 const URL_BASE: string = import.meta.env.VITE_SCORES_URL ?? ''
 const on = URL_BASE !== '' && !navigator.webdriver // automated browsers are not players

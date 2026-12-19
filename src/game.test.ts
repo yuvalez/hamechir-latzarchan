@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { crowdText, kind, newGameId, tallyText } from './crowd'
+import { crowdText, gamesText, kind, newGameId, tallyText } from './crowd'
 import { clock, israelDay, nextMidnight, previousDay } from './day'
-import { arrow, basket, guessedHigh, isPuzzle, nudge, parsePrice, points, shareText, shopper, snap, toPos, toPrice, total, type Guess, type Puzzle } from './game'
+import { arrow, basket, cartShareText, closest, guessedHigh, isPuzzle, nudge, outcome, parsePrice, points, shareText, shelfOf, shopper, snap, sumAgorot, toPos, toPrice, total, type Guess, type Puzzle } from './game'
 import { SHOPPERS } from './shoppers'
-import { load, secondsLeft, streak, type Plays } from './store'
+import { load, secondsLeft, setPick, streak, type Plays } from './store'
 
 const TEN = Array<number>(7).fill(10)
 
@@ -140,6 +140,51 @@ it('adds up the basket without the products that timed out', () => {
   expect(basket([null], [10]).pct).toBeNull()
 })
 
+describe('סל ב־100', () => {
+  const items = Array.from({ length: 12 }, (_, i) => ({ id: `${(i * 5) % 12}`.padStart(2, '0'), name: 'במבה', size: '', cat: 'snacks', img: null, price: 10 }))
+  const day: Puzzle = { number: 3, date: '2026-12-20', chain: 'x', branch: 'y', pricesFrom: '', items: items.slice(0, 7), extras: items.slice(7) }
+  it('adds prices without rounding errors', () => {
+    expect(sumAgorot([0.1, 0.2, 99.7])).toBe(10000)
+    expect(sumAgorot(Array(10).fill(8.9))).toBe(8900)
+  })
+  it('wins from 95 to 100', () => {
+    expect([0, 9499, 9500, 9999, 10000, 10001].map(outcome)).toEqual(['under', 'under', 'win', 'win', 'exact', 'over'])
+  })
+  it('finds the closest basket, checked against every possible one', () => {
+    const prices = [29.9, 7.9, 14.9, 6.7, 49.9, 19.9, 4.2, 10.9, 23, 5.5, 63.9, 114.9]
+    let best = 0
+    for (let set = 0; set < 4096; set++) {
+      const sum = sumAgorot(prices.filter((_, i) => set & (1 << i)))
+      if (sum <= 10000) best = Math.max(best, sum)
+    }
+    expect(closest(prices)).toBe(best)
+    expect(closest([120, 130])).toBe(0)
+  })
+  it('mixes the new products in, and is off for a day without proper extras', () => {
+    const ids = shelfOf(day)!.map(i => i.id)
+    expect([new Set(ids).size, ids]).toEqual([12, [...ids].sort()])
+    for (const extras of [undefined, [], items.slice(8), [...items.slice(8), null], 'x']) {
+      const p = { ...day, extras } as Puzzle
+      expect([isPuzzle(p), shelfOf(p)]).toEqual([true, null])
+    }
+  })
+  it('changes the basket only until the till', () => {
+    const one = setPick({ picks: [], done: false }, 'a', true)
+    expect([one.picks, setPick(one, 'a', false).picks]).toEqual([['a'], []])
+    expect(setPick({ picks: ['a'], done: true }, 'b', true).picks).toEqual(['a'])
+  })
+  it('gives the same basket when a change is applied twice', () => {
+    const twice = (picks: string[], on: boolean) => setPick(setPick({ picks, done: false }, 'a', on), 'a', on).picks
+    expect([twice([], true), twice(['a'], false)]).toEqual([['a'], []])
+  })
+  it('shares the total only', () => {
+    expect(cartShareText(3, 9640, 'https://x/')).toBe('🛒 סל ב־100 #3\nהגעתי ל־₪96.40 🏆\nhttps://x/')
+    expect(cartShareText(3, 8000, '')).toBe('🛒 סל ב־100 #3\nהגעתי ל־₪80.00')
+    expect(cartShareText(3, 10420, '')).toContain('עברתי את ה־100: ₪104.20')
+    expect(cartShareText(3, 10000, '')).toContain('בול')
+  })
+})
+
 describe('how others guessed a product', () => {
   it('sorts a guess', () => {
     expect([kind(5, 10), kind(15, 10), kind(10.1, 10), kind(null, 10)]).toEqual(['low', 'high', 'hit', 'none'])
@@ -158,15 +203,18 @@ describe('how others guessed a product', () => {
 })
 
 describe('comparison with other players', () => {
-  const text = (others: number, below: number, above: number) => crowdText({ others, below, above, average: 400 }).join(' ')
-  it('gives the place, counting ties as equal', () => {
-    expect(text(0, 0, 0)).toContain('עוד אין עם מי להשוות')
-    expect(text(4, 2, 1)).toContain('מקום 2 מתוך 5')
-    expect(text(4, 2, 1)).toContain('2 מתוך 4')
+  const text = (others: number, below: number, above: number, score = 400) => crowdText({ others, below, above, average: 400 }, score).join(' ')
+  it('welcomes the first player of the day', () => expect(text(0, 0, 0)).toContain('פתחת את הקופה היום!'))
+  it('compares with the average until twenty have finished', () => {
+    expect(text(18, 2, 1, 450)).toBe('מעל הממוצע היום הפרש של 50 נקודות. הממוצע היום: 400.')
+    expect(text(18, 2, 1, 399)).toBe('מתחת לממוצע היום הפרש של נקודה אחת. הממוצע היום: 400.')
+    expect(text(1, 0, 0)).toContain('בדיוק בממוצע')
+    expect(text(19, 2, 1)).toContain('מקום 2 מתוך 20')
   })
-  it('uses percentages from ten other players, never rounding up to 100', () => {
-    expect(text(9, 8, 1)).not.toContain('%')
-    expect(text(200, 199, 1)).toContain('99%')
+  it('never rounds up to 100%', () => expect(text(200, 199, 1)).toContain('99%'))
+  it('tells the number of games from a hundred', () => {
+    expect([gamesText(null), gamesText(99)]).toEqual(['', ''])
+    expect(gamesText(1234)).toBe('כבר שוחקו 1,234 משחקים')
   })
   it('makes a new id for every game', () => {
     expect(newGameId()).toMatch(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/)

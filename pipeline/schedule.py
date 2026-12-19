@@ -18,7 +18,7 @@ import math
 import random
 import sys
 
-from catalog import DATA, ROOT, read
+from catalog import DATA, ROOT, SPOILER_GAP, read
 
 START = dt.date(2026, 12, 18)
 DAYS, PER_DAY, SPARES, FAMILY_GAP = 365, 7, 150, 90
@@ -115,6 +115,10 @@ def extend(days: list[dict], products: list[dict], chains: list[str], total: int
     used = {c for d in days for c in d["codes"]}
     family = {p["code"]: p["family"] for p in products}
     last = {family[c]: i for i, d in enumerate(days) for c in d["codes"] if c in family}
+    for i, d in enumerate(days):  # the basket game has shown the prices of these, so they wait longer
+        for c in d.get("extras", ()):
+            if c in family:
+                last[family[c]] = max(last.get(family[c], -999), i + SPOILER_GAP + 1 - FAMILY_GAP)
     missing = total - len(days)
     packaged = {p["code"]: p for p in products if not p.get("kind")}
     ranked = pick_pool([p for p in packaged.values() if p["code"] not in used], len(packaged))

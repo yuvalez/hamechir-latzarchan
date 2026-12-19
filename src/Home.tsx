@@ -1,4 +1,5 @@
-import { SCORES_URL } from './crowd'
+import { useEffect, useState } from 'react'
+import { allGames, gamesText, SCORES_URL } from './crowd'
 import { track } from './metrics'
 import { BONUS, type Puzzle } from './game'
 import { streak, type Plays } from './store'
@@ -18,6 +19,8 @@ interface Props {
 
 export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: Props) {
   const days = streak(plays, day)
+  const [games, setGames] = useState('')
+  useEffect(() => { void allGames().then(n => setGames(gamesText(n))) }, [])
   return (
     <main className="home">
       <div className="store">
@@ -43,6 +46,7 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
           ? <button className="go" onClick={onRetry}>לנסות שוב</button>
           : <button className="go" onClick={onPlay} disabled={!puzzle}>{started ? 'להמשיך במשחק' : 'נכנסים לסופר'}</button>}
         {days > 0 && <p className="streak">{days === 1 ? 'יום אחד ברצף' : `${days} ימים ברצף`}. משחקים היום כדי לא לשבור אותו.</p>}
+        {games && <p>{games}</p>}
         <details onToggle={e => e.currentTarget.open && track('help')}>
           <summary>איך משחקים</summary>
           <ul>

@@ -13,6 +13,7 @@ import names
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MIN_CHAINS, MAX_SPREAD, PRICE_RANGE = 3, 1.8, (2.0, 180.0)
+SPOILER_GAP = 120  # days between showing a product in the basket game and asking about it, or one like it, in the main game
 MAX_PRICE = 200.0  # the end of the slider in the game
 
 

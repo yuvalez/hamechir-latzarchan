@@ -1,22 +1,86 @@
 """Publish the next two weeks of puzzles to public/puzzles/ with current shelf prices.
 
 Today's puzzle and older ones are frozen once written, so a refresh never changes a game in progress.
+Each day also gets five extra products for the basket game (סל ב־100), never ones the main game is about to ask.
 """
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import json
 import os
+import random
 import sys
 import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from catalog import DATA, ROOT, load_chains, read, sane
+from catalog import DATA, ROOT, SPOILER_GAP, load_chains, read, sane
 
 OUT = ROOT / "public" / "puzzles"
 PHOTOS = ROOT / "public" / "products"
 AHEAD = 14
+EXTRAS, EXTRA_MAX_PRICE, EXTRA_REST = 5, 40, 60  # products added for the basket game, and days before one like it returns there
+BASKET = (9500, 10000)  # a winning basket, in agorot; the same numbers are in src/game.ts
+MIN_WINS, MIN_PICKS = 40, 4  # how many different winning baskets of at least this many products a day must offer
+
+
+def between(days: list[dict], date: str, start: int, end: int) -> list[dict]:
+    """The planned days from `start` to `end` days after this date, both included."""
+    if not days:
+        return []
+    here = dt.date.fromisoformat(date)
+    first, last = str(here + dt.timedelta(days=start)), str(here + dt.timedelta(days=end))
+    return [d for d in days if first <= d["date"] <= last]
+
+
+def families(days: list[dict], key: str, products: dict) -> set:
+    return {products[c]["family"] for d in days for c in d.get(key, ()) if c in products}
+
+
+def wins(prices: list[float]) -> int:
+    """How many different choices of these products make a winning basket."""
+    sums = [(0, 0)]
+    for p in prices:
+        sums += [(total + round(p * 100), n + 1) for total, n in sums]
+    return sum(BASKET[0] <= total <= BASKET[1] and n >= MIN_PICKS for total, n in sums)
+
+
+def pick_extras(day: dict, days: list[dict], chains: dict, products: dict, spares: list[str], photo=lambda p: p["img"]) -> list[str]:
+    """Five more products of the day's chain for the basket game, or none when no set works.
+
+    Left out: anything the main game asks in the next months, or may as a spare, with everything similar; the basket
+    game shows prices. Run it only when the codes of all upcoming days are final. Extras chosen before are kept if they still fit.
+    """
+    stock = chains[day["chain"]]["items"]
+    barred = (families(between(days, day["date"], 0, SPOILER_GAP), "codes", products)
+              | families(between(days, day["date"], -EXTRA_REST, -1), "extras", products)
+              | {products[s]["family"] for s in spares if s in products})
+    pool = sorted(c for c, p in products.items() if not p.get("kind") and p["img"] and p["family"] not in barred
+                  and sane(c, day["chain"], chains) and stock[c]["price"] <= EXTRA_MAX_PRICE)
+    base = [stock[c]["price"] for c in day["codes"]]
+    rng = random.Random(f"basket-{day['date']}")
+    old = day.get("extras", [])
+    tries = [old] if len(old) == EXTRAS and set(old) <= set(pool) else []
+    for n in range(600):
+        if tries:
+            picks = tries.pop()
+        else:  # all of different categories; two of one only when that cannot work, as on a small chain's shelf
+            per_cat, mixed = collections.Counter(), []
+            for c in rng.sample(pool, len(pool)):
+                if per_cat[products[c]["cat"]] < (1 if n < 300 else 2) and products[c]["family"] not in {products[m]["family"] for m in mixed}:
+                    per_cat[products[c]["cat"]] += 1
+                    mixed.append(c)
+            if len(mixed) < EXTRAS:
+                continue
+            picks = rng.sample(mixed, EXTRAS)
+        if wins(base + [stock[c]["price"] for c in picks]) < MIN_WINS:
+            continue
+        blind = {c for c in picks if not photo(products[c])}
+        if not blind:
+            return picks
+        pool = [c for c in pool if c not in blind]
+    return []
 
 
 def swap(code: str, day: dict, chains: dict, products: dict, days: list[dict]) -> list[str]:
@@ -36,8 +100,10 @@ def fill(day: dict, chains: dict, products: dict, spares: list[str], days: list[
     """The day's barcodes, with those out of stock or without a photo replaced.
 
     Fresh goods are replaced by their own kind, others by the closest-priced spare, in a category the day lacks if possible.
+    Never by something like what the basket game showed lately.
     """
     codes = []
+    shown = families(between(days, day["date"], -SPOILER_GAP, 0), "extras", products)
     for code in day["codes"]:
         if code in products and sane(code, day["chain"], chains) and photo(products[code]):
             codes.append(code)
@@ -47,7 +113,7 @@ def fill(day: dict, chains: dict, products: dict, spares: list[str], days: list[
         if code in products and products[code].get("kind"):
             options = [c for c in swap(code, day, chains, products, days) if c not in codes]
         target = products[code]["mid"] if code in products else 15.0
-        taken = {p["family"] for p in others} | ({products[code]["family"]} if code in products else set())
+        taken = {p["family"] for p in others} | ({products[code]["family"]} if code in products else set()) | shown
         cats = {p["cat"] for p in others}
         options += sorted((s for s in spares if s in products and sane(s, day["chain"], chains) and products[s]["family"] not in taken),
                           key=lambda s: (products[s]["cat"] in cats, abs(products[s]["mid"] - target)))
@@ -106,7 +172,7 @@ def main() -> int:
     chains = load_chains()
     products = {p["code"]: p for p in read("catalog.json", [])}
     OUT.mkdir(parents=True, exist_ok=True)
-    written = 0
+    ready = []
     for number, day in enumerate(plan["days"], 1):
         date = dt.date.fromisoformat(day["date"])
         path = OUT / f"{day['date']}.json"
@@ -120,13 +186,29 @@ def main() -> int:
         except OSError as e:  # try again tomorrow; an already published puzzle stays as it is
             print(f"{day['date']}: photos cannot be fetched ({e}), day not updated", file=sys.stderr)
             continue
+        ready.append((number, day, path))
+    written = 0
+    for number, day, path in ready:  # only now are the products of all upcoming days known
         chain, stock = meta[day["chain"]], chains[day["chain"]]
+        try:
+            extras = pick_extras(day, plan["days"], chains, products, plan["spares"], photo)
+        except OSError as e:
+            print(f"{day['date']}: photos cannot be fetched ({e}), no basket game", file=sys.stderr)
+            extras = []
+        if extras:
+            day["extras"] = extras
+        else:
+            day.pop("extras", None)
+            print(f"::warning::{day['date']}: no basket game")
+        item = lambda c: {"id": c, "name": products[c]["name"], "size": products[c]["size"], "cat": products[c]["cat"],
+                          "img": photo(products[c]), "price": stock["items"][c]["price"]}
         puzzle = {
             "number": number, "date": day["date"], "chain": chain["name"], "branch": chain["branch"],
             "pricesFrom": stock["date"],
-            "items": [{"id": c, "name": products[c]["name"], "size": products[c]["size"], "cat": products[c]["cat"],
-                       "img": photo(products[c]), "price": stock["items"][c]["price"]} for c in day["codes"]],
+            "items": [item(c) for c in day["codes"]],
         }
+        if extras:
+            puzzle["extras"] = [item(c) for c in extras]
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(puzzle, ensure_ascii=False, indent=1), encoding="utf-8")
         os.replace(tmp, path)

@@ -109,6 +109,25 @@ dd small { font: 500 14px/1 'Rubik Variable', Arial, sans-serif }
 .album .px { width: 64px; height: 64px }
 .album .locked { color: var(--muted) } .locked .px { opacity: .45 }
 
+.next { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 10px; background: var(--mint); border: 3px solid var(--ink); border-radius: 4px }
+.cart header { padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; background: var(--red); color: #fff; border-bottom: 3px solid var(--ink) }
+.cart header b { font: 700 34px/1 var(--title) }
+.cart header button { min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 600; text-decoration: underline }
+.cart h1 { font-size: 42px }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+.shelf li { display: grid }
+.shelf button { position: relative; padding: 0 0 8px; display: flex; flex-direction: column; background: #fff; border: 3px solid var(--ink); border-radius: 4px; font-size: 14px; line-height: 1.25; text-align: center }
+.shelf .pic { position: relative; width: 100%; aspect-ratio: 1; display: grid; place-items: center }
+.shelf .photo { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px) } .shelf .icon { width: 64px; height: 64px }
+.shelf b { flex: 1; padding: 4px 5px 0; font-weight: 600; overflow-wrap: anywhere } .shelf small { font-size: 13px; color: var(--muted) }
+.shelf [aria-pressed=true] { background: var(--yellow) } .shelf [aria-pressed=true] small { color: var(--ink) }
+.shelf [aria-pressed=true]::after { content: '✓'; position: absolute; top: -3px; right: -3px; width: 30px; height: 30px; display: grid; place-items: center; background: var(--green); color: #fff; border: 3px solid var(--ink); font-size: 17px; font-weight: 700 }
+.till { position: sticky; bottom: 0; padding: 10px 20px 16px; display: flex; align-items: center; gap: 16px; background: var(--paper); border-top: 3px solid var(--ink) }
+.till p { flex: none; width: 7.5em; font-weight: 600 }
+.checkout { align-items: center } .checkout > .px { width: 256px; height: 256px }
+.scan { min-height: 3em; text-align: center; text-wrap: balance }
+.over { background: var(--red); color: #fff }
+
 @media (min-width: 560px) {
   #root { padding-block: 24px }
   main { min-height: min(900px, calc(100dvh - 48px)); border: 3px solid var(--ink) }

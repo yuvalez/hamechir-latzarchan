@@ -40,6 +40,10 @@ def report(rows: list[dict]) -> str:
         out.append(f"  average time to guess: {get('seconds') / guesses:.1f} seconds")
     out += ["", "Buyers"] + [f"  {s:<9}  {share(get(f'result_{s}'), done)}" for s in SHOPPERS]
     out += ["", f"Share button tapped {get('share_tap')}, completed {get('share_done')}. Instructions opened {get('help')}."]
+    if get("cart_open"):
+        out += ["", "Basket game (of those who finished the main one)", f"  opened     {share(get('cart_open'), done)}",
+                f"  finished   {share(get('cart_done'), done)}", "Of the finished baskets",
+                f"  95 to 100  {share(get('cart_win'), get('cart_done'))}", f"  shared     {share(get('cart_share'), get('cart_done'))}"]
     return "\n".join(out)
 
 

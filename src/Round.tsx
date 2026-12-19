@@ -59,16 +59,18 @@ export function Round({ puzzle, play, onShow, onLock, onFinish }: Props) {
   )
 }
 
-function Product({ item, heading }: { item: Item; heading?: React.Ref<HTMLHeadingElement> }) {
+/** The product's photo, or its category's drawing when the photo does not load. */
+export function Photo({ item }: { item: Item }) {
   const [broken, setBroken] = useState(false)
-  const photo = item.img && !broken
+  return item.img && !broken
+    ? <img className="photo" src={`./${item.img}`} alt="" onError={() => setBroken(true)} />
+    : <img className="px icon" src={`./icons/${item.cat}.png`} alt="" width={32} height={32} />
+}
+
+function Product({ item, heading }: { item: Item; heading?: React.Ref<HTMLHeadingElement> }) {
   return (
     <div className="product">
-      <div className="bay">
-        {photo
-          ? <img className="photo" src={`./${item.img}`} alt="" onError={() => setBroken(true)} />
-          : <img className="px icon" src={`./icons/${item.cat}.png`} alt="" width={32} height={32} />}
-      </div>
+      <div className="bay"><Photo item={item} /></div>
       <div className="name">
         <h2 ref={heading} tabIndex={-1}>{item.name}</h2>
         <p>{item.size}</p>

@@ -1,4 +1,5 @@
 // Collects anonymous daily scores and says how one compares. POST / {day, game, score} -> {others, below, above, average}
+// GET /total -> {games}, all games finished since launch
 // Also counts how each product was guessed. POST /guess {day, item, kind} -> {low, high, hit}, this guess included
 // Also adds up what players do, as daily totals. POST /events {name: count}
 import { israelDay, previousDay } from '../src/day'
@@ -8,8 +9,18 @@ const SITES = ['https://yuvalez.github.io']
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/
 const GAME = /^[0-9a-f-]{36}$/
 
-const EVENT = /^(visit|returning|help|item[1-7]|lock_(slider|buttons|typed)|timeout|perfect|seconds|share_tap|share_done|result_(cashier|coupons|hungry|milk|tourist|nostalgic|screamer|phone))$/
+const EVENT = /^(visit|returning|help|item[1-7]|lock_(slider|buttons|typed)|timeout|perfect|seconds|share_tap|share_done|cart_(open|done|win|share)|result_(cashier|coupons|hungry|milk|tourist|nostalgic|screamer|phone))$/
 const MOST = { seconds: 210 } // 7 products, 30 seconds each
+
+let total = { games: 0, until: 0 } // kept for ten minutes, so home screens do not each add up every day
+
+async function games(env) {
+  if (Date.now() > total.until) {
+    const n = await env.DB.prepare('SELECT SUM(n) AS n FROM tally').first('n')
+    total = { games: n ?? 0, until: Date.now() + 600_000 }
+  }
+  return { games: total.games }
+}
 
 /** Today, or yesterday for a game that ran past midnight. */
 function playable(day) {
@@ -50,12 +61,15 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: { ...headers, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } })
     }
-    if (request.method !== 'POST') return reply(405)
-    if (!headers['Access-Control-Allow-Origin']) return reply(403)
     const { pathname } = new URL(request.url)
+    const read = request.method === 'GET' && pathname === '/total'
+    if (request.method !== 'POST' && !read) return reply(405)
+    if (!headers['Access-Control-Allow-Origin']) return reply(403)
     // Guesses have their own allowance, so they never use up the one for final scores.
-    const { success } = await (pathname === '/guess' ? env.GUESS_LIMIT : env.LIMIT).limit({ key: request.headers.get('CF-Connecting-IP') ?? '' })
+    const { success } = await (pathname === '/guess' || read ? env.GUESS_LIMIT : env.LIMIT).limit({ key: request.headers.get('CF-Connecting-IP') ?? '' })
     if (!success) return reply(429)
+
+    if (read) return Response.json(await games(env), { headers })
 
     const text = await request.text()
     let body

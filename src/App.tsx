@@ -1,12 +1,13 @@
+import { CartGame } from './Cart'
 import { useCallback, useEffect, useState } from 'react'
 import { newGameId } from './crowd'
 import { israelDay, nextMidnight } from './day'
 import { Home } from './Home'
-import { isPuzzle, ITEMS, shopper, total, type Guess, type Puzzle } from './game'
-import { trackVisit } from './metrics'
+import { isPuzzle, ITEMS, shelfOf, shopper, total, type Guess, type Puzzle } from './game'
+import { track, trackVisit } from './metrics'
 import { Result } from './Result'
 import { Round } from './Round'
-import { load, save, type Play, type Plays } from './store'
+import { load, save, setPick, type Play, type Plays } from './store'
 
 type Loaded = { state: 'loading' | 'missing' | 'offline' } | { state: 'ready'; puzzle: Puzzle }
 const NEW: Play = { guesses: [], shownAt: null }
@@ -23,6 +24,7 @@ export function App() {
   const [attempt, setAttempt] = useState(0)
   const [plays, setPlays] = useState<Plays>(load)
   const [playing, setPlaying] = useState(false)
+  const [shopping, setShopping] = useState(false) // in the basket game, reached only from a finished result
   const play = plays[day] ?? NEW
 
   useEffect(() => trackVisit(day, Object.keys(load()).some(d => d < day)), [day])
@@ -78,8 +80,17 @@ export function App() {
     if (play.result && !play.game) finish() // finished before scores were compared and perfect matches earned a bonus
   }, [play, finish])
 
-  if (puzzle && play.result && play.guesses.length === ITEMS) return <Result puzzle={puzzle} play={play} plays={plays}
-    isToday={() => currentDay() === day} onNewDay={() => { setPlaying(false); setDay(currentDay()) }} />
+  const finished = puzzle && play.result && play.guesses.length === ITEMS
+  const shelf = puzzle && shelfOf(puzzle)
+  const openCart = () => {
+    if (!play.cart) { track('cart_open'); update(p => ({ ...p, cart: p.cart ?? { picks: [], done: false } })) }
+    setShopping(true)
+  }
+  if (finished && shopping && shelf && play.cart) return <CartGame puzzle={puzzle} shelf={shelf} cart={play.cart}
+    onPick={(id, on) => update(p => (p.cart ? { ...p, cart: setPick(p.cart, id, on) } : p))}
+    onCheckout={() => update(p => (p.cart ? { ...p, cart: { ...p.cart, done: true } } : p))} onBack={() => setShopping(false)} />
+  if (finished) return <Result puzzle={puzzle} play={play} plays={plays}
+    isToday={() => currentDay() === day} onNewDay={() => { setPlaying(false); setDay(currentDay()) }} onCart={openCart} />
   if (puzzle && playing) return <Round puzzle={puzzle} play={play} onShow={show} onLock={lock} onFinish={finish} />
   return <Home loaded={loaded.state} puzzle={puzzle} plays={plays} day={day} started={play.guesses.length > 0 || play.shownAt !== null}
     onPlay={() => setPlaying(true)} onRetry={() => setAttempt(a => a + 1)} />

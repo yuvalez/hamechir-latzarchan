@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { clock, nextMidnight } from './day'
 import { compare, crowdText, SCORES_URL, type Crowd } from './crowd'
-import { basket, BONUS, perfect, points, shareText, type Puzzle } from './game'
+import { basket, BONUS, perfect, points, shareText, shelfOf, sumAgorot, type Puzzle } from './game'
 import { track } from './metrics'
 import { shekels } from './Round'
+import { share, siteUrl } from './share'
 import { byId, SHOPPERS, type Shopper } from './shoppers'
 import { collected, streak, type Play, type Plays } from './store'
 
@@ -24,7 +25,7 @@ function Comparison({ day, game, score }: { day: string; game: string; score: nu
     return () => { live = false }
   }, [day, game, score])
   const [title, detail] = crowd === null ? ['משווים מול שאר הקונים…', ''] : crowd === 'failed'
-    ? ['אין השוואה כרגע', 'לא הצלחנו להשוות לשחקנים אחרים. הניקוד שלך שמור.'] : crowdText(crowd)
+    ? ['אין השוואה כרגע', 'לא הצלחנו להשוות לשחקנים אחרים. הניקוד שלך שמור.'] : crowdText(crowd, score)
   return <section className="crowd" role="status"><b>{title}</b><p>{detail}</p></section>
 }
 
@@ -41,9 +42,9 @@ function Basket({ guesses, prices }: { guesses: Play['guesses']; prices: number[
   )
 }
 
-interface Props { puzzle: Puzzle; play: Play; plays: Plays; isToday: () => boolean; onNewDay: () => void }
+interface Props { puzzle: Puzzle; play: Play; plays: Plays; isToday: () => boolean; onNewDay: () => void; onCart: () => void }
 
-export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
+export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props) {
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
@@ -59,16 +60,12 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
   const [note, setNote] = useState('')
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0) }, [])
 
-  const share = async () => {
+  const shareResult = async () => {
     track('share_tap')
-    const local = ['localhost', '127.0.0.1'].includes(location.hostname)
-    const text = shareText(puzzle, play.guesses, who.name, who.emoji, local ? '' : location.origin + location.pathname)
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try { await navigator.share({ text }); track('share_done'); return } catch (e) { if ((e as Error).name === 'AbortError') return }
-    }
-    try { await navigator.clipboard.writeText(text); track('share_done'); setNote('הועתק. אפשר להדביק בקבוצה.') }
-    catch { setNote('ההעתקה נחסמה בדפדפן.') }
+    setNote(await share(shareText(puzzle, play.guesses, who.name, who.emoji, siteUrl()), 'share_done'))
   }
+  const shelf = shelfOf(puzzle)
+  const spent = play.cart?.done && shelf ? sumAgorot(shelf.filter(i => play.cart!.picks.includes(i.id)).map(i => i.price)) : null
 
   return (
     <main className="result">
@@ -89,8 +86,17 @@ export function Result({ puzzle, play, plays, isToday, onNewDay }: Props) {
         {hits > 0 && <p className="bonus">🎯 {hits === 1 ? 'פגיעת בול אחת' : `${hits} פגיעות בול`}: {hits * BONUS} נקודות בונוס</p>}
         {SCORES_URL && play.game && <Comparison day={puzzle.date} game={play.game} score={score} />}
         {open && <button className="go" onClick={onNewDay}>לחידה של היום</button>}
-        <button className="go" onClick={share}>לשתף את התוצאה</button>
+        <button className="go" onClick={shareResult}>לשתף את התוצאה</button>
         <p className="note" role="status">{note}</p>
+
+        {shelf && (
+          <section className="next">
+            <h2>סל ב־100</h2>
+            <p>{spent === null ? 'עוד משחק להיום: ממלאים סל שעולה הכי קרוב ל־100 ₪, בלי לעבור. המחירים שראית עכשיו יעזרו.'
+              : `הסל שלך היום עלה ${shekels(spent / 100)} ₪.`}</p>
+            <button className="go" onClick={onCart}>{spent !== null ? 'לקבלה של הסל' : play.cart ? 'להמשיך למלא את הסל' : 'לוקחים סל'}</button>
+          </section>
+        )}
 
         <h2>הקבלה שלך</h2>
         <ul className="receipt">

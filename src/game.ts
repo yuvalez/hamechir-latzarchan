@@ -1,5 +1,7 @@
 export interface Item { id: string; name: string; size: string; cat: string; img: string | null; price: number }
-export interface Puzzle { number: number; date: string; chain: string; branch: string; pricesFrom: string; items: Item[] }
+export interface Puzzle { number: number; date: string; chain: string; branch: string; pricesFrom: string; items: Item[]
+  /** Five more products for the basket game; days published before it have none. */
+  extras?: Item[] }
 
 /** A locked price, or null when the 30 seconds ran out. */
 export type Guess = number | null
@@ -103,6 +105,43 @@ export function shareText(p: Puzzle, guesses: Guess[], title: string, emoji: str
   const { pct } = basket(guesses, prices)
   const missed = pct === null ? '' : pct === 0 ? '🧾 ניחשתי את מחיר הסל כמעט בול' : `🧾 פספסתי את מחיר הסל ב־${pct}%`
   return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)} נק׳`, row, missed, url].filter(Boolean).join('\n')
+}
+
+// The basket game, סל ב־100. Sums are in whole agorot, so 0.1 + 0.2 cannot push a basket over. Same numbers in pipeline/build.py.
+export const EXTRAS = 5
+export const TARGET = 10000
+export const WIN = 9500
+
+export const sumAgorot = (prices: number[]) => prices.reduce((sum, p) => sum + Math.round(p * 100), 0)
+
+export type Outcome = 'exact' | 'win' | 'under' | 'over'
+export const outcome = (agorot: number): Outcome =>
+  agorot > TARGET ? 'over' : agorot === TARGET ? 'exact' : agorot >= WIN ? 'win' : 'under'
+
+/** The largest basket these prices allow without going over, in agorot. */
+export function closest(prices: number[]): number {
+  let sums = new Set([0])
+  for (const p of prices) sums = new Set([...sums, ...[...sums].map(s => s + Math.round(p * 100)).filter(s => s <= TARGET)])
+  return Math.max(...sums)
+}
+
+/** The twelve products to choose from, in an order that does not tell which are new; null when the day has no basket game. */
+export function shelfOf(p: Puzzle): Item[] | null {
+  const extras: unknown = p.extras
+  if (!Array.isArray(extras) || extras.length !== EXTRAS || !extras.every(isItem)) return null
+  return [...p.items, ...extras].sort((a, b) => (a.id < b.id ? -1 : 1))
+}
+
+export function cartShareText(number: number, agorot: number, url: string): string {
+  const sum = `₪${(agorot / 100).toFixed(2)}`
+  const end = outcome(agorot)
+  const line = end === 'over' ? `עברתי את ה־100: ${sum} 😱` : end === 'exact' ? `בול ${sum} 🎯` : `הגעתי ל־${sum}${end === 'win' ? ' 🏆' : ''}`
+  return [`🛒 סל ב־100 #${number}`, line, url].filter(Boolean).join('\n')
+}
+
+const isItem = (x: unknown): x is Item => {
+  const i = x as Item
+  return !!i && typeof i.id === 'string' && typeof i.name === 'string' && typeof i.price === 'number' && i.price > 0
 }
 
 export function isPuzzle(x: unknown): x is Puzzle {
