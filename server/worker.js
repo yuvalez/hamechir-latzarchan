@@ -5,7 +5,7 @@
 import { israelDay, previousDay } from '../src/day'
 import { ITEMS, MAX_TOTAL } from '../src/game'
 
-const SITES = ['https://yuvalez.github.io']
+const SITES = ['https://hamechir.pages.dev', 'https://yuvalez.github.io']
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/
 const GAME = /^[0-9a-f-]{36}$/
 

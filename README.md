@@ -1,6 +1,6 @@
 # המחיר לצרחן
 
-**Play: https://yuvalez.github.io/hamechir-latzarchan/**
+**Play: https://hamechir.pages.dev/**
 
 A daily Hebrew game: guess the shelf price of 7 supermarket products, 30 seconds each, and find out which kind of shopper you are.
 
@@ -18,7 +18,7 @@ pnpm build        # static site in dist/, works from any folder on any host
 
 ## Keep it supplied
 
-GitHub Actions (`.github/workflows/site.yml`) does this every night: downloads the prices, publishes the next 14 days, commits them and deploys to GitHub Pages. The run fails, and GitHub emails the owner, if the refresh fails or any of the next 7 days has no puzzle.
+GitHub Actions (`.github/workflows/site.yml`) does this every night: downloads the prices, publishes the next 14 days, commits them and deploys to Cloudflare Pages. The old GitHub Pages address only forwards there (`old-address/`). Cloudflare needs the repository secrets `CLOUDFLARE_API_TOKEN` (permission: Cloudflare Pages, Edit) and `CLOUDFLARE_ACCOUNT_ID`. The run fails, and GitHub emails the owner, if the refresh fails or any of the next 7 days has no puzzle.
 
 By hand: `pnpm prices`, then commit and push. Without a refresh for two weeks the game runs out of puzzles and shows "closed".
 The current day's puzzle is never changed once it has been written.
