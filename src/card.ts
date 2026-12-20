@@ -93,7 +93,8 @@ export async function resultGif(who: Shopper, score: number, marks: Mark[]): Pro
   let last: Uint8Array | null = null
   for (let i = 0; i < delays.length; i++) {
     await new Promise(next => setTimeout(next)) // lets the screen answer taps between frames
-    const now = applyPalette(all.subarray(i * size, (i + 1) * size), colours)
+    // A copy, not subarray: gifenc reads the whole buffer behind a view, which made every frame the first one.
+    const now = applyPalette(all.slice(i * size, (i + 1) * size), colours)
     const before = last
     gif.writeFrame(before ? now.map((colour, at) => (colour === before[at] ? same : colour)) : now, W, H,
       { palette: before ? undefined : palette, delay: delays[i], transparent: before !== null, transparentIndex: same, dispose: 1 })
