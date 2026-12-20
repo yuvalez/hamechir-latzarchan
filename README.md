@@ -25,7 +25,7 @@ The current day's puzzle is never changed once it has been written.
 
 ## Comparing scores
 
-`server/` is a small Cloudflare Worker with a D1 database. The game sends the day, the score and a random id made for that one game; no names, and addresses are not stored. After each product it also sends whether the guess was too low, too high or a perfect match, kept only as daily totals; the others' guesses are shown once there are three. A place among the day's players is shown from 20 finished games, and the number of games since launch from 100. All of these are real counts. `VITE_SCORES_URL` in `.env.production` is its address; when empty, the comparison is not shown.
+`server/` is a small Cloudflare Worker with a D1 database. The game sends the day, the score and a random id made for that one game; no names, and addresses are not stored. After each product it also sends whether the guess was too low, too high or a perfect match, kept only as daily totals; the others' guesses are shown once there are three. The share of the day's players beaten is shown from 20 finished games, without saying how many played, and the number of games since launch from 100. All of these are real counts. `VITE_SCORES_URL` in `.env.production` is its address; when empty, the comparison is not shown.
 
 ```
 cd server

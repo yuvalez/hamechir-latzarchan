@@ -25,20 +25,21 @@ export async function compare(day: string, game: string, score: number): Promise
   return c
 }
 
-const ENOUGH = 20 // finished games in a day before a place among them says anything
+const ENOUGH = 20 // finished games in a day before a percentage of them says anything
 
-/** The headline and the detail under it: the first of the day, then against the average, then a place. */
-export function crowdText({ others, below, above, average }: Crowd, score: number): [string, string] {
+/** The headline and the detail under it: the first of the day, then against the average, then the share of players beaten. Never how many played. */
+export function crowdText({ others, below, average }: Crowd, score: number): [string, string] {
   if (others === 0) return ['פתחת את הקופה היום!', 'הניקוד הראשון של היום שלך.']
   if (others + 1 < ENOUGH) {
     const gap = Math.abs(score - average)
     return gap === 0 ? ['בדיוק בממוצע', `הממוצע היום: ${average}.`]
       : [score > average ? 'מעל הממוצע היום' : 'מתחת לממוצע היום', `הפרש של ${gap === 1 ? 'נקודה אחת' : `${gap} נקודות`}. הממוצע היום: ${average}.`]
   }
-  const beat = below === 0 ? 'עוד לא עקפת אף אחד.'
-    : below === others ? 'עקפת את כולם בינתיים.'
-    : `הניקוד שלך גבוה משל ${Math.floor((below / others) * 100)}% מהשחקנים האחרים.`
-  return [`מקום ${above + 1} מתוך ${others + 1} היום`, `${beat} הממוצע היום: ${average}.`]
+  const pct = Math.floor((below / others) * 100)
+  const beat = below === 0 ? 'עוד לא עקפת אף אחד היום'
+    : below === others ? 'עקפת את כולם בינתיים!'
+    : `עקפת ${pct === 0 ? 'פחות מ־1%' : `${pct}%`} מהשחקנים היום`
+  return [beat, `הממוצע היום: ${average}.`]
 }
 
 /** How many games were finished since launch: the real count, or null when unavailable. */
@@ -53,8 +54,8 @@ export async function allGames(): Promise<number | null> {
   }
 }
 
-export const gamesText = (games: number | null) =>
-  games !== null && games >= 100 ? `כבר שוחקו ${games.toLocaleString('en-US')} משחקים` : ''
+/** The number on the start screen's banner; empty until it is worth showing off. */
+export const gamesText = (games: number | null) => games !== null && games >= 100 ? games.toLocaleString('en-US') : ''
 
 /** How everyone guessed one product today, this player included. */
 export interface Tally { low: number; high: number; hit: number }

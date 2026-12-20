@@ -55,4 +55,8 @@ export function streak(plays: Plays, today: string): number {
 export const setPick = (cart: Cart, id: string, on: boolean): Cart =>
   cart.done || cart.picks.includes(id) === on ? cart : { ...cart, picks: on ? [...cart.picks, id] : cart.picks.filter(p => p !== id) }
 
+/** How many times a shopper came up before this day. */
+export const timesMet = (plays: Plays, day: string, id: ShopperId) =>
+  Object.entries(plays).filter(([d, p]) => d < day && p.result?.shopper === id).length
+
 export const collected = (plays: Plays) => new Set(Object.values(plays).flatMap(p => (p.result ? [p.result.shopper] : [])))

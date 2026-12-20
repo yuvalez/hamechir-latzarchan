@@ -19,10 +19,11 @@ interface Props {
 
 export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: Props) {
   const days = streak(plays, day)
-  const [games, setGames] = useState('')
+  const [games, setGames] = useState<string | null>(null) // null while loading
   useEffect(() => { void allGames().then(n => setGames(gamesText(n))) }, [])
   return (
     <main className="home">
+      <p className="banner">{games === '' ? 'פה צורחים על המחירים. עכשיו תורך!' : games && <><b>{games}</b> קניות כבר נגמרו פה בצרחות. עכשיו תורך!</>}</p>
       <div className="store">
         <img className="px" src="./store.png" alt="" width={180} height={150} />
         <h1>המחיר לצרחן</h1>
@@ -46,7 +47,6 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
           ? <button className="go" onClick={onRetry}>לנסות שוב</button>
           : <button className="go" onClick={onPlay} disabled={!puzzle}>{started ? 'להמשיך במשחק' : 'נכנסים לסופר'}</button>}
         {days > 0 && <p className="streak">{days === 1 ? 'יום אחד ברצף' : `${days} ימים ברצף`}. משחקים היום כדי לא לשבור אותו.</p>}
-        {games && <p>{games}</p>}
         <details onToggle={e => e.currentTarget.open && track('help')}>
           <summary>איך משחקים</summary>
           <ul>

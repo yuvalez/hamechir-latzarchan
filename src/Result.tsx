@@ -5,8 +5,8 @@ import { basket, BONUS, perfect, points, shareText, shelfOf, sumAgorot, type Puz
 import { track } from './metrics'
 import { shekels } from './Round'
 import { share, siteUrl } from './share'
-import { byId, SHOPPERS, type Shopper } from './shoppers'
-import { collected, streak, type Play, type Plays } from './store'
+import { byId, lines, SHOPPERS, type Shopper } from './shoppers'
+import { collected, streak, timesMet, type Play, type Plays } from './store'
 
 function Portrait({ who, alt }: { who: Shopper; alt: string }) {
   return (
@@ -53,6 +53,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props
   const open = !isToday()
   const { score, shopper } = play.result!
   const who = byId[shopper]
+  const { roast, about } = lines(who, timesMet(plays, puzzle.date, shopper))
   const have = collected(plays)
   const hits = puzzle.items.filter((it, i) => perfect(play.guesses[i], it.price)).length
   const days = streak(plays, puzzle.date)
@@ -75,8 +76,8 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props
         <div className="stage"><Portrait who={who} alt={who.alt} /></div>
       </section>
       <section className="sheet">
-        <p className="roast">{who.roast}</p>
-        <p>{who.about} <b>איך מקבלים: </b>{who.how}</p>
+        <p className="roast">{roast}</p>
+        <p>{about} <b>איך מקבלים: </b>{who.how}</p>
         <dl>
           <div><dt>ניקוד</dt><dd>{score}<small> נקודות</small></dd></div>
           <div><dt>רצף</dt><dd>{days}<small> {days === 1 ? 'יום' : 'ימים'}</small></dd></div>
@@ -121,7 +122,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props
                 {met ? <Portrait who={s} alt="" /> : <img className="px" src="./shoppers/mystery.png" alt="" width={64} height={64} />}
                 <div>
                   <h3>{met ? s.name : 'עוד לא פגשת'}</h3>
-                  {met && <p>{s.about}</p>}
+                  {met && <p>{s.abouts[0]}</p>}
                   <p><b>איך מקבלים: </b>{s.how}</p>
                 </div>
               </li>

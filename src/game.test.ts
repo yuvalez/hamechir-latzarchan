@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { crowdText, gamesText, kind, newGameId, tallyText } from './crowd'
 import { clock, israelDay, nextMidnight, previousDay } from './day'
 import { arrow, basket, cartShareText, closest, guessedHigh, isPuzzle, nudge, outcome, parsePrice, points, shareText, shelfOf, shopper, snap, sumAgorot, toPos, toPrice, total, type Guess, type Puzzle } from './game'
-import { SHOPPERS } from './shoppers'
-import { load, secondsLeft, setPick, streak, type Plays } from './store'
+import { quip, QUIPS } from './quips'
+import { lines, SHOPPERS } from './shoppers'
+import { load, secondsLeft, setPick, streak, timesMet, type Plays } from './store'
 
 const TEN = Array<number>(7).fill(10)
 
@@ -202,6 +203,43 @@ describe('how others guessed a product', () => {
   })
 })
 
+describe('jokes after a guess', () => {
+  it('comes only for a perfect match, double, half or no time', () => {
+    const at = (g: Guess) => quip(3, [g], TEN, 0)
+    expect(QUIPS.hit).toContain(at(10))
+    expect(QUIPS.high).toContain(at(20))
+    expect(QUIPS.low).toContain(at(5))
+    expect(QUIPS.none).toContain(at(null))
+    for (const g of [10.2, 19.9, 5.1]) expect(at(g)).toBeNull()
+  })
+  it('comes at most twice a game, never the same one', () => {
+    for (let day = 1; day <= 6; day++) {
+      const all = TEN.map((_, i) => quip(day, Array<Guess>(7).fill(50), TEN, i))
+      expect(all.map(Boolean)).toEqual([true, true, false, false, false, false, false])
+      expect(all[0]).not.toBe(all[1])
+    }
+  })
+})
+
+describe('result texts', () => {
+  it('has different ones for every shopper', () => {
+    const all = SHOPPERS.flatMap(s => [...s.roasts, ...s.abouts])
+    expect(new Set(all).size).toBe(all.length)
+  })
+  it('changes the joke and the description each time a shopper comes back, and starts over at the end', () => {
+    for (const s of SHOPPERS) {
+      expect(new Set(s.roasts.map((_, n) => lines(s, n).roast)).size).toBe(s.roasts.length)
+      expect(lines(s, 1).about).not.toBe(lines(s, 0).about)
+      expect(lines(s, s.roasts.length).roast).toBe(s.roasts[0])
+    }
+  })
+  it('counts only earlier days with the same shopper', () => {
+    const got = (shopper: 'milk' | 'phone') => ({ guesses: [], shownAt: null, result: { score: 1, shopper } })
+    const plays: Plays = { '2026-12-18': got('milk'), '2026-12-19': got('phone'), '2026-12-20': got('milk'), '2026-12-21': got('milk') }
+    expect(timesMet(plays, '2026-12-20', 'milk')).toBe(1)
+  })
+})
+
 describe('comparison with other players', () => {
   const text = (others: number, below: number, above: number, score = 400) => crowdText({ others, below, above, average: 400 }, score).join(' ')
   it('welcomes the first player of the day', () => expect(text(0, 0, 0)).toContain('פתחת את הקופה היום!'))
@@ -209,12 +247,17 @@ describe('comparison with other players', () => {
     expect(text(18, 2, 1, 450)).toBe('מעל הממוצע היום הפרש של 50 נקודות. הממוצע היום: 400.')
     expect(text(18, 2, 1, 399)).toBe('מתחת לממוצע היום הפרש של נקודה אחת. הממוצע היום: 400.')
     expect(text(1, 0, 0)).toContain('בדיוק בממוצע')
-    expect(text(19, 2, 1)).toContain('מקום 2 מתוך 20')
+  })
+  it('tells only the percentage and the average from twenty', () => {
+    expect(text(19, 2, 1)).toBe('עקפת 10% מהשחקנים היום הממוצע היום: 400.')
+    expect(text(19, 0, 19)).toBe('עוד לא עקפת אף אחד היום הממוצע היום: 400.')
+    expect(text(19, 19, 0)).toBe('עקפת את כולם בינתיים! הממוצע היום: 400.')
+    expect(text(200, 1, 199)).toContain('פחות מ־1%')
   })
   it('never rounds up to 100%', () => expect(text(200, 199, 1)).toContain('99%'))
   it('tells the number of games from a hundred', () => {
     expect([gamesText(null), gamesText(99)]).toEqual(['', ''])
-    expect(gamesText(1234)).toBe('כבר שוחקו 1,234 משחקים')
+    expect(gamesText(1234)).toBe('1,234')
   })
   it('makes a new id for every game', () => {
     expect(newGameId()).toMatch(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/)

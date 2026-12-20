@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { kind, SCORES_URL, tallyText, tell } from './crowd'
 import { arrow, BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, shopper, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
 import { track, type Method } from './metrics'
+import { quip } from './quips'
 import { secondsLeft, type Play } from './store'
 
 export const shekels = (n: number) => n.toFixed(2)
@@ -53,6 +54,7 @@ export function Round({ puzzle, play, onShow, onLock, onFinish }: Props) {
       </header>
       {locked
         ? <Reveal key={`r${index}`} item={item} guess={play.guesses[index]} last={index === ITEMS - 1}
+            joke={quip(puzzle.number, play.guesses, puzzle.items.map(i => i.price), index)}
             others={others.index === index ? others.text : ''} onNext={() => setIndex(i => i + 1)} />
         : <Ask key={`a${index}`} item={item} number={index + 1} shownAt={play.shownAt} onShow={onShow} onLock={lock} />}
     </main>
@@ -151,9 +153,9 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
   )
 }
 
-interface RevealProps { item: Item; guess: Guess; last: boolean; others: string; onNext: () => void }
+interface RevealProps { item: Item; guess: Guess; last: boolean; joke: string | null; others: string; onNext: () => void }
 
-function Reveal({ item, guess, last, others, onNext }: RevealProps) {
+function Reveal({ item, guess, last, joke, others, onNext }: RevealProps) {
   const next = useRef<HTMLButtonElement>(null)
   useEffect(() => next.current?.focus({ preventScroll: true }), [])
   const p = points(guess, item.price)
@@ -172,7 +174,7 @@ function Reveal({ item, guess, last, others, onNext }: RevealProps) {
       </div>
       <div className="verdict" role="status">
         <p className="sr">המחיר במדף {shekels(item.price)} שקלים.</p>
-        <p><b>{gap}</b>{guess !== null && <span>הניחוש שלך: {shekels(guess)} ₪</span>}</p>
+        <p><b>{joke ?? gap}</b>{guess !== null && <span>הניחוש שלך: {shekels(guess)} ₪</span>}</p>
         <p className={perfect(guess, item.price) ? 'pts perfect' : 'pts'}><b>{p}</b> נק׳</p>
       </div>
       {SCORES_URL && <p className="others" role="status">{others}</p>}

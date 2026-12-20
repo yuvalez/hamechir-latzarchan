@@ -25,6 +25,8 @@ button { cursor: pointer }
 .go:disabled { background: #ece0c5; color: var(--muted); box-shadow: none; cursor: default; transform: translateY(0) }
 .sheet { flex: 1; padding: 20px 20px 32px; display: flex; flex-direction: column; gap: 16px }
 
+.banner { height: min(14vw, 66px); display: flex; justify-content: center; align-items: center; gap: .3em; background: var(--yellow); border-bottom: 3px solid var(--ink); font: 700 min(6.4vw, 31px)/1 var(--title); white-space: nowrap }
+.banner b { font-size: 1.7em; color: var(--deep) }
 .store { position: relative; container-type: inline-size; border-bottom: 3px solid var(--ink) }
 .store > .px { width: 100%; height: auto }
 .store h1 { position: absolute; inset: 1.5% 0 auto; height: 24%; display: grid; place-items: center; font-size: 22cqw; font-weight: 700; color: #fff; white-space: nowrap }
