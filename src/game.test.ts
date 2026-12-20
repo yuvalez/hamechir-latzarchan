@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { crowdText, gamesText, kind, newGameId, tallyText } from './crowd'
 import { clock, israelDay, nextMidnight, previousDay } from './day'
-import { arrow, basket, cartShareText, closest, guessedHigh, isPuzzle, nudge, outcome, parsePrice, points, shareText, shelfOf, shopper, snap, STEPS, sumAgorot, toPos, toPrice, total, type Guess, type Puzzle } from './game'
+import { arrow, basket, cartShareText, closest, guessedHigh, isPuzzle, marks, nudge, outcome, parsePrice, points, shareText, shelfOf, shopper, snap, STEPS, sumAgorot, toPos, toPrice, total, type Guess, type Puzzle } from './game'
 import { quip, QUIPS } from './quips'
 import { lines, SHOPPERS } from './shoppers'
 import { load, secondsLeft, playedBefore, setPick, skipCart, streak, timesMet, type Plays } from './store'
@@ -137,6 +137,7 @@ it('shares without giving prices away', () => {
   expect(isPuzzle({ ...p, items: items.slice(1) })).toBe(false)
   const g: Guess[] = [10, 12, 15, 30, null, 10, 10]
   expect(shareText(p, g, 'צייד', '✂️', '')).toBe(`המחיר לצרחן #3\n✂️ צייד · ${total(g, TEN)} נק׳\n🎯🟨🟧🟥⬛🎯🎯\n🧾 פספסתי את מחיר הסל ב־45%\nמי עוקף אותי?`)
+  expect(marks(g, TEN).join('')).toBe('🎯🟨🟧🟥⬛🎯🎯')
   expect(shareText(p, TEN, 'צייד', '✂️', '')).toContain('כמעט בול')
   expect(shareText(p, Array(7).fill(null), 'צייד', '✂️', '')).not.toContain('🧾')
 })

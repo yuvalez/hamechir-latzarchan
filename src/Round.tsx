@@ -135,11 +135,12 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
       <Product item={item} heading={heading} />
       <div className="tag">
         <label htmlFor="price">כמה זה עולה?</label>
-        <div className="amount">
+        <label className="amount field">
           <span aria-hidden="true">₪</span>
-          <input id="price" inputMode="decimal" autoComplete="off" placeholder="?" maxLength={7} value={text} dir="ltr" style={{ width: `${text.length * 0.45 + 0.2}em` }}
-            aria-invalid={text !== '' && price === null} onChange={e => change(e.target.value, 'typed')} />
-        </div>
+          <input id="price" aria-describedby="typing" inputMode="decimal" autoComplete="off" placeholder="?" maxLength={7} value={text} dir="ltr" style={{ width: `${text.length * 0.45 + 0.2}em` }}
+            aria-invalid={text !== '' && price === null} onFocus={e => e.target.select()} onChange={e => change(e.target.value, 'typed')} />
+        </label>
+        <p id="typing" className="hint">אפשר להקליד כאן מחיר מדויק</p>
       </div>
       <div className="dial">
         <button type="button" onClick={() => step(-1)} aria-label="פחות">−</button>
@@ -155,7 +156,7 @@ function Ask({ item, number, shownAt, onShow, onLock }: AskProps) {
         <button type="button" onClick={() => step(1)} aria-label="יותר">+</button>
         <span className="ends" aria-hidden="true"><i>{MIN} ₪</i><i>{MAX} ₪</i></span>
       </div>
-      <button className="go" disabled={price === null}>{price === null ? 'גוררים או מקלידים מחיר' : 'זה המחיר'}</button>
+      <button className="go" disabled={price === null}>{price === null ? 'מקלידים או גוררים מחיר' : 'זה המחיר'}</button>
     </form>
   )
 }

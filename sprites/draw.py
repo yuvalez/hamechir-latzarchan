@@ -1,6 +1,8 @@
-"""Draw the pixel-art shoppers: 64x64, 8 frames, one shared palette. Output: public/shoppers/<id>.gif and .png (still)."""
+"""Draw the pixel-art shoppers: 64x64, 8 frames, one shared palette. Output: public/shoppers/<id>.gif,
+.png (still) and -frames.png (all frames in a row), and src/frames.json (how long each frame lasts). The last two are for src/card.ts."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -634,6 +636,10 @@ def save(name: str) -> list[Image.Image]:
     out[0].save(OUT / f"{name}.gif", save_all=True, append_images=out[1:], duration=times, loop=0,
                 transparency=0, disposal=2, optimize=False)
     frames[still].save(OUT / f"{name}.png", optimize=True)
+    strip = Image.new("RGBA", (W * FRAMES, H))
+    for i, im in enumerate(frames):
+        strip.paste(im, (i * W, 0))
+    strip.save(OUT / f"{name}-frames.png", optimize=True)
     return frames
 
 
@@ -641,6 +647,7 @@ if __name__ == "__main__":
     import sys
     OUT.mkdir(parents=True, exist_ok=True)
     sheets = {n: save(n) for n in SHOPPERS}
+    (OUT.parent.parent / "src" / "frames.json").write_text(json.dumps({n: s[1] for n, s in SHOPPERS.items()}, indent=2) + "\n")
     if len(sys.argv) > 1:  # contact sheet for checking by eye
         s = Image.new("RGB", (4 * 256, 2 * 256 * len(sheets)), "#bfe3d0")
         for r, frames in enumerate(sheets.values()):

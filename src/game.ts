@@ -97,11 +97,16 @@ export function basket(guesses: Guess[], prices: number[]) {
   return { guessed, real, missed, pct: real ? Math.round(Math.abs(guessed / real - 1) * 100) : null }
 }
 
-const square = (p: number) => (p > 100 ? '🎯' : p >= 90 ? '🟩' : p >= 60 ? '🟨' : p >= 30 ? '🟧' : '🟥')
+export type Mark = '🎯' | '🟩' | '🟨' | '🟧' | '🟥' | '⬛'
+const square = (p: number): Mark => (p > 100 ? '🎯' : p >= 90 ? '🟩' : p >= 60 ? '🟨' : p >= 30 ? '🟧' : '🟥')
+
+/** One square for each product: how close the guess was, or black when the time ran out. */
+export const marks = (guesses: Guess[], prices: number[]): Mark[] =>
+  prices.map((x, i) => ((guesses[i] ?? null) === null ? '⬛' : square(points(guesses[i], x))))
 
 export function shareText(p: Puzzle, guesses: Guess[], title: string, emoji: string, url: string): string {
   const prices = p.items.map(i => i.price)
-  const row = prices.map((x, i) => ((guesses[i] ?? null) === null ? '⬛' : square(points(guesses[i], x)))).join('')
+  const row = marks(guesses, prices).join('')
   const { pct } = basket(guesses, prices)
   const missed = pct === null ? '' : pct === 0 ? '🧾 ניחשתי את מחיר הסל כמעט בול' : `🧾 פספסתי את מחיר הסל ב־${pct}%`
   return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)} נק׳`, row, missed, 'מי עוקף אותי?', url].filter(Boolean).join('\n')

@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { challengeUrl, duelText } from './challenge'
 import { clock, nextMidnight } from './day'
 import { compare, crowdText, SCORES_URL, type Crowd } from './crowd'
-import { basket, BONUS, perfect, points, shareText, shelfOf, sumAgorot, type Puzzle } from './game'
+import { basket, BONUS, marks, perfect, points, shareText, shelfOf, sumAgorot, type Puzzle } from './game'
 import { track } from './metrics'
 import { shekels } from './Round'
-import { share, siteUrl } from './share'
+import { canSend, share, siteUrl } from './share'
 import { byId, lines, SHOPPERS, type Shopper } from './shoppers'
 import { collected, streak, timesMet, type Play, type Plays } from './store'
 
@@ -65,9 +65,25 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipC
   const [note, setNote] = useState('')
   useEffect(() => { heading.current?.focus({ preventScroll: true }); window.scrollTo(0, 0) }, [])
 
+  // Made ahead of the tap: browsers open the share sheet only right after one.
+  const making = useRef<Promise<File | null>>(Promise.resolve(null))
+  const [download, setDownload] = useState<{ url: string; name: string } | null>(null)
+  useEffect(() => {
+    let live = true
+    let url = ''
+    making.current = import('./card').then(m => m.resultGif(byId[shopper], score, marks(play.guesses, puzzle.items.map(i => i.price)))).catch(() => null)
+    void making.current.then(file => {
+      if (!live || !file || canSend(file)) return
+      url = URL.createObjectURL(file)
+      setDownload({ url, name: file.name })
+    })
+    return () => { live = false; if (url) URL.revokeObjectURL(url) }
+  }, [play.guesses, puzzle, score, shopper])
+
   const shareResult = async () => {
     track('share_tap')
-    setNote(await share(shareText(puzzle, play.guesses, who.name, who.emoji, challengeUrl(siteUrl(), puzzle.number, score, play.game ?? '')), 'share_done'))
+    const file = await Promise.race([making.current, new Promise<null>(done => setTimeout(done, 1500, null))])
+    setNote(await share(shareText(puzzle, play.guesses, who.name, who.emoji, challengeUrl(siteUrl(), puzzle.number, score, play.game ?? '')), 'share_done', file))
   }
   const duel = play.rival && duelText(score, play.rival.score)
   const shelf = shelfOf(puzzle)
@@ -83,11 +99,11 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipC
         <div className="stage"><Portrait who={who} alt={who.alt} /></div>
       </section>
       <section className="sheet">
+        <p className="score"><b>{score}</b> נקודות</p>
         {duel && <section className="crowd duel"><b>{duel[0]}</b><p>{duel[1]}</p></section>}
         <p className="roast">{roast}</p>
         <p>{about} <b>איך מקבלים: </b>{who.how}</p>
         <dl>
-          <div><dt>ניקוד</dt><dd>{score}<small> נקודות</small></dd></div>
           <div><dt>רצף</dt><dd>{days}<small> {days === 1 ? 'יום' : 'ימים'}</small></dd></div>
           <div><dt>החידה הבאה</dt><dd>{open ? 'פתוחה' : <b dir="ltr">{clock(nextMidnight(now) - now)}</b>}</dd></div>
         </dl>
@@ -96,6 +112,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipC
         {SCORES_URL && play.game && <Comparison day={puzzle.date} game={play.game} score={score} />}
         {open && <button className="go" onClick={onNewDay}>לחידה של היום</button>}
         <button className="go" onClick={shareResult}>{duel ? 'להחזיר אתגר' : 'לשתף את התוצאה'}</button>
+        {download && <a className="save" href={download.url} download={download.name}>להורדת התמונה המונפשת</a>}
         <p className="note" role="status">{note}</p>
 
         {shelf && (

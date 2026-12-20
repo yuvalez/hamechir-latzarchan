@@ -56,6 +56,7 @@ The scores service refuses counts it does not know, along with everything sent w
 - `pipeline/build.py`: fills in current prices and swaps unavailable products for spares
   It also picks the five extra products of the basket game. Their prices are shown, so none of them, nor anything similar, is asked in the main game within 120 days (`SPOILER_GAP`); a day where no set works simply has no basket game
 - `data/overrides.json` (optional): `{"<barcode>": {"name": "…", "size": "…", "cat": "…", "drop": true}}` corrects or removes a product
+- `src/card.ts`: draws the animated GIF that is shared with a result, on the player's device
 - `sprites/`: draws all pixel art; `python3 sprites/draw.py`, `python3 sprites/scenery.py` and `python3 sprites/card.py` (the link preview picture; its address in `index.html` must be a full one)
 
 Prices come from the files chains must publish under Israel's food law. Product photos: Open Food Facts, CC BY-SA, and Wikimedia Commons (see `public/credits.html`).
