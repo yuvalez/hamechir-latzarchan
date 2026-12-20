@@ -16,8 +16,8 @@ const ZERO = Math.log(2) // double or half the price scores nothing
 
 const off = (guess: number, price: number) => Math.abs(Math.log(guess / price))
 
-/** Within 10 agorot or 1% of the price, whichever is larger, so expensive products are not harder to hit. */
-export const perfect = (guess: Guess, price: number) => guess !== null && Math.abs(guess - price) <= Math.max(0.1, price * 0.01) + 1e-9
+/** Exactly the price, to the agora. */
+export const perfect = (guess: Guess, price: number) => guess !== null && Math.round(guess * 100) === Math.round(price * 100)
 
 export function points(guess: Guess, price: number): number {
   if (guess === null || !(guess > 0)) return 0

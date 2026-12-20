@@ -1,25 +1,25 @@
 import { describe, expect, it } from 'vitest'
 import { crowdText, gamesText, kind, newGameId, tallyText } from './crowd'
 import { clock, israelDay, nextMidnight, previousDay } from './day'
-import { arrow, basket, cartShareText, closest, guessedHigh, isPuzzle, nudge, outcome, parsePrice, points, shareText, shelfOf, shopper, snap, sumAgorot, toPos, toPrice, total, type Guess, type Puzzle } from './game'
+import { arrow, basket, cartShareText, closest, guessedHigh, isPuzzle, nudge, outcome, parsePrice, points, shareText, shelfOf, shopper, snap, STEPS, sumAgorot, toPos, toPrice, total, type Guess, type Puzzle } from './game'
 import { quip, QUIPS } from './quips'
 import { lines, SHOPPERS } from './shoppers'
-import { load, secondsLeft, setPick, streak, timesMet, type Plays } from './store'
+import { load, secondsLeft, setPick, skipCart, streak, timesMet, type Plays } from './store'
 
 const TEN = Array<number>(7).fill(10)
 
 describe('points', () => {
   it('gives 100 within 2% either way', () => {
-    for (const g of [10.2, 10.15, 10 / 1.02]) expect(points(g, 10)).toBe(100)
+    for (const g of [10.2, 10.1, 9.9, 10 / 1.02]) expect(points(g, 10)).toBe(100)
   })
   it('reaches 0 at double and half, and treats both sides alike', () => {
     for (const g of [20, 5, 50, 1]) expect(points(g, 10)).toBe(0)
     expect(points(15, 10)).toBe(points(10 / 1.5, 10))
     expect(points(12, 10)).toBeGreaterThan(points(13, 10))
   })
-  it('adds a bonus within 10 agorot or 1%, whichever is larger, and no further', () => {
-    for (const [g, p] of [[10, 10], [30, 29.9], [4.1, 4.2], [4.3, 4.2], [70, 69.9], [64.5, 63.9], [30, 29.8]]) expect(points(g, p)).toBe(150)
-    for (const [g, p] of [[10.11, 10], [29.5, 29.9], [64.6, 63.9], [5.61, 5.5]]) expect(points(g, p)).toBe(100)
+  it('adds a bonus only for the exact price', () => {
+    for (const p of [10, 29.9, 4.2, 63.9, 114.9]) expect(points(p, p)).toBe(150)
+    for (const [g, p] of [[10.01, 10], [30, 29.9], [63.8, 63.9], [115, 114.9]]) expect(points(g, p)).toBe(100)
   })
   it('gives nothing for a timeout', () => expect(points(null, 10)).toBe(0))
 })
@@ -74,9 +74,14 @@ describe('price input', () => {
     }
     expect(nudge(0.1, -1)).toBe(0.1)
   })
-  it('can reach a perfect match with the slider alone, at any shelf price', () => {
-    const stops = Array.from({ length: 1001 }, (_, pos) => toPrice(pos))
-    for (let a = 10; a <= 1990; a++) expect(stops.some(s => points(s, a / 10) === 150), `${a / 10}`).toBe(true)
+  it('can reach the exact price with the slider and a few presses of + or −, at any shelf price', () => {
+    const stops = Array.from({ length: STEPS + 1 }, (_, i) => toPrice(i))
+    for (let a = 10; a <= 1990; a++) {
+      const price = a / 10
+      let at = stops.reduce((best, s) => (Math.abs(s - price) < Math.abs(best - price) ? s : best))
+      for (let press = 0; press < 9 && points(at, price) !== 150; press++) at = nudge(at, at < price ? 1 : -1)
+      expect(points(at, price), `${price}`).toBe(150)
+    }
   })
   it('always moves with the arrow keys, inside the slider', () => {
     for (let a = 10; a <= 2000; a++) {
@@ -174,6 +179,14 @@ describe('סל ב־100', () => {
     expect([one.picks, setPick(one, 'a', false).picks]).toEqual([['a'], []])
     expect(setPick({ picks: ['a'], done: true }, 'b', true).picks).toEqual(['a'])
   })
+  it('ends when skipped, but never undoes a finished basket', () => {
+    const skipped = skipCart({ picks: ['a'], done: false })
+    expect(skipped).toEqual({ picks: [], done: true, skipped: true })
+    expect(skipCart()).toEqual(skipped)
+    expect(setPick(skipped, 'b', true)).toBe(skipped)
+    const paid = { picks: ['a'], done: true }
+    expect(skipCart(paid)).toBe(paid)
+  })
   it('gives the same basket when a change is applied twice', () => {
     const twice = (picks: string[], on: boolean) => setPick(setPick({ picks, done: false }, 'a', on), 'a', on).picks
     expect([twice([], true), twice(['a'], false)]).toEqual([['a'], []])
@@ -188,7 +201,7 @@ describe('סל ב־100', () => {
 
 describe('how others guessed a product', () => {
   it('sorts a guess', () => {
-    expect([kind(5, 10), kind(15, 10), kind(10.1, 10), kind(null, 10)]).toEqual(['low', 'high', 'hit', 'none'])
+    expect([kind(5, 10), kind(15, 10), kind(10.1, 10), kind(10, 10), kind(null, 10)]).toEqual(['low', 'high', 'high', 'hit', 'none'])
   })
   it('says nothing before three others, then counts, then percentages', () => {
     expect(tallyText({ low: 1, high: 1, hit: 0 }, 'low')).toBe('')

@@ -7,7 +7,7 @@ import { isPuzzle, ITEMS, shelfOf, shopper, total, type Guess, type Puzzle } fro
 import { track, trackVisit } from './metrics'
 import { Result } from './Result'
 import { Round } from './Round'
-import { load, save, setPick, type Play, type Plays } from './store'
+import { load, save, setPick, skipCart, type Play, type Plays } from './store'
 
 type Loaded = { state: 'loading' | 'missing' | 'offline' } | { state: 'ready'; puzzle: Puzzle }
 const NEW: Play = { guesses: [], shownAt: null }
@@ -86,11 +86,12 @@ export function App() {
     if (!play.cart) { track('cart_open'); update(p => ({ ...p, cart: p.cart ?? { picks: [], done: false } })) }
     setShopping(true)
   }
-  if (finished && shopping && shelf && play.cart) return <CartGame puzzle={puzzle} shelf={shelf} cart={play.cart}
+  if (finished && shopping && shelf && play.cart && !play.cart.skipped) return <CartGame puzzle={puzzle} shelf={shelf} cart={play.cart}
     onPick={(id, on) => update(p => (p.cart ? { ...p, cart: setPick(p.cart, id, on) } : p))}
     onCheckout={() => update(p => (p.cart ? { ...p, cart: { ...p.cart, done: true } } : p))} onBack={() => setShopping(false)} />
   if (finished) return <Result puzzle={puzzle} play={play} plays={plays}
-    isToday={() => currentDay() === day} onNewDay={() => { setPlaying(false); setDay(currentDay()) }} onCart={openCart} />
+    isToday={() => currentDay() === day} onNewDay={() => { setPlaying(false); setDay(currentDay()) }} onCart={openCart}
+    onSkipCart={() => update(p => ({ ...p, cart: skipCart(p.cart) }))} />
   if (puzzle && playing) return <Round puzzle={puzzle} play={play} onShow={show} onLock={lock} onFinish={finish} />
   return <Home loaded={loaded.state} puzzle={puzzle} plays={plays} day={day} started={play.guesses.length > 0 || play.shownAt !== null}
     onPlay={() => setPlaying(true)} onRetry={() => setAttempt(a => a + 1)} />

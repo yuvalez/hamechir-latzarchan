@@ -4,7 +4,7 @@
 
 A daily Hebrew game: guess the shelf price of 7 supermarket products, 30 seconds each, and find out which kind of shopper you are.
 
-After the seven products comes a second daily game, סל ב־100: from those seven and five more, fill a basket worth as close to ₪100 as possible without going over.
+After the seven products comes a second daily game, סל ב־100: from those seven and five more, fill a basket worth as close to ₪100 as possible without going over. The main game's receipt stays closed until the basket is paid for or given up.
 
 ## Run it
 

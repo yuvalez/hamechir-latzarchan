@@ -103,6 +103,8 @@ dd small { font: 500 14px/1 'Rubik Variable', Arial, sans-serif }
 .receipt small { color: var(--muted); font-size: 15px } .receipt li > small:last-child { text-align: end }
 .receipt .sum { font-size: 20px; font-weight: 700 }
 .receipt .from { display: block; border: 0; font-size: 15px }
+.sealed { padding: 14px 16px 8px; border: 3px dashed var(--ink); background: #fff }
+.sealed button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-align: start }
 .basket { font-size: 20px } .basket p:last-child { font-size: 17px; color: var(--muted) }
 .crowd { padding: 12px 16px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 4px; min-height: 104px }
 .crowd > b { font: 700 34px/1.1 var(--title) }

@@ -29,22 +29,25 @@ function Comparison({ day, game, score }: { day: string; game: string; score: nu
   return <section className="crowd" role="status"><b>{title}</b><p>{detail}</p></section>
 }
 
-function Basket({ guesses, prices }: { guesses: Play['guesses']; prices: number[] }) {
+/** The whole basket against its price; while the receipt is locked, only how far off it was. */
+function Basket({ guesses, prices, locked }: { guesses: Play['guesses']; prices: number[]; locked: boolean }) {
   const { guessed, real, missed, pct } = basket(guesses, prices)
   if (pct === null) return null
   return (
     <section className="basket">
-      <p>חשבת שהסל עולה <b>{shekels(guessed)} ₪</b></p>
-      <p>הוא עולה <b>{shekels(real)} ₪</b></p>
+      {locked ? <p>ומה לגבי כל המוצרים ביחד?</p> : <>
+        <p>חשבת שהסל עולה <b>{shekels(guessed)} ₪</b></p>
+        <p>הוא עולה <b>{shekels(real)} ₪</b></p>
+      </>}
       <p>{pct === 0 ? 'כמעט בול!' : `ניחשת ${pct}% ${guessed > real ? 'יותר מדי' : 'פחות מדי'}.`}
         {missed > 0 && (missed === 1 ? ' לא כולל מוצר אחד שנגמר בו הזמן.' : ` לא כולל ${missed} מוצרים שנגמר בהם הזמן.`)}</p>
     </section>
   )
 }
 
-interface Props { puzzle: Puzzle; play: Play; plays: Plays; isToday: () => boolean; onNewDay: () => void; onCart: () => void }
+interface Props { puzzle: Puzzle; play: Play; plays: Plays; isToday: () => boolean; onNewDay: () => void; onCart: () => void; onSkipCart: () => void }
 
-export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props) {
+export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipCart }: Props) {
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
@@ -66,7 +69,9 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props
     setNote(await share(shareText(puzzle, play.guesses, who.name, who.emoji, siteUrl()), 'share_done'))
   }
   const shelf = shelfOf(puzzle)
-  const spent = play.cart?.done && shelf ? sumAgorot(shelf.filter(i => play.cart!.picks.includes(i.id)).map(i => i.price)) : null
+  const skipped = play.cart?.skipped === true
+  const locked = shelf !== null && !play.cart?.done // the prices would give the basket game away
+  const spent = play.cart?.done && !skipped && shelf ? sumAgorot(shelf.filter(i => play.cart!.picks.includes(i.id)).map(i => i.price)) : null
 
   return (
     <main className="result">
@@ -83,7 +88,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props
           <div><dt>רצף</dt><dd>{days}<small> {days === 1 ? 'יום' : 'ימים'}</small></dd></div>
           <div><dt>החידה הבאה</dt><dd>{open ? 'פתוחה' : <b dir="ltr">{clock(nextMidnight(now) - now)}</b>}</dd></div>
         </dl>
-        <Basket guesses={play.guesses} prices={puzzle.items.map(i => i.price)} />
+        <Basket guesses={play.guesses} prices={puzzle.items.map(i => i.price)} locked={locked} />
         {hits > 0 && <p className="bonus">🎯 {hits === 1 ? 'פגיעת בול אחת' : `${hits} פגיעות בול`}: {hits * BONUS} נקודות בונוס</p>}
         {SCORES_URL && play.game && <Comparison day={puzzle.date} game={play.game} score={score} />}
         {open && <button className="go" onClick={onNewDay}>לחידה של היום</button>}
@@ -93,14 +98,19 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props
         {shelf && (
           <section className="next">
             <h2>סל ב־100</h2>
-            <p>{spent === null ? 'עוד משחק להיום: ממלאים סל שעולה הכי קרוב ל־100 ₪, בלי לעבור. המחירים שראית עכשיו יעזרו.'
+            <p>{skipped ? 'ויתרת על הסל היום. מחר מחכה סל חדש.' : spent === null ? 'עוד משחק להיום: ממלאים סל שעולה הכי קרוב ל־100 ₪, בלי לעבור. המחירים שראית עכשיו יעזרו.'
               : `הסל שלך היום עלה ${shekels(spent / 100)} ₪.`}</p>
-            <button className="go" onClick={onCart}>{spent !== null ? 'לקבלה של הסל' : play.cart ? 'להמשיך למלא את הסל' : 'לוקחים סל'}</button>
+            {!skipped && <button className="go" onClick={onCart}>{spent !== null ? 'לקבלה של הסל' : play.cart ? 'להמשיך למלא את הסל' : 'לוקחים סל'}</button>}
           </section>
         )}
 
         <h2>הקבלה שלך</h2>
-        <ul className="receipt">
+        {locked ? (
+          <div className="sealed">
+            <p><b>הקבלה נפתחת אחרי סל ב־100.</b> בלי להציץ!</p>
+            <button onClick={onSkipCart}>לוותר על הסל ולראות את הקבלה</button>
+          </div>
+        ) : <ul className="receipt">
           {puzzle.items.map((it, i) => (
             <li key={it.id}>
               <span>{it.name} <small>{it.size}</small></span>
@@ -111,7 +121,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart }: Props
           ))}
           <li className="sum"><span>סה״כ</span><b>{shekels(puzzle.items.reduce((sum, i) => sum + i.price, 0))} ₪</b></li>
           <li className="from">{puzzle.chain}, {puzzle.branch}. מחירי מדף מ־{puzzle.pricesFrom.split('-').reverse().join('.')}</li>
-        </ul>
+        </ul>}
 
         <h2>אספת {have.size} מתוך {SHOPPERS.length} קונים</h2>
         <ul className="album">

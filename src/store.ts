@@ -1,8 +1,8 @@
 import { previousDay } from './day'
 import { ITEMS, SECONDS, type Guess, type ShopperId } from './game'
 
-/** The basket game: the chosen products by id, and whether they went through the till. */
-export interface Cart { picks: string[]; done: boolean }
+/** The basket game: the chosen products by id, and whether it is over: they went through the till, or it was skipped to see the prices. */
+export interface Cart { picks: string[]; done: boolean; skipped?: boolean }
 
 export interface Play {
   guesses: Guess[]
@@ -54,6 +54,9 @@ export function streak(plays: Plays, today: string): number {
  */
 export const setPick = (cart: Cart, id: string, on: boolean): Cart =>
   cart.done || cart.picks.includes(id) === on ? cart : { ...cart, picks: on ? [...cart.picks, id] : cart.picks.filter(p => p !== id) }
+
+/** Gives up the basket to see the receipt; one that already went through the till stays. */
+export const skipCart = (cart?: Cart): Cart => (cart?.done ? cart : { picks: [], done: true, skipped: true })
 
 /** How many times a shopper came up before this day. */
 export const timesMet = (plays: Plays, day: string, id: ShopperId) =>
