@@ -38,6 +38,12 @@ cd address && npx wrangler pages deploy --branch main                           
 
 `pnpm stats` prints the last 7 days (`pnpm stats 30` for 30): visits, returning players, how far they get, how they set prices, results and shares. Only daily totals are stored, nothing per player. The totals can be inflated by anyone who tries, so read them as trends. Needs `npx wrangler login`.
 
+## Links that bring players
+
+A shared result ends with a link like `?c=3-512-ab12`: puzzle number, score, and the start of that game's random id, so nobody is challenged by their own link. A friend who opens it the same day sees the score to beat, then who won. Tag links you post yourself with `?from=`: `whatsapp`, `facebook`, `instagram`, `tiktok`, `x` or `press` (the list is in `src/challenge.ts`). `pnpm stats` shows the visits each one brought.
+
+The scores service refuses counts it does not know, along with everything sent with them. After adding a name, deploy `server/` before the site.
+
 ## Where things are
 
 - `pipeline/chains.json`: the chains and branches, one per day in rotation

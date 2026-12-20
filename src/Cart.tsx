@@ -116,7 +116,7 @@ function Outcome({ puzzle, shelf, picked }: { puzzle: Puzzle; shelf: Item[]; pic
       </div>
       <p className="roast">{detail}</p>
       <p>הכי קרוב שאפשר היה להגיע היום: <b>{nis(closest(shelf.map(i => i.price)))}</b></p>
-      <button className="go" onClick={async () => setNote(await share(cartShareText(puzzle.number, total, siteUrl()), 'cart_share'))}>לשתף את הסל</button>
+      <button className="go" onClick={async () => setNote(await share(cartShareText(puzzle.number, total, siteUrl() && `${siteUrl()}?from=basket`), 'cart_share'))}>לשתף את הסל</button>
       <p className="note" role="status">{note}</p>
       <h2>בסל</h2>
       <ul className="receipt">{picked.map(row)}<li className="sum"><span>סה״כ</span><b>{nis(total)}</b></li></ul>

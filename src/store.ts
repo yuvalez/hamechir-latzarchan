@@ -1,3 +1,4 @@
+import type { Rival } from './challenge'
 import { previousDay } from './day'
 import { ITEMS, SECONDS, type Guess, type ShopperId } from './game'
 
@@ -12,6 +13,8 @@ export interface Play {
   /** Random, new for every game: lets the scores service count this game once without knowing who played. */
   game?: string
   cart?: Cart
+  /** From a friend's link, for this day's products. */
+  rival?: Rival
 }
 export type Plays = Record<string, Play>
 
@@ -36,6 +39,10 @@ export function save(plays: Plays) {
 }
 
 export const secondsLeft = (shownAt: number, now: number) => Math.min(SECONDS, SECONDS - (now - shownAt) / 1000)
+
+/** Whether a game was started before this day; a challenge that was only opened is not a game. */
+export const playedBefore = (plays: Plays, day: string) =>
+  Object.entries(plays).some(([d, p]) => d < day && (p.guesses.length > 0 || p.shownAt !== null))
 
 /** Finished days in a row, ending today, or yesterday when today is still open. */
 export function streak(plays: Plays, today: string): number {

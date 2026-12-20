@@ -4,7 +4,7 @@ import { clock, israelDay, nextMidnight, previousDay } from './day'
 import { arrow, basket, cartShareText, closest, guessedHigh, isPuzzle, nudge, outcome, parsePrice, points, shareText, shelfOf, shopper, snap, STEPS, sumAgorot, toPos, toPrice, total, type Guess, type Puzzle } from './game'
 import { quip, QUIPS } from './quips'
 import { lines, SHOPPERS } from './shoppers'
-import { load, secondsLeft, setPick, skipCart, streak, timesMet, type Plays } from './store'
+import { load, secondsLeft, playedBefore, setPick, skipCart, streak, timesMet, type Plays } from './store'
 
 const TEN = Array<number>(7).fill(10)
 
@@ -136,7 +136,7 @@ it('shares without giving prices away', () => {
   expect(isPuzzle(p)).toBe(true)
   expect(isPuzzle({ ...p, items: items.slice(1) })).toBe(false)
   const g: Guess[] = [10, 12, 15, 30, null, 10, 10]
-  expect(shareText(p, g, 'צייד', '✂️', '')).toBe(`המחיר לצרחן #3\n✂️ צייד · ${total(g, TEN)} נק׳\n🎯🟨🟧🟥⬛🎯🎯\n🧾 פספסתי את מחיר הסל ב־45%`)
+  expect(shareText(p, g, 'צייד', '✂️', '')).toBe(`המחיר לצרחן #3\n✂️ צייד · ${total(g, TEN)} נק׳\n🎯🟨🟧🟥⬛🎯🎯\n🧾 פספסתי את מחיר הסל ב־45%\nמי עוקף אותי?`)
   expect(shareText(p, TEN, 'צייד', '✂️', '')).toContain('כמעט בול')
   expect(shareText(p, Array(7).fill(null), 'צייד', '✂️', '')).not.toContain('🧾')
 })
@@ -197,6 +197,13 @@ describe('סל ב־100', () => {
     expect(cartShareText(3, 10420, '')).toContain('עברתי את ה־100: ₪104.20')
     expect(cartShareText(3, 10000, '')).toContain('בול')
   })
+})
+
+it('does not count a challenge that was only opened as an earlier game', () => {
+  const rival = { score: 5, tag: 'ab12' }
+  expect(playedBefore({ '2026-12-19': { guesses: [], shownAt: null, rival } }, '2026-12-20')).toBe(false)
+  expect(playedBefore({ '2026-12-19': { guesses: [], shownAt: 5 } }, '2026-12-20')).toBe(true)
+  expect(playedBefore({ '2026-12-20': { guesses: [5], shownAt: null } }, '2026-12-20')).toBe(false)
 })
 
 describe('how others guessed a product', () => {

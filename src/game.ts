@@ -104,7 +104,7 @@ export function shareText(p: Puzzle, guesses: Guess[], title: string, emoji: str
   const row = prices.map((x, i) => ((guesses[i] ?? null) === null ? '⬛' : square(points(guesses[i], x)))).join('')
   const { pct } = basket(guesses, prices)
   const missed = pct === null ? '' : pct === 0 ? '🧾 ניחשתי את מחיר הסל כמעט בול' : `🧾 פספסתי את מחיר הסל ב־${pct}%`
-  return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)} נק׳`, row, missed, url].filter(Boolean).join('\n')
+  return [`המחיר לצרחן #${p.number}`, `${emoji} ${title} · ${total(guesses, prices)} נק׳`, row, missed, 'מי עוקף אותי?', url].filter(Boolean).join('\n')
 }
 
 // The basket game, סל ב־100. Sums are in whole agorot, so 0.1 + 0.2 cannot push a basket over. Same numbers in pipeline/build.py.

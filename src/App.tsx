@@ -1,5 +1,6 @@
 import { CartGame } from './Cart'
 import { useCallback, useEffect, useState } from 'react'
+import { readChallenge, readSource, withoutLink } from './challenge'
 import { newGameId } from './crowd'
 import { israelDay, nextMidnight } from './day'
 import { Home } from './Home'
@@ -7,7 +8,7 @@ import { isPuzzle, ITEMS, shelfOf, shopper, total, type Guess, type Puzzle } fro
 import { track, trackVisit } from './metrics'
 import { Result } from './Result'
 import { Round } from './Round'
-import { load, save, setPick, skipCart, type Play, type Plays } from './store'
+import { load, playedBefore, save, setPick, skipCart, type Play, type Plays } from './store'
 
 type Loaded = { state: 'loading' | 'missing' | 'offline' } | { state: 'ready'; puzzle: Puzzle }
 const NEW: Play = { guesses: [], shownAt: null }
@@ -25,9 +26,11 @@ export function App() {
   const [plays, setPlays] = useState<Plays>(load)
   const [playing, setPlaying] = useState(false)
   const [shopping, setShopping] = useState(false) // in the basket game, reached only from a finished result
+  const [link, setLink] = useState(() => readChallenge(location.search))
+  const [expired, setExpired] = useState(false) // came with a challenge for another day's products
   const play = plays[day] ?? NEW
 
-  useEffect(() => trackVisit(day, Object.keys(load()).some(d => d < day)), [day])
+  useEffect(() => trackVisit(day, playedBefore(load(), day), readSource(location.search)), [day])
 
   useEffect(() => {
     let live = true
@@ -67,6 +70,17 @@ export function App() {
 
   const puzzle = loaded.state === 'ready' && loaded.puzzle.date === day ? loaded.puzzle : null
 
+  // The challenge is saved with the day's game, so it survives a refresh; until the puzzle is loaded it stays in the address.
+  useEffect(() => {
+    if (!puzzle) return
+    history.replaceState(null, '', location.pathname + withoutLink(location.search) + location.hash)
+    if (!link) return
+    const { number, score, tag } = link
+    if (number !== puzzle.number) setExpired(true)
+    else update(p => (p.game?.startsWith(tag) ? p : { ...p, rival: { score, tag } }))
+    setLink(null)
+  }, [puzzle, link, update])
+
   const lock = useCallback((index: number, guess: Guess) =>
     update(p => (p.guesses.length === index ? { ...p, guesses: [...p.guesses, guess], shownAt: null } : p)), [update])
   const show = useCallback(() => update(p => (p.shownAt === null ? { ...p, shownAt: Date.now() } : p)), [update])
@@ -93,6 +107,6 @@ export function App() {
     isToday={() => currentDay() === day} onNewDay={() => { setPlaying(false); setDay(currentDay()) }} onCart={openCart}
     onSkipCart={() => update(p => ({ ...p, cart: skipCart(p.cart) }))} />
   if (puzzle && playing) return <Round puzzle={puzzle} play={play} onShow={show} onLock={lock} onFinish={finish} />
-  return <Home loaded={loaded.state} puzzle={puzzle} plays={plays} day={day} started={play.guesses.length > 0 || play.shownAt !== null}
+  return <Home loaded={loaded.state} puzzle={puzzle} plays={plays} day={day} rival={play.rival} expired={expired} started={play.guesses.length > 0 || play.shownAt !== null}
     onPlay={() => setPlaying(true)} onRetry={() => setAttempt(a => a + 1)} />
 }

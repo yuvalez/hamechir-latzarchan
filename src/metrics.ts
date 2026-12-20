@@ -1,10 +1,12 @@
 /** Anonymous daily totals of what players do: only counts are sent, with nothing that links one to a person. */
+import type { Source } from './challenge'
 import type { ShopperId } from './game'
 
 export type Method = 'slider' | 'buttons' | 'typed'
 export type Metric =
   | 'visit' | 'returning' | 'help' | `item${number}` | `lock_${Method}` | 'timeout' | 'perfect' | 'seconds'
   | `result_${ShopperId}` | 'share_tap' | 'share_done'
+  | `from_${Source}` | 'duel_done' | 'duel_win'
   | 'cart_open' | 'cart_done' | 'cart_win' | 'cart_share'
 
 const URL_BASE: string = import.meta.env.VITE_SCORES_URL ?? ''
@@ -28,8 +30,8 @@ export function startMetrics() {
   addEventListener('pagehide', flush)
 }
 
-/** Counts a browser once a day. */
-export function trackVisit(day: string, playedBefore: boolean) {
+/** Counts a browser once a day, with the link that brought it, if any. */
+export function trackVisit(day: string, playedBefore: boolean, source: Source | null) {
   if (!on) return
   try {
     if (localStorage.getItem('latzarchan:seen') === day) return
@@ -39,4 +41,5 @@ export function trackVisit(day: string, playedBefore: boolean) {
   }
   track('visit')
   if (playedBefore) track('returning')
+  if (source) track(`from_${source}`)
 }

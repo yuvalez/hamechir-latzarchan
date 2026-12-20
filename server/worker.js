@@ -2,6 +2,7 @@
 // GET /total -> {games}, all games finished since launch
 // Also counts how each product was guessed. POST /guess {day, item, kind} -> {low, high, hit}, this guess included
 // Also adds up what players do, as daily totals. POST /events {name: count}
+import { PLACES } from '../src/challenge'
 import { israelDay, previousDay } from '../src/day'
 import { ITEMS, MAX_TOTAL } from '../src/game'
 
@@ -9,7 +10,7 @@ const SITES = ['https://hamechir.pages.dev', 'https://yuvalez.github.io']
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/
 const GAME = /^[0-9a-f-]{36}$/
 
-const EVENT = /^(visit|returning|help|item[1-7]|lock_(slider|buttons|typed)|timeout|perfect|seconds|share_tap|share_done|cart_(open|done|win|share)|result_(cashier|coupons|hungry|milk|tourist|nostalgic|screamer|phone))$/
+const EVENT = new RegExp(`^(from_(challenge|${PLACES.join('|')})|duel_(done|win)|visit|returning|help|item[1-7]|lock_(slider|buttons|typed)|timeout|perfect|seconds|share_tap|share_done|cart_(open|done|win|share)|result_(cashier|coupons|hungry|milk|tourist|nostalgic|screamer|phone))$`)
 const MOST = { seconds: 210 } // 7 products, 30 seconds each
 
 let total = { games: 0, until: 0 } // kept for ten minutes, so home screens do not each add up every day

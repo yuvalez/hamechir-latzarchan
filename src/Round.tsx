@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { kind, SCORES_URL, tallyText, tell } from './crowd'
-import { arrow, BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, shopper, STEPS, toPos, toPrice, type Guess, type Item, type Puzzle } from './game'
+import { arrow, BONUS, ITEMS, MAX, MIN, nudge, parsePrice, perfect, points, SECONDS, shopper, STEPS, toPos, toPrice, total, type Guess, type Item, type Puzzle } from './game'
 import { track, type Method } from './metrics'
 import { quip } from './quips'
 import { secondsLeft, type Play } from './store'
@@ -30,10 +30,17 @@ export function Round({ puzzle, play, onShow, onLock, onFinish }: Props) {
   const counted = useRef(false)
   useEffect(() => {
     if (index < ITEMS) return
-    if (!counted.current) track(`result_${shopper(play.guesses, puzzle.items.map(i => i.price))}`)
+    if (!counted.current) {
+      const prices = puzzle.items.map(i => i.price)
+      track(`result_${shopper(play.guesses, prices)}`)
+      if (play.rival) {
+        track('duel_done')
+        if (total(play.guesses, prices) > play.rival.score) track('duel_win')
+      }
+    }
     counted.current = true
     onFinish()
-  }, [index, onFinish, play.guesses, puzzle])
+  }, [index, onFinish, play.guesses, play.rival, puzzle])
   useEffect(() => { // fetch the next photo early, so a slow connection does not eat into its 30 seconds
     const next = puzzle.items[index + 1]
     if (next?.img) new Image().src = `./${next.img}`

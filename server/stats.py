@@ -8,6 +8,8 @@ from zoneinfo import ZoneInfo
 
 SHOPPERS = ("cashier", "coupons", "hungry", "milk", "tourist", "nostalgic", "screamer", "phone")
 
+SOURCES = ("challenge", "basket", "whatsapp", "facebook", "instagram", "tiktok", "x", "press")
+
 
 def share(part: int, whole: int) -> str:
     return f"{part:>6}  {part / whole:>4.0%}" if whole else f"{part:>6}     -"
@@ -40,6 +42,12 @@ def report(rows: list[dict]) -> str:
         out.append(f"  average time to guess: {get('seconds') / guesses:.1f} seconds")
     out += ["", "Buyers"] + [f"  {s:<9}  {share(get(f'result_{s}'), done)}" for s in SHOPPERS]
     out += ["", f"Share button tapped {get('share_tap')}, completed {get('share_done')}. Instructions opened {get('help')}."]
+    if any(get(f"from_{s}") for s in SOURCES):
+        out += ["", "Links that brought visits (of all visits)"]
+        out += [f"  {s:<9}  {share(get(f'from_{s}'), get('visit'))}" for s in SOURCES if get(f"from_{s}")]
+        if get("share_done"):
+            out.append(f"  visits per shared result: {get('from_challenge') / get('share_done'):.1f}")
+        out.append(f"  challenges played {get('duel_done')}, won {get('duel_win')}")
     if get("cart_open"):
         out += ["", "Basket game (of those who finished the main one)", f"  opened     {share(get('cart_open'), done)}",
                 f"  finished   {share(get('cart_done'), done)}", "Of the finished baskets",

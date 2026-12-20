@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { allGames, gamesText, SCORES_URL } from './crowd'
 import { track } from './metrics'
+import type { Rival } from './challenge'
 import { BONUS, type Puzzle } from './game'
 import { streak, type Plays } from './store'
 
@@ -12,12 +13,14 @@ interface Props {
   puzzle: Puzzle | null
   plays: Plays
   day: string
+  rival?: Rival
+  expired: boolean
   started: boolean
   onPlay: () => void
   onRetry: () => void
 }
 
-export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: Props) {
+export function Home({ loaded, puzzle, plays, day, rival, expired, started, onPlay, onRetry }: Props) {
   const days = streak(plays, day)
   const [games, setGames] = useState<string | null>(null) // null while loading
   useEffect(() => { void allGames().then(n => setGames(gamesText(n))) }, [])
@@ -33,6 +36,17 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
         </picture>
       </div>
       <section className="sheet">
+        {rival ? (
+          <section className="crowd duel">
+            <b>יש לך אתגר!</b>
+            <p>הניקוד שצריך לעקוף היום: <strong>{rival.score}</strong>. אותם מוצרים, אותם מחירים.</p>
+          </section>
+        ) : expired && (
+          <section className="crowd duel">
+            <b>האתגר הזה כבר נסגר</b>
+            <p>הוא היה על מוצרים של יום אחר. אפשר לשחק היום ולשלוח אתגר חדש.</p>
+          </section>
+        )}
         <p className="lead">שבעה מוצרים, שבעה ניחושים. בסוף מגלים איזה קונה יצא לך היום.</p>
         {puzzle && (
           <p className="today">
@@ -57,8 +71,9 @@ export function Home({ loaded, puzzle, plays, day, started, onPlay, onRetry }: P
             <li>הניקוד, והאם ניחשת גבוה או נמוך, קובעים איזה משמונת הקונים יצא לך.</li>
             {SCORES_URL && <li>בסיום הניקוד נשלח בלי שם ובלי פרטים מזהים, כדי להשוות אותו לשאר השחקנים. אנחנו גם סופרים פעולות במשחק וכמה ניחשו כל מוצר גבוה מדי, נמוך מדי או בול, רק כסיכום יומי של כולם יחד.</li>}
           </ul>
+          <p>פיתוח: <a href="https://github.com/yuvalez"><bdi>yuvalez</bdi></a></p>
         </details>
-        <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>, ו־<a href="./credits.html">צלמים ב־Wikimedia Commons</a>. המשחק אינו קשור לרשתות השיווק.</p>
+        <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>, ו־<a href="./credits.html">צלמים ב־Wikimedia Commons</a>. המשחק אינו קשור לרשתות השיווק. <a href="./privacy.html">פרטיות</a></p>
       </section>
     </main>
   )

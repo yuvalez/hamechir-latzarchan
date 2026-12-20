@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { challengeUrl, duelText } from './challenge'
 import { clock, nextMidnight } from './day'
 import { compare, crowdText, SCORES_URL, type Crowd } from './crowd'
 import { basket, BONUS, perfect, points, shareText, shelfOf, sumAgorot, type Puzzle } from './game'
@@ -66,8 +67,9 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipC
 
   const shareResult = async () => {
     track('share_tap')
-    setNote(await share(shareText(puzzle, play.guesses, who.name, who.emoji, siteUrl()), 'share_done'))
+    setNote(await share(shareText(puzzle, play.guesses, who.name, who.emoji, challengeUrl(siteUrl(), puzzle.number, score, play.game ?? '')), 'share_done'))
   }
+  const duel = play.rival && duelText(score, play.rival.score)
   const shelf = shelfOf(puzzle)
   const skipped = play.cart?.skipped === true
   const locked = shelf !== null && !play.cart?.done // the prices would give the basket game away
@@ -81,6 +83,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipC
         <div className="stage"><Portrait who={who} alt={who.alt} /></div>
       </section>
       <section className="sheet">
+        {duel && <section className="crowd duel"><b>{duel[0]}</b><p>{duel[1]}</p></section>}
         <p className="roast">{roast}</p>
         <p>{about} <b>איך מקבלים: </b>{who.how}</p>
         <dl>
@@ -92,7 +95,7 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipC
         {hits > 0 && <p className="bonus">🎯 {hits === 1 ? 'פגיעת בול אחת' : `${hits} פגיעות בול`}: {hits * BONUS} נקודות בונוס</p>}
         {SCORES_URL && play.game && <Comparison day={puzzle.date} game={play.game} score={score} />}
         {open && <button className="go" onClick={onNewDay}>לחידה של היום</button>}
-        <button className="go" onClick={shareResult}>לשתף את התוצאה</button>
+        <button className="go" onClick={shareResult}>{duel ? 'להחזיר אתגר' : 'לשתף את התוצאה'}</button>
         <p className="note" role="status">{note}</p>
 
         {shelf && (
