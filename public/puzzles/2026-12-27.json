@@ -3,7 +3,7 @@
  "date": "2026-12-27",
  "chain": "טיב טעם",
  "branch": "נתניה",
- "pricesFrom": "2026-12-18",
+ "pricesFrom": "2026-12-21",
  "items": [
   {
    "id": "7290115205176",
@@ -35,7 +35,7 @@
    "size": "מחיר לק\"ג",
    "cat": "produce",
    "img": "products/fresh/avocado.jpg",
-   "price": 7.9
+   "price": 8.9
   },
   {
    "id": "7350041950103",
