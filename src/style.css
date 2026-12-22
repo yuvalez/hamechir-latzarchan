@@ -38,9 +38,9 @@ details { border-top: 2px solid var(--line); padding-top: 8px }
 summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer }
 summary::before { content: '+'; width: 1.2em; font-size: 22px } details[open] summary::before { content: '−' }
 details li { padding-bottom: 10px }
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .more h2 { grid-column: 1 / -1; font-size: 32px }
-.more a { padding: 10px 12px; background: #fff; border: 3px solid var(--ink); border-radius: 4px; text-decoration: none; font-size: 15px; line-height: 1.35 } .more a:hover { background: var(--yellow) }
-.more a b { display: block; font: 700 28px/1.1 var(--title) }
+.game { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; text-decoration: none; line-height: 1.35 }
+.game b { display: block; font-size: 19px; text-decoration: underline }
+li + li > .game { margin-top: 12px }
 .credit { margin-top: auto; font-size: 14px; color: var(--muted) }
 
 .round { background: var(--mint) }

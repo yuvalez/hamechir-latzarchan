@@ -76,7 +76,7 @@ export function App() {
     history.replaceState(null, '', location.pathname + withoutLink(location.search) + location.hash)
     if (!link) return
     const { number, score, tag } = link
-    if (number !== puzzle.number) setExpired(true)
+    if (number !== puzzle.number) { setExpired(true); track('duel_expired') }
     else update(p => (p.game?.startsWith(tag) ? p : { ...p, rival: { score, tag } }))
     setLink(null)
   }, [puzzle, link, update])

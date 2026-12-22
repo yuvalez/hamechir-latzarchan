@@ -1,14 +1,23 @@
-const GAMES = [
-  { name: 'סטופר סטאר', about: 'כמה זמן נמשכים שבעה שירים?', url: 'https://stopper-star.pages.dev/' },
-  { name: 'שם המשחק', about: 'איזה שם של תינוקות יותר פופולרי?', url: 'https://shem-hamischak.pages.dev/' },
-]
+import { track } from './metrics'
 
-/** The sister games. */
+const GAMES = [
+  { id: 'stopper', name: 'סטופר סטאר', line: 'כמה זמן נמשך השיר? שבעה שירים, שבעה ניחושים.', url: 'https://stopper-star.pages.dev/', img: './games/stopper-star.png' },
+  { id: 'shem', name: 'שם המשחק', line: 'איזה שם של תינוקות יותר פופולרי? טעות אחת, והמשחק נגמר.', url: 'https://shem-hamischak.pages.dev/', img: './games/shem-hamischak.png' },
+] as const
+
+/** The sister games, shown the same way in all of them. */
 export function More() {
   return (
-    <nav className="more" aria-labelledby="more">
-      <h2 id="more">עוד משחקים יומיים</h2>
-      {GAMES.map(g => <a key={g.url} href={g.url} target="_blank" rel="noopener"><b>{g.name}</b><span>{g.about}</span></a>)}
-    </nav>
+    <section className="next">
+      <h2>עוד משחקים יומיים</h2>
+      <ul>
+        {GAMES.map(g => (
+          <li key={g.url}><a className="game" href={g.url} target="_blank" rel="noopener" onClick={() => track(`more_${g.id}`)}>
+            <img className="px" src={g.img} alt="" width={64} height={64} />
+            <span><b>{g.name}</b>{g.line}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
   )
 }
