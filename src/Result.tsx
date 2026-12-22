@@ -4,6 +4,7 @@ import { clock, nextMidnight } from './day'
 import { compare, crowdText, SCORES_URL, type Crowd } from './crowd'
 import { basket, BONUS, marks, perfect, points, shareText, shelfOf, sumAgorot, type Puzzle } from './game'
 import { track } from './metrics'
+import { More } from './More'
 import { shekels } from './Round'
 import { canSend, share, siteUrl } from './share'
 import { byId, lines, SHOPPERS, type Shopper } from './shoppers'
@@ -123,6 +124,8 @@ export function Result({ puzzle, play, plays, isToday, onNewDay, onCart, onSkipC
             {!skipped && <button className="go" onClick={onCart}>{spent !== null ? 'לקבלה של הסל' : play.cart ? 'להמשיך למלא את הסל' : 'לוקחים סל'}</button>}
           </section>
         )}
+
+        <More />
 
         <h2>הקבלה שלך</h2>
         {locked ? (

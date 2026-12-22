@@ -3,6 +3,7 @@ import { allGames, gamesText, SCORES_URL } from './crowd'
 import { track } from './metrics'
 import type { Rival } from './challenge'
 import { BONUS, type Puzzle } from './game'
+import { More } from './More'
 import { streak, type Plays } from './store'
 
 const longDate = (day: string) =>
@@ -73,6 +74,7 @@ export function Home({ loaded, puzzle, plays, day, rival, expired, started, onPl
           </ul>
           <p>פיתוח: <a href="https://github.com/yuvalez"><bdi>yuvalez</bdi></a></p>
         </details>
+        <More />
         <p className="credit">תמונות מוצרים: <a href="https://world.openfoodfacts.org">Open Food Facts</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.he">CC BY-SA</a>, ו־<a href="./credits.html">צלמים ב־Wikimedia Commons</a>. המשחק אינו קשור לרשתות השיווק. <a href="./privacy.html">פרטיות</a></p>
       </section>
     </main>
