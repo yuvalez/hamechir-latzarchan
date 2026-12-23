@@ -3,7 +3,7 @@ import { track } from './metrics'
 const GAMES = [
   { id: 'stopper', name: 'סטופר סטאר', line: 'כמה זמן נמשך השיר? שבעה שירים, שבעה ניחושים.', url: 'https://stopper-star.pages.dev/', img: './games/stopper-star.png' },
   { id: 'shem', name: 'שם המשחק', line: 'איזה שם של תינוקות יותר פופולרי? טעות אחת, והמשחק נגמר.', url: 'https://shem-hamischak.pages.dev/', img: './games/shem-hamischak.png' },
-  { id: 'tikun', name: 'תיקון לחוק', line: 'איזה פרט בחוק מזויף? שבעה חוקים אמיתיים, כל יום.', url: 'https://tikun-lahok.pages.dev/', img: './games/tikun-lahok.png' },
+  { id: 'tikun', name: 'תיקון לחוק', line: 'איזה פרט בחוק מזויף? שלושה חוקים אמיתיים, כל יום.', url: 'https://tikun-lahok.pages.dev/', img: './games/tikun-lahok.png' },
 ] as const
 
 /** The sister games, shown the same way in all of them. */
