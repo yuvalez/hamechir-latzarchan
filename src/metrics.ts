@@ -6,7 +6,7 @@ export type Method = 'slider' | 'buttons' | 'typed'
 export type Metric =
   | 'visit' | 'returning' | 'help' | `item${number}` | `lock_${Method}` | 'timeout' | 'perfect' | 'seconds'
   | `result_${ShopperId}` | 'share_tap' | 'share_done'
-  | `from_${Source}` | 'duel_done' | 'duel_win' | 'duel_expired' | 'more_stopper' | 'more_shem'
+  | `from_${Source}` | 'duel_done' | 'duel_win' | 'duel_expired' | 'more_stopper' | 'more_shem' | 'more_tikun'
   | 'cart_open' | 'cart_done' | 'cart_win' | 'cart_share'
 
 const URL_BASE: string = import.meta.env.VITE_SCORES_URL ?? ''

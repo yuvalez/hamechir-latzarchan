@@ -38,7 +38,7 @@ it('every new count is accepted by the scores service', async () => {
   }
   const post = (body: object) => worker.fetch(new Request('https://scores/events', {
     method: 'POST', headers: { Origin: 'https://hamechir.pages.dev' }, body: JSON.stringify(body) }), env)
-  const names = ['challenge', ...PLACES].map(p => `from_${p}`).concat('duel_done', 'duel_win', 'duel_expired', 'more_stopper', 'more_shem')
+  const names = ['challenge', ...PLACES].map(p => `from_${p}`).concat('duel_done', 'duel_win', 'duel_expired', 'more_stopper', 'more_shem', 'more_tikun')
   expect((await post(Object.fromEntries(names.map(n => [n, 1])))).status).toBe(204)
   expect(saved).toEqual(names)
   expect((await post({ from_nowhere: 1 })).status).toBe(400)

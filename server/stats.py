@@ -50,8 +50,8 @@ def report(rows: list[dict]) -> str:
         out.append(f"  challenges played {get('duel_done')}, won {get('duel_win')}")
     if get("duel_expired"):
         out.append(f"  challenge links opened after their day: {get('duel_expired')}")
-    if get("more_stopper") or get("more_shem"):
-        out += ["", f"Taps on the other games: Stopper Star {get('more_stopper')}, Shem Hamischak {get('more_shem')}"]
+    if get("more_stopper") or get("more_shem") or get("more_tikun"):
+        out += ["", f"Taps on the other games: Stopper Star {get('more_stopper')}, Shem Hamischak {get('more_shem')}, Tikun Lahok {get('more_tikun')}"]
     if get("cart_open"):
         out += ["", "Basket game (of those who finished the main one)", f"  opened     {share(get('cart_open'), done)}",
                 f"  finished   {share(get('cart_done'), done)}", "Of the finished baskets",
