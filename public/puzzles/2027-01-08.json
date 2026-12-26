@@ -1,0 +1,107 @@
+{
+ "number": 22,
+ "date": "2027-01-08",
+ "chain": "רמי לוי",
+ "branch": "רעננה",
+ "pricesFrom": "2026-12-26",
+ "items": [
+  {
+   "id": "7290112340122",
+   "name": "פריכיות טעימות 3 דגנים אנרגי",
+   "size": "135 גרם",
+   "cat": "bread",
+   "img": "products/7290112340122.jpg",
+   "price": 10.9
+  },
+  {
+   "id": "4860019001414",
+   "name": "מים בורגומי",
+   "size": "750 מ\"ל",
+   "cat": "drinks",
+   "img": "products/4860019001414.jpg",
+   "price": 8.9
+  },
+  {
+   "id": "salmon-frozen",
+   "name": "פילה סלמון קפוא עם עור",
+   "size": "מחיר לק\"ג",
+   "cat": "fish",
+   "img": "products/fresh/salmon-fillet.jpg",
+   "price": 69.9
+  },
+  {
+   "id": "7610400068529",
+   "name": "בונבוניירה לינדור אבורטד",
+   "size": "200 גרם",
+   "cat": "sweets",
+   "img": "products/7610400068529.jpg",
+   "price": 38.9
+  },
+  {
+   "id": "7290000346120",
+   "name": "חליטת קסם הקינמון גן קסום",
+   "size": "25 שקיקים",
+   "cat": "hot",
+   "img": "products/7290000346120.jpg",
+   "price": 19.8
+  },
+  {
+   "id": "sweet-potato",
+   "name": "בטטה",
+   "size": "מחיר לק\"ג",
+   "cat": "veg",
+   "img": "products/fresh/sweet-potato.jpg",
+   "price": 8.8
+  },
+  {
+   "id": "7290000111360",
+   "name": "חרדל תלמה -צנצנת",
+   "size": "250 גרם",
+   "cat": "pantry",
+   "img": "products/7290000111360.jpg",
+   "price": 5.9
+  }
+ ],
+ "extras": [
+  {
+   "id": "7290013675545",
+   "name": "שניצל כלי תחבורה",
+   "size": "700 גרם",
+   "cat": "frozen",
+   "img": "products/7290013675545.jpg",
+   "price": 39.9
+  },
+  {
+   "id": "7290000061764",
+   "name": "נסקפה רד מאג",
+   "size": "200 גרם",
+   "cat": "hot",
+   "img": "products/7290000061764.jpg",
+   "price": 18.9
+  },
+  {
+   "id": "7290003989539",
+   "name": "רביולי גבינה",
+   "size": "400 גרם",
+   "cat": "pantry",
+   "img": "products/7290003989539.jpg",
+   "price": 18.9
+  },
+  {
+   "id": "4000417101419",
+   "name": "אמיצלי עם קרם וניל",
+   "size": "150 גרם",
+   "cat": "care",
+   "img": "products/4000417101419.jpg",
+   "price": 18.7
+  },
+  {
+   "id": "7290001817728",
+   "name": "ציטוס כאפה עידן הקרח",
+   "size": "55 גרם",
+   "cat": "snacks",
+   "img": "products/7290001817728.jpg",
+   "price": 3.7
+  }
+ ]
+}
