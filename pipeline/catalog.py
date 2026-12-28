@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MIN_CHAINS, MAX_SPREAD, PRICE_RANGE = 3, 1.8, (2.0, 180.0)
 SPOILER_GAP = 120  # days between showing a product in the basket game and asking about it, or one like it, in the main game
+AHEAD = 14  # days of puzzles kept published
+STALE = 3  # days a branch's prices may be older than those of the chain's first branch
 MAX_PRICE = 200.0  # the end of the slider in the game
 
 
@@ -22,23 +24,40 @@ def load_fresh() -> list[dict]:
     return json.loads((ROOT / "pipeline" / "fresh.json").read_text(encoding="utf-8"))
 
 
+def config() -> list[dict]:
+    return json.loads((ROOT / "pipeline" / "chains.json").read_text(encoding="utf-8"))
+
+
+def raw_path(chain: dict, branch: dict) -> Path:
+    """The chain's first branch, which stands for the chain in the catalog, is <chain>.json; others are <chain>-<store>.json."""
+    return DATA / "raw" / (f"{chain['id']}.json" if branch == chain["branches"][0] else f"{chain['id']}-{branch['store']}.json")
+
+
+def branch_for(days: list[dict], n: int, chain: dict) -> dict:
+    """The branch of planned day `n`: a chain's branches take turns, one each time its day comes."""
+    visit = sum(d["chain"] == chain["id"] for d in days[:n])
+    return chain["branches"][visit % len(chain["branches"])]
+
+
+def load_branch(chain: dict, branch: dict) -> dict | None:
+    """{date, items: {barcode or fresh id: item}}, products sold in the last month only; None when not downloaded."""
+    path = raw_path(chain, branch)
+    if not path.exists():
+        return None
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    since = str(dt.date.fromisoformat(raw["date"]) - dt.timedelta(days=30))
+    sold = {i["code"]: i for i in raw["items"] if i["price"] > 0 and (not i["sold"] or i["sold"] >= since)}
+    items = {k: i for k, i in sold.items() if len(k) in (12, 13) and not i["weighted"]}
+    for f in load_fresh():
+        i = sold.get(f.get("codes", {}).get(chain["id"]))
+        if i and i["weighted"]:  # the price of one kilo
+            items[f["id"]] = i
+    return {"date": raw["date"], "items": items}
+
+
 def load_chains() -> dict[str, dict]:
-    """chain id -> {date, items: {barcode or fresh id: item}}, products sold in the last month only."""
-    out, fresh = {}, [f for f in load_fresh() if "codes" in f]
-    for c in json.loads((ROOT / "pipeline" / "chains.json").read_text(encoding="utf-8")):
-        path = DATA / "raw" / f"{c['id']}.json"
-        if not path.exists():
-            continue
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        since = str(dt.date.fromisoformat(raw["date"]) - dt.timedelta(days=30))
-        sold = {i["code"]: i for i in raw["items"] if i["price"] > 0 and (not i["sold"] or i["sold"] >= since)}
-        items = {k: i for k, i in sold.items() if len(k) in (12, 13) and not i["weighted"]}
-        for f in fresh:
-            i = sold.get(f["codes"].get(c["id"]))
-            if i and i["weighted"]:  # the price of one kilo
-                items[f["id"]] = i
-        out[c["id"]] = {"date": raw["date"], "items": items}
-    return out
+    """chain id -> prices at its first branch."""
+    return {c["id"]: x for c in config() if (x := load_branch(c, c["branches"][0]))}
 
 
 def sane(code: str, chain: str, chains: dict) -> bool:

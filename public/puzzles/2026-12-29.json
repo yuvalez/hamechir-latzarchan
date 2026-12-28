@@ -2,16 +2,16 @@
  "number": 12,
  "date": "2026-12-29",
  "chain": "רמי לוי",
- "branch": "רעננה",
- "pricesFrom": "2026-12-27",
+ "branch": "ראשון לציון",
+ "pricesFrom": "2026-12-28",
  "items": [
   {
-   "id": "liver",
-   "name": "כבד עוף טרי",
+   "id": "ribs",
+   "name": "צלעות בקר טרי",
    "size": "מחיר לק\"ג",
    "cat": "meat",
-   "img": "products/fresh/liver.jpg",
-   "price": 17.9
+   "img": "products/fresh/ribs.jpg",
+   "price": 94.9
   },
   {
    "id": "pomelit",
@@ -19,7 +19,7 @@
    "size": "מחיר לק\"ג",
    "cat": "produce",
    "img": "products/fresh/pomelit.jpg",
-   "price": 5.9
+   "price": 4.9
   },
   {
    "id": "7290002868996",
@@ -64,44 +64,44 @@
  ],
  "extras": [
   {
-   "id": "7290119373680",
-   "name": "סלט קולוסאלו אחלה",
-   "size": "250 גרם",
-   "cat": "cans",
-   "img": "products/7290119373680.jpg",
+   "id": "7290108357899",
+   "name": "כיף סבון ידיים לעור רגיש",
+   "size": "1 ליטר",
+   "cat": "care",
+   "img": "products/7290108357899.jpg",
    "price": 9.9
   },
   {
-   "id": "8121300207004",
-   "name": "טרוביה סטיביה ממתיק בצנצנת",
-   "size": "270 גרם",
+   "id": "7290115676990",
+   "name": "תפוצ'יפס Salt & Vinegar",
+   "size": "50 גרם",
+   "cat": "snacks",
+   "img": "products/7290115676990.jpg",
+   "price": 3.9
+  },
+  {
+   "id": "8076809513654",
+   "name": "בסיס רוטב עגבניות לבולונז ברילה",
+   "size": "400 גרם",
    "cat": "pantry",
-   "img": "products/8121300207004.jpg",
-   "price": 34.9
+   "img": "products/8076809513654.jpg",
+   "price": 14.8
   },
   {
-   "id": "8717163648667",
-   "name": "ג'ל רחצה אקס לגבר אייס ציל",
-   "size": "400 מ\"ל",
-   "cat": "care",
-   "img": "products/8717163648667.jpg",
-   "price": 13.8
+   "id": "7290111344930",
+   "name": "מט.לחות ניקול לנ.רצפה מרכך כביסה",
+   "size": "10 יחידות",
+   "cat": "clean",
+   "img": "products/7290111344930.jpg",
+   "price": 9.9
   },
   {
-   "id": "7290014435810",
-   "name": "הרינג כבוש עם בצל חמוץ מתוק",
-   "size": "220 גרם",
-   "cat": "fish",
-   "img": "products/7290014435810.jpg",
-   "price": 16.9
-  },
-  {
-   "id": "7290109640983",
-   "name": "סלמי פרוסות טבעוני ויגארדן",
-   "size": "160 גרם",
-   "cat": "meat",
-   "img": "products/7290109640983.jpg",
-   "price": 22.2
+   "id": "7290107944243",
+   "name": "וופלים אפיפיות בטעם שוקולד",
+   "size": "200 גרם",
+   "cat": "sweets",
+   "img": "products/7290107944243.jpg",
+   "price": 8.3
   }
  ]
 }

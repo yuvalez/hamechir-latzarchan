@@ -46,8 +46,8 @@ The scores service refuses counts it does not know, along with everything sent w
 
 ## Where things are
 
-- `pipeline/chains.json`: the chains and branches, one per day in rotation
-- `pipeline/fetch.py`: downloads each branch's full price file to `data/raw/` (not committed)
+- `pipeline/chains.json`: the chains, one per day in rotation, and their branches, which take turns each time the chain's day comes; the first branch stands for the chain in the catalog and fills in when another has no recent prices. `python3 pipeline/fetch.py --all` checks that every branch still publishes prices. Not Eilat, where there is no VAT
+- `pipeline/fetch.py`: downloads the full price files of the coming days' branches to `data/raw/` (not committed)
 - `pipeline/names.py`: cleans label names, reads sizes, assigns categories
 - `pipeline/catalog.py`: picks usable products, `data/catalog.json`
 - `pipeline/images.py`: finds photos on Open Food Facts and its sister sites, `data/images.json`; products without a photo are never used

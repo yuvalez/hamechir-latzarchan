@@ -1,7 +1,62 @@
 [
-  {"id": "shufersal", "name": "שופרסל דיל", "branch": "פתח תקווה, יכין סנטר", "kind": "shufersal", "store": "290"},
-  {"id": "ramilevi", "name": "רמי לוי", "branch": "רעננה", "kind": "portal", "user": "RamiLevi", "store": "046"},
-  {"id": "yohananof", "name": "יוחננוף", "branch": "אור יהודה", "kind": "portal", "user": "yohananof", "store": "019"},
-  {"id": "osherad", "name": "אושר עד", "branch": "ירושלים, גבעת שאול", "kind": "portal", "user": "osherad", "store": "003"},
-  {"id": "tivtaam", "name": "טיב טעם", "branch": "נתניה", "kind": "portal", "user": "TivTaam", "store": "002"}
+  {"id": "shufersal", "name": "שופרסל דיל", "kind": "shufersal", "branches": [
+    {"store": "290", "name": "פתח תקווה, יכין סנטר"},
+    {"store": "229", "name": "תל אביב, יגאל אלון"},
+    {"store": "359", "name": "חיפה, גרנד קניון"},
+    {"store": "249", "name": "נתניה, פולג"},
+    {"store": "45", "name": "ירושלים, תלפיות"},
+    {"store": "119", "name": "מודיעין, סנטר"},
+    {"store": "92", "name": "אשדוד, שבט לוי"},
+    {"store": "226", "name": "כרמיאל"},
+    {"store": "123", "name": "חולון, גולדה מאיר"},
+    {"store": "110", "name": "באר שבע, הפארק"}
+  ]},
+  {"id": "ramilevi", "name": "רמי לוי", "kind": "portal", "user": "RamiLevi", "branches": [
+    {"store": "046", "name": "רעננה"},
+    {"store": "014", "name": "טבריה"},
+    {"store": "043", "name": "ראשון לציון"},
+    {"store": "001", "name": "ירושלים, תלפיות"},
+    {"store": "026", "name": "אשדוד"},
+    {"store": "024", "name": "נתניה"},
+    {"store": "034", "name": "פתח תקווה"},
+    {"store": "027", "name": "באר שבע"},
+    {"store": "041", "name": "רחובות"},
+    {"store": "010", "name": "מודיעין, שילת"}
+  ]},
+  {"id": "yohananof", "name": "יוחננוף", "kind": "portal", "user": "yohananof", "branches": [
+    {"store": "019", "name": "אור יהודה"},
+    {"store": "024", "name": "כפר סבא"},
+    {"store": "020", "name": "ירושלים, תלפיות"},
+    {"store": "022", "name": "חדרה"},
+    {"store": "026", "name": "רמת השרון"},
+    {"store": "032", "name": "תל אביב, בן צבי"},
+    {"store": "023", "name": "טבריה"},
+    {"store": "030", "name": "נתניה"},
+    {"store": "040", "name": "באר שבע"},
+    {"store": "005", "name": "אשדוד"}
+  ]},
+  {"id": "osherad", "name": "אושר עד", "kind": "portal", "user": "osherad", "branches": [
+    {"store": "003", "name": "ירושלים, גבעת שאול"},
+    {"store": "020", "name": "לוד"},
+    {"store": "024", "name": "תל אביב"},
+    {"store": "010", "name": "פתח תקווה, סגולה"},
+    {"store": "013", "name": "באר שבע"},
+    {"store": "022", "name": "אשקלון, בת הדר"},
+    {"store": "025", "name": "ראשון לציון"},
+    {"store": "009", "name": "אשדוד"},
+    {"store": "005", "name": "קרית ביאליק"},
+    {"store": "023", "name": "נתניה"}
+  ]},
+  {"id": "tivtaam", "name": "טיב טעם", "kind": "portal", "user": "TivTaam", "branches": [
+    {"store": "002", "name": "נתניה"},
+    {"store": "015", "name": "באר שבע"},
+    {"store": "003", "name": "אשדוד"},
+    {"store": "018", "name": "רחובות"},
+    {"store": "052", "name": "הרצליה"},
+    {"store": "014", "name": "ראשון לציון"},
+    {"store": "006", "name": "בת ים"},
+    {"store": "019", "name": "תל אביב, רמת החייל"},
+    {"store": "007", "name": "אשקלון"},
+    {"store": "012", "name": "חוצות המפרץ"}
+  ]}
 ]

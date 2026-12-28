@@ -2,8 +2,8 @@
  "number": 16,
  "date": "2027-01-02",
  "chain": "שופרסל דיל",
- "branch": "פתח תקווה, יכין סנטר",
- "pricesFrom": "2026-12-27",
+ "branch": "נתניה, פולג",
+ "pricesFrom": "2026-12-28",
  "items": [
   {
    "id": "grapefruit-red",
@@ -30,12 +30,12 @@
    "price": 11.9
   },
   {
-   "id": "mullet",
-   "name": "בורי טרי נקי",
+   "id": "mullet-fillet",
+   "name": "פילה בורי טרי",
    "size": "מחיר לק\"ג",
    "cat": "fish",
-   "img": "products/fresh/mullet.jpg",
-   "price": 54.9
+   "img": "products/fresh/white-fillet.jpg",
+   "price": 99.9
   },
   {
    "id": "7290110324025",

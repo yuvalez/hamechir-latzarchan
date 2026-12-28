@@ -15,11 +15,10 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
-from catalog import DATA, ROOT, SPOILER_GAP, load_chains, read, sane
+from catalog import AHEAD, DATA, ROOT, SPOILER_GAP, STALE, branch_for, config, load_branch, load_chains, read, sane
 
 OUT = ROOT / "public" / "puzzles"
 PHOTOS = ROOT / "public" / "products"
-AHEAD = 14
 EXTRAS, EXTRA_MAX_PRICE, EXTRA_REST = 5, 40, 60  # products added for the basket game, and days before one like it returns there
 BASKET = (9500, 10000)  # a winning basket, in agorot; the same numbers are in src/game.ts
 MIN_WINS, MIN_PICKS = 40, 4  # how many different winning baskets of at least this many products a day must offer
@@ -163,9 +162,20 @@ def photo(product: dict) -> str | None:
     return f"products/{product['code']}.jpg"
 
 
+def prices_for(chain: dict, branch: dict, chains: dict) -> tuple[dict, dict | None]:
+    """(branch, its prices); the chain's first branch when this one has no recent price file."""
+    first = chains.get(chain["id"])
+    if branch == chain["branches"][0]:
+        return branch, first
+    own = load_branch(chain, branch)
+    if own and first and dt.date.fromisoformat(own["date"]) < dt.date.fromisoformat(first["date"]) - dt.timedelta(days=STALE):
+        own = None
+    return (branch, own) if own else (chain["branches"][0], first)
+
+
 def main() -> int:
     today = dt.datetime.now(ZoneInfo("Asia/Jerusalem")).date()
-    meta = {c["id"]: c for c in json.loads((ROOT / "pipeline" / "chains.json").read_text(encoding="utf-8"))}
+    meta = {c["id"]: c for c in config()}
     plan = read("schedule.json", None)
     if not plan:
         sys.exit("run pipeline/schedule.py first")
@@ -178,20 +188,27 @@ def main() -> int:
         path = OUT / f"{day['date']}.json"
         if not today <= date < today + dt.timedelta(days=AHEAD) or (date == today and path.exists()):
             continue
-        if day["chain"] not in chains:
+        planned = branch_for(plan["days"], number - 1, meta[day["chain"]])
+        branch, stock = prices_for(meta[day["chain"]], planned, chains)
+        if not stock:
             print(f"{day['date']}: no price file for {day['chain']}, day left unpublished", file=sys.stderr)
             continue
+        if branch != planned:
+            print(f"::warning::{day['date']}: no recent prices for {day['chain']} {planned['store']}")
+            if path.exists() and json.loads(path.read_text(encoding="utf-8"))["branch"] != branch["name"]:
+                continue  # keep what is published rather than move it to another branch
+        shelf = {**chains, day["chain"]: stock}  # this branch stands for the chain today
         try:
-            day["codes"] = fill(day, chains, products, plan["spares"], plan["days"], photo)
+            day["codes"] = fill(day, shelf, products, plan["spares"], plan["days"], photo)
         except OSError as e:  # try again tomorrow; an already published puzzle stays as it is
             print(f"{day['date']}: photos cannot be fetched ({e}), day not updated", file=sys.stderr)
             continue
-        ready.append((number, day, path))
+        ready.append((number, day, path, branch, shelf))
     written = 0
-    for number, day, path in ready:  # only now are the products of all upcoming days known
-        chain, stock = meta[day["chain"]], chains[day["chain"]]
+    for number, day, path, branch, shelf in ready:  # only now are the products of all upcoming days known
+        chain, stock = meta[day["chain"]], shelf[day["chain"]]
         try:
-            extras = pick_extras(day, plan["days"], chains, products, plan["spares"], photo)
+            extras = pick_extras(day, plan["days"], shelf, products, plan["spares"], photo)
         except OSError as e:
             print(f"{day['date']}: photos cannot be fetched ({e}), no basket game", file=sys.stderr)
             extras = []
@@ -203,7 +220,7 @@ def main() -> int:
         item = lambda c: {"id": c, "name": products[c]["name"], "size": products[c]["size"], "cat": products[c]["cat"],
                           "img": photo(products[c]), "price": stock["items"][c]["price"]}
         puzzle = {
-            "number": number, "date": day["date"], "chain": chain["name"], "branch": chain["branch"],
+            "number": number, "date": day["date"], "chain": chain["name"], "branch": branch["name"],
             "pricesFrom": stock["date"],
             "items": [item(c) for c in day["codes"]],
         }

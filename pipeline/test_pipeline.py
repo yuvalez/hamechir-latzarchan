@@ -192,6 +192,34 @@ class Basket(unittest.TestCase):
         self.assertFalse(soon & set(start[2]["extras"]))
 
 
+class Branches(unittest.TestCase):
+    chain = {"id": "a", "branches": [{"store": str(n), "name": f"סניף {n}"} for n in range(3)]}
+
+    def test_branches_take_turns(self):
+        days = [{"chain": c} for c in "abababab"]
+        self.assertEqual([catalog.branch_for(days, n, self.chain)["store"] for n in (0, 2, 4, 6)], ["0", "1", "2", "0"])
+
+    def test_only_the_coming_branches_are_downloaded(self):
+        start = dt.date(2027, 1, 1)
+        days = [{"date": str(start + dt.timedelta(days=i * 10)), "chain": "a"} for i in range(9)]
+        got = fetch.needed(self.chain, days, start + dt.timedelta(days=10))
+        self.assertEqual([b["store"] for b in got], ["0", "1", "2"])
+        self.assertEqual([b["store"] for b in fetch.needed(self.chain, days, start + dt.timedelta(days=15))], ["0", "2"])
+
+    def test_first_branch_stands_in_for_missing_or_old_prices(self):
+        first, second = self.chain["branches"][:2]
+        chains, real = {"a": {"date": "2027-01-10", "items": {}}}, build.load_branch
+        self.addCleanup(setattr, build, "load_branch", real)
+        for date, want in (("2027-01-09", second), ("2026-12-01", first), (None, first)):
+            build.load_branch = lambda c, b: date and {"date": date, "items": {}}
+            got, stock = build.prices_for(self.chain, second, chains)
+            self.assertEqual((got, stock["date"]), (want, date if want == second else "2027-01-10"))
+
+    def test_configured_branches_are_different(self):
+        for c in catalog.config():
+            self.assertEqual((len({b["store"] for b in c["branches"]}), len({b["name"] for b in c["branches"]})), (10, 10), c["id"])
+
+
 class Publishing(unittest.TestCase):
     def test_missing_or_odd_price_uses_a_spare(self):
         products = {str(n): product(n) for n in range(4)}
