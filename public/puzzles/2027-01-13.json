@@ -1,0 +1,107 @@
+{
+ "number": 27,
+ "date": "2027-01-13",
+ "chain": "רמי לוי",
+ "branch": "נתניה",
+ "pricesFrom": "2026-12-31",
+ "items": [
+  {
+   "id": "8000500396780",
+   "name": "קינדר בואנו מיני",
+   "size": "97 גרם",
+   "cat": "sweets",
+   "img": "products/8000500396780.jpg",
+   "price": 14.9
+  },
+  {
+   "id": "4061445096726",
+   "name": "קפה דוידוף מגורען RICH AROMA",
+   "size": "100 גרם",
+   "cat": "hot",
+   "img": "products/4061445096726.jpg",
+   "price": 29.8
+  },
+  {
+   "id": "pomelo",
+   "name": "פומלה",
+   "size": "מחיר לק\"ג",
+   "cat": "produce",
+   "img": "products/fresh/pomelo.jpg",
+   "price": 7.9
+  },
+  {
+   "id": "7290108352252",
+   "name": "נוזל כלים סנו ספארק ללא בושם וצבע",
+   "size": "1 ליטר",
+   "cat": "clean",
+   "img": "products/7290108352252.jpg",
+   "price": 11.9
+  },
+  {
+   "id": "7290000063140",
+   "name": "שקדי מרק -שקית",
+   "size": "400 גרם",
+   "cat": "pantry",
+   "img": "products/7290000063140.jpg",
+   "price": 9.8
+  },
+  {
+   "id": "7290100687109",
+   "name": "במבה במילוי נוגת",
+   "size": "60 גרם",
+   "cat": "snacks",
+   "img": "products/7290100687109.jpg",
+   "price": 4.5
+  },
+  {
+   "id": "shoulder",
+   "name": "כתף בקר טרי",
+   "size": "מחיר לק\"ג",
+   "cat": "meat",
+   "img": "products/fresh/shoulder.jpg",
+   "price": 99.9
+  }
+ ],
+ "extras": [
+  {
+   "id": "7290004119225",
+   "name": "יופלה אננס 3%",
+   "size": "150 גרם",
+   "cat": "dairy",
+   "img": "products/7290004119225.jpg",
+   "price": 5.5
+  },
+  {
+   "id": "7290013675545",
+   "name": "שניצל כלי תחבורה",
+   "size": "700 גרם",
+   "cat": "frozen",
+   "img": "products/7290013675545.jpg",
+   "price": 39.9
+  },
+  {
+   "id": "7290000178707",
+   "name": "תפוצ'יפס טבעי",
+   "size": "50 גרם",
+   "cat": "snacks",
+   "img": "products/7290000178707.jpg",
+   "price": 3.9
+  },
+  {
+   "id": "8410376009392",
+   "name": "ביסקוויט ללא גלוטן חיטה מלאה",
+   "size": "170 גרם",
+   "cat": "sweets",
+   "img": "products/8410376009392.jpg",
+   "price": 9.9
+  },
+  {
+   "id": "7290110117795",
+   "name": "נורדיק מיסט מוגז בטעם לימונדה",
+   "size": "1 ליטר",
+   "cat": "drinks",
+   "img": "products/7290110117795.jpg",
+   "price": 5.9
+  }
+ ]
+}
